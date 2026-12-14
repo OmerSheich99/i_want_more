@@ -16,9 +16,9 @@ class MealController extends ChangeNotifier {
     required MealRepository mealRepository,
     required ChildRepository childRepository,
     DateTime Function()? clock,
-  })  : _meals = mealRepository,
-        _childrenRepo = childRepository,
-        _now = clock ?? DateTime.now;
+  }) : _meals = mealRepository,
+       _childrenRepo = childRepository,
+       _now = clock ?? DateTime.now;
 
   final MealRepository _meals;
   final ChildRepository _childrenRepo;
@@ -32,15 +32,17 @@ class MealController extends ChangeNotifier {
   MealSession? get session => _session;
 
   /// Number of children whose status is "done" (FR-1.16).
-  int get doneCount =>
-      _children.where((c) => progressOf(c.id).status == MealProgressStatus.done).length;
+  int get doneCount => _children
+      .where((c) => progressOf(c.id).status == MealProgressStatus.done)
+      .length;
 
   /// Progress of [childId] in the active session; "waiting" if none saved yet.
   ChildMealProgress progressOf(String childId) =>
       _progress[childId] ??
       ChildMealProgress(sessionId: _session?.id ?? '', childId: childId);
 
-  Child childById(String childId) => _children.firstWhere((c) => c.id == childId);
+  Child childById(String childId) =>
+      _children.firstWhere((c) => c.id == childId);
 
   /// Opens today's meal of [type], or continues it if already open (FR-1.2, AC-1.2).
   Future<void> openMeal(MealType type) async {
@@ -61,8 +63,10 @@ class MealController extends ChangeNotifier {
     _session = session;
     _progress
       ..clear()
-      ..addEntries((await _meals.loadProgress(session.id))
-          .map((p) => MapEntry(p.childId, p)));
+      ..addEntries(
+        (await _meals.loadProgress(session.id))
+            .map((p) => MapEntry(p.childId, p)),
+      );
     notifyListeners();
   }
 

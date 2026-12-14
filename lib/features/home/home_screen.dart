@@ -20,7 +20,7 @@ class HomeScreen extends StatelessWidget {
             BigNavButton(
               icon: Icons.restaurant,
               label: 'ארוחה',
-              onTap: () => Navigator.pushNamed(context, AppRoutes.mealStart),
+              onTap: () => Navigator.pushNamed(context, AppRoutes.mealType),
             ),
             BigNavButton(
               icon: Icons.soup_kitchen,
