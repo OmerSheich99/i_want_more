@@ -9,8 +9,10 @@ import '../../models/handwash_step.dart';
 import '../handwash/handwash_screen.dart';
 import 'meal_controller.dart';
 import 'widgets/child_card.dart';
+import 'widgets/close_meal_dialog.dart';
 
-/// S03 · Children of the active meal (PRD F1, FR-1.3, FR-1.4, FR-1.11, FR-1.16).
+/// S03 · Children of the active meal (PRD F1, FR-1.3, FR-1.4, FR-1.11, FR-1.16;
+/// PRD F3, FR-3.7, FR-3.8: closing the meal).
 class MealChildrenScreen extends StatelessWidget {
   const MealChildrenScreen({super.key});
 
@@ -31,6 +33,16 @@ class MealChildrenScreen extends StatelessWidget {
         title: Text(
           '${session.mealType.labelHe} · ${meal.doneCount} מתוך $total סיימו',
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: FilledButton.tonalIcon(
+              onPressed: () => _closeMeal(context, meal),
+              icon: const Icon(Icons.lock_outline),
+              label: const Text('סגירת ארוחה'),
+            ),
+          ),
+        ],
       ),
       // SafeArea keeps the last row clear of the gesture bar and display cutouts.
       body: SafeArea(
@@ -89,5 +101,18 @@ class MealChildrenScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// FR-3.7, FR-3.8: confirm, close, and go back to the meal selection.
+  Future<void> _closeMeal(BuildContext context, MealController meal) async {
+    final session = meal.session;
+    if (session == null) return;
+    final ok = await confirmCloseMeal(
+      context,
+      mealType: session.mealType,
+      pending: meal.pendingChildren,
+    );
+    if (!ok || !context.mounted) return;
+    if (await meal.closeMeal() && context.mounted) Navigator.pop(context);
   }
 }
