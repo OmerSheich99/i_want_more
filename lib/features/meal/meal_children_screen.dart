@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_routes.dart';
+import '../../core/app_theme.dart';
 import '../../models/handwash_step.dart';
 import '../handwash/handwash_screen.dart';
 import 'meal_controller.dart';
@@ -31,50 +32,54 @@ class MealChildrenScreen extends StatelessWidget {
           '${session.mealType.labelHe} · ${meal.doneCount} מתוך $total סיימו',
         ),
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final rows = (total / _columns).ceil().clamp(1, 99);
-          // Fit all rows on screen (fixed positions, no scrolling on a tablet);
-          // never smaller than 150 dp. Card content scales down to fit.
-          final cardHeight = math.max(
-            150.0,
-            (constraints.maxHeight - _gap * (rows + 1)) / rows,
-          );
-          return GridView.builder(
-            padding: const EdgeInsets.all(_gap),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: _columns,
-              mainAxisSpacing: _gap,
-              crossAxisSpacing: _gap,
-              mainAxisExtent: cardHeight,
-            ),
-            itemCount: total,
-            itemBuilder: (context, i) {
-              final child = meal.children[i];
-              return ChildCard(
-                key: ValueKey(child.id),
-                child: child,
-                progress: meal.progressOf(child.id),
-                onTap: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.handwash,
-                  arguments: HandwashArgs(
-                    childId: child.id,
-                    phase: HandwashPhase.before,
+      // SafeArea keeps the last row clear of the gesture bar and display cutouts.
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final rows = (total / _columns).ceil().clamp(1, 99);
+            // Fit all rows on screen (fixed positions, no scrolling on a tablet);
+            // never smaller than the minimum touch target (120 dp). Card content scales down to fit.
+            final cardHeight = math.max(
+              AppTheme.minChildTile,
+              (constraints.maxHeight - _gap * (rows + 1)) / rows,
+            );
+            return GridView.builder(
+              padding: const EdgeInsets.all(_gap),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: _columns,
+                mainAxisSpacing: _gap,
+                crossAxisSpacing: _gap,
+                mainAxisExtent: cardHeight,
+              ),
+              itemCount: total,
+              itemBuilder: (context, i) {
+                final child = meal.children[i];
+                return ChildCard(
+                  key: ValueKey(child.id),
+                  child: child,
+                  progress: meal.progressOf(child.id),
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    AppRoutes.handwash,
+                    arguments: HandwashArgs(
+                      childId: child.id,
+                      phase: HandwashPhase.before,
+                    ),
                   ),
-                ),
-                onFinishEating: () => Navigator.pushNamed(
-                  context,
-                  AppRoutes.handwash,
-                  arguments: HandwashArgs(
-                    childId: child.id,
-                    phase: HandwashPhase.after,
+                  onFinishEating: () => Navigator.pushNamed(
+                    context,
+                    AppRoutes.handwash,
+                    arguments: HandwashArgs(
+                      childId: child.id,
+                      phase: HandwashPhase.after,
+                    ),
                   ),
-                ),
-              );
-            },
-          );
-        },
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

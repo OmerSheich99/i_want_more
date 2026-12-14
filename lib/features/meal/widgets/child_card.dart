@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../core/app_theme.dart';
@@ -38,49 +40,64 @@ class ChildCard extends StatelessWidget {
         onTap: progress.canStartBefore ? onTap : null,
         child: Padding(
           padding: const EdgeInsets.all(10),
-          // Scales down on short screens (e.g. a phone in landscape) instead of overflowing.
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 24,
-                  backgroundColor: scheme.primaryContainer,
-                  child: Text(
-                    child.initial,
-                    style: TextStyle(
-                      fontSize: 22,
-                      color: scheme.onPrimaryContainer,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // One scale per card size (all cards share a size, so all scale
+              // alike): content grows on a tablet instead of floating small in
+              // a large card. Base content is about 200x280 dp.
+              final s = math
+                  .min(box.maxHeight / 200, box.maxWidth / 280)
+                  .clamp(1.0, 1.6);
+              // Still scales down on short screens (a phone in landscape).
+              return FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CircleAvatar(
+                      radius: 24 * s,
+                      backgroundColor: scheme.primaryContainer,
+                      child: Text(
+                        child.initial,
+                        style: TextStyle(
+                          fontSize: 22 * s,
+                          color: scheme.onPrimaryContainer,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  child.name,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                _StatusChip(style: style, label: progress.status.labelHe),
-                if (progress.canStartAfter) ...[
-                  const SizedBox(height: 8),
-                  FilledButton.tonal(
-                    onPressed: onFinishEating,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(0, AppTheme.minStaffButton),
-                      textStyle: const TextStyle(
-                        fontSize: 15,
+                    SizedBox(height: 6 * s),
+                    Text(
+                      child.name,
+                      style: TextStyle(
+                        fontSize: 20 * s,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    child: const Text('סיום אכילה ← שטיפת ידיים'),
-                  ),
-                ],
-              ],
-            ),
+                    SizedBox(height: 4 * s),
+                    _StatusChip(
+                      style: style,
+                      label: progress.status.labelHe,
+                      scale: s,
+                    ),
+                    if (progress.canStartAfter) ...[
+                      SizedBox(height: 8 * s),
+                      FilledButton.tonal(
+                        onPressed: onFinishEating,
+                        style: FilledButton.styleFrom(
+                          minimumSize: Size(0, AppTheme.minStaffButton * s),
+                          padding: EdgeInsets.symmetric(horizontal: 24 * s),
+                          textStyle: TextStyle(
+                            fontSize: 15 * s,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        child: const Text('סיום אכילה ← שטיפת ידיים'),
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),
@@ -89,25 +106,32 @@ class ChildCard extends StatelessWidget {
 }
 
 class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.style, required this.label});
+  const _StatusChip({required this.style, required this.label, this.scale = 1});
 
   final StatusStyle style;
   final String label;
+  final double scale;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      padding: EdgeInsets.symmetric(
+        horizontal: 10 * scale,
+        vertical: 2 * scale,
+      ),
       decoration: BoxDecoration(
         color: style.background,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(12 * scale),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(style.icon, size: 16, color: style.foreground),
-          const SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 15, color: style.foreground)),
+          Icon(style.icon, size: 16 * scale, color: style.foreground),
+          SizedBox(width: 4 * scale),
+          Text(
+            label,
+            style: TextStyle(fontSize: 15 * scale, color: style.foreground),
+          ),
         ],
       ),
     );
