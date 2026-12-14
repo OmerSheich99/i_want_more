@@ -34,7 +34,7 @@ Sprint 01 features (status kept up to date here):
   It does NOT download by itself: every device needs the manual install below (goes into README).
   **Manual install of the Hebrew voice (README instruction):** Settings → System → Languages →
   Text-to-speech output → Speech Services by Google → ⚙ (settings) → Install voice data → Hebrew
-  (עברית) → download, while online. Then check in the app log, or by listening, that it speaks
+  (עברית) → download, while online. (Now in README §4.) Then check in the app log, or by listening, that it speaks
   with the device offline. Re-check offline on the real kindergarten tablet.
   **How TTS is verified:** the emulators give Omer no sound, so on emulators TTS is checked from the
   log only: the app line `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch`
@@ -49,9 +49,6 @@ Sprint 01 features (status kept up to date here):
   the 120 dp rule; noted as a known deviation in the F2 PRD mapping.
   S07 (kitchen dashboard): on the phone the lists scroll (third total and "עוד לא בחרו" below the
   fold); on the tablet everything fits. Noted as a known deviation in the F3 PRD mapping.
-- **README.md**: system description, features, setup & run, Screen Pinning instructions (PRD F1 §14),
-  Hebrew voice installation (above).
-- **`docs/feature-ownership.md`**: table of features and owner.
 - **Repo check (Omer)**: Public repo, link opened in an Incognito window, no secrets.
 
 Approved scope decisions (Omer, 14.12.2026):
@@ -134,9 +131,9 @@ In Hebrew (RTL) text, use ← for 'next/leads to', never →.
 Export with `python tool/prd_to_pdf.py docs/prd/<file>.md` and check the PDF pages before committing.
 
 ## 7. Definition of done for the sprint
-- [ ] 3 features × (PRD + working code + commits)
-- [ ] App builds and runs, navigation between all screens works, no crash in basic use
-- [ ] Every PRD matches what is actually implemented
-- [ ] `README.md`: system description, features, screenshots (optional), setup & run instructions
-- [ ] `docs/feature-ownership.md`: table of features and owner
+- [x] 3 features × (PRD + working code + commits)
+- [x] App builds and runs, navigation between all screens works, no crash in basic use
+- [x] Every PRD matches what is actually implemented
+- [x] `README.md`: system description, features, screenshots (optional), setup & run instructions
+- [x] `docs/feature-ownership.md`: table of features and owner
 - [ ] No secrets in the repo; repo is Public; link checked in an Incognito window (Omer)
