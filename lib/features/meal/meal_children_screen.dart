@@ -59,14 +59,21 @@ class MealChildrenScreen extends StatelessWidget {
                   key: ValueKey(child.id),
                   child: child,
                   progress: meal.progressOf(child.id),
-                  onTap: () => Navigator.pushNamed(
-                    context,
-                    AppRoutes.handwash,
-                    arguments: HandwashArgs(
-                      childId: child.id,
-                      phase: HandwashPhase.before,
-                    ),
-                  ),
+                  onTap: () => meal.progressOf(child.id).canOpenBoard
+                      // FR-2.10: a child at the table goes back to the board.
+                      ? Navigator.pushNamed(
+                          context,
+                          AppRoutes.choiceBoard,
+                          arguments: child.id,
+                        )
+                      : Navigator.pushNamed(
+                          context,
+                          AppRoutes.handwash,
+                          arguments: HandwashArgs(
+                            childId: child.id,
+                            phase: HandwashPhase.before,
+                          ),
+                        ),
                   onFinishEating: () => Navigator.pushNamed(
                     context,
                     AppRoutes.handwash,

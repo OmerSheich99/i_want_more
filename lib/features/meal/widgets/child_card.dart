@@ -19,7 +19,9 @@ class ChildCard extends StatelessWidget {
   final Child child;
   final ChildMealProgress progress;
 
-  /// Starts the "before" handwashing. Only used for a waiting child.
+  /// Card tap. Active only for a waiting child (starts the "before"
+  /// handwashing) or a child at the table (opens the choice board,
+  /// PRD F2, FR-2.10). A child who chose or finished opens nothing.
   final VoidCallback? onTap;
 
   /// Staff button "finished eating → handwashing". Only for a child at the table.
@@ -37,7 +39,7 @@ class ChildCard extends StatelessWidget {
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
-        onTap: progress.canStartBefore ? onTap : null,
+        onTap: progress.canStartBefore || progress.canOpenBoard ? onTap : null,
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: LayoutBuilder(

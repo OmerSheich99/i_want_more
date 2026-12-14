@@ -126,4 +126,38 @@ void main() {
     expect(find.text('דלג על השטיפה'), findsNothing);
     expect(find.text('חזרה לרשימה'), findsOneWidget);
   });
+
+  testWidgets('AC-2.12: staff "back to list" keeps the child at the meal; '
+      'a card tap reopens the board', (tester) async {
+    await openDaniBoard(tester);
+    await tester.tap(tile('rice'));
+    await tester.pumpAndSettle();
+    await leaveBoard(tester);
+    expect(choiceBoard, findsNothing);
+    expect(find.text('בארוחה'), findsOneWidget);
+
+    // FR-2.10: tapping the card opens the board directly, no washing again.
+    await tester.tap(find.text('דני'));
+    await tester.pumpAndSettle();
+    expect(choiceBoard, findsOneWidget);
+    expect(find.text('שלב 1 מתוך 5'), findsNothing);
+    // Nothing was saved, so the plate starts empty.
+    expect(find.bySemanticsLabel(RegExp('^בצלחת')), findsNothing);
+  });
+
+  testWidgets('AC-2.13: a child who chose opens nothing', (tester) async {
+    await openDaniBoard(tester);
+    await tester.tap(tile('pasta'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('סיימתי'));
+    await tester.pumpAndSettle();
+    expect(find.text('בחר'), findsOneWidget);
+
+    await tester.tap(find.text('דני'));
+    await tester.pumpAndSettle();
+    expect(choiceBoard, findsNothing);
+    expect(find.text('שלב 1 מתוך 5'), findsNothing);
+    // The "after" washing is still available for a child who chose.
+    expect(find.text('סיום אכילה ← שטיפת ידיים'), findsOneWidget);
+  });
 }
