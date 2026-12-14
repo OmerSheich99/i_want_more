@@ -10,6 +10,7 @@ import 'core/services/tts_service.dart';
 import 'data/child_repository.dart';
 import 'data/food_repository.dart';
 import 'data/local_meal_repository.dart';
+import 'data/meal_repository.dart';
 import 'features/meal/meal_controller.dart';
 
 Future<void> main() async {
@@ -37,10 +38,14 @@ class IWantMoreApp extends StatelessWidget {
       providers: [
         Provider<TtsService>(create: (_) => tts ?? FlutterTtsService()),
         Provider<FoodRepository>(create: (_) => const SeedFoodRepository()),
+        // One instance of each repository, shared by the meal flow and the
+        // kitchen dashboard.
+        Provider<MealRepository>(create: (_) => LocalMealRepository(prefs)),
+        Provider<ChildRepository>(create: (_) => const SeedChildRepository()),
         ChangeNotifierProvider(
-          create: (_) => MealController(
-            mealRepository: LocalMealRepository(prefs),
-            childRepository: const SeedChildRepository(),
+          create: (context) => MealController(
+            mealRepository: context.read<MealRepository>(),
+            childRepository: context.read<ChildRepository>(),
           ),
         ),
       ],

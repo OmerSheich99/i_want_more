@@ -25,7 +25,7 @@ void main() {
 
     await tester.tap(find.text('מטבח'));
     await tester.pumpAndSettle();
-    expect(find.text('בבנייה (F3)'), findsOneWidget);
+    expect(find.text('דשבורד מטבח'), findsOneWidget);
   });
 
   testWidgets('AC-1.1: lunch opens with all 6 children waiting', (

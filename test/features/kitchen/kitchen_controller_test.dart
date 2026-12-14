@@ -1,67 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:i_want_more/data/child_repository.dart';
-import 'package:i_want_more/data/food_repository.dart';
 import 'package:i_want_more/data/local_meal_repository.dart';
-import 'package:i_want_more/features/kitchen/kitchen_controller.dart';
 import 'package:i_want_more/features/kitchen/meal_summary.dart';
-import 'package:i_want_more/features/meal/meal_controller.dart';
 import 'package:i_want_more/models/child_meal_progress.dart';
 import 'package:i_want_more/models/handwash_step.dart';
 import 'package:i_want_more/models/meal_type.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// A meal and a kitchen on the same device, sharing storage and a clock.
-class Kindergarten {
-  Kindergarten._(this.repo);
-
-  static Future<Kindergarten> create() async => Kindergarten._(
-    LocalMealRepository(await SharedPreferences.getInstance()),
-  );
-
-  final LocalMealRepository repo;
-  DateTime now = DateTime(2026, 12, 14, 12, 0);
-
-  void at(int hour, int minute) => now = DateTime(2026, 12, 14, hour, minute);
-
-  MealController meal() => MealController(
-    mealRepository: repo,
-    childRepository: const SeedChildRepository(),
-    clock: () => now,
-  );
-
-  KitchenController kitchen() => KitchenController(
-    mealRepository: repo,
-    childRepository: const SeedChildRepository(),
-    foodRepository: const SeedFoodRepository(),
-    clock: () => now,
-  );
-
-  /// Washes [childId] "before" and saves [plate] at [hour]:[minute].
-  Future<void> choose(
-    MealController m,
-    String childId,
-    Map<String, int> plate,
-    int hour,
-    int minute,
-  ) async {
-    at(hour, minute);
-    await m.completeHandwash(childId, HandwashPhase.before);
-    await m.saveChoice(childId, plate);
-  }
-
-  /// PRD F3, section 9, "base state": an open lunch.
-  Future<MealController> baseState() async {
-    final m = meal();
-    at(12, 30);
-    await m.openMeal(MealType.lunch);
-    await choose(m, 'c1', {'meatball': 2, 'rice': 1}, 12, 41); // Dani
-    await choose(m, 'c2', {'meatball': 1, 'pasta': 1}, 12, 43); // Noa
-    await choose(m, 'c3', {}, 12, 44); // Yoav: does not want to eat
-    at(12, 45);
-    await m.completeHandwash('c4', HandwashPhase.before); // Maya at the meal
-    return m;
-  }
-}
+import '../../helpers/kindergarten.dart';
 
 List<(String, int)> lines(List<FoodQuantity> list) => [
   for (final f in list) (f.food.id, f.quantity),
