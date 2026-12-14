@@ -23,7 +23,7 @@ Sprint 01 features (status kept up to date here):
 |----|---------|----------|--------|
 | F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/F1-meal-start-handwashing.md` | Done (implemented, verified on emulator, PRD mapping synced) |
 | F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | Done (implemented, verified on both emulators, PRD mapping synced) |
-| F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | not started |
+| F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | Done (implemented incl. FR-3.10, verified on both emulators, PRD mapping synced) |
 
 ### Open items (keep current; remove a line only when it is done)
 - **Hebrew TTS voice.** Checked 14.12.2026 through the app log line `TTS: using <lang> (voice data installed: …)`.
@@ -47,6 +47,8 @@ Sprint 01 features (status kept up to date here):
   full size. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
   S05 (choice board): food tiles are ~105 dp on the phone in landscape (tablet: ~230 dp), below
   the 120 dp rule; noted as a known deviation in the F2 PRD mapping.
+  S07 (kitchen dashboard): on the phone the lists scroll (third total and "עוד לא בחרו" below the
+  fold); on the tablet everything fits. Noted as a known deviation in the F3 PRD mapping.
 - **README.md**: system description, features, setup & run, Screen Pinning instructions (PRD F1 §14),
   Hebrew voice installation (above).
 - **`docs/feature-ownership.md`**: table of features and owner.
