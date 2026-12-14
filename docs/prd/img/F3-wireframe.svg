@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" font-family="Arial, sans-serif" direction="rtl">
+  <style>
+    .panel { fill: #ffffff; stroke: #555; stroke-width: 1.5; }
+    .bar { fill: #f2f2f2; stroke: #888; stroke-width: 1; }
+    .box { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chip { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chipOn { fill: #dde3f5; stroke: #555; stroke-width: 1.2; }
+    .dim { fill: #f7f7f7; stroke: #bbb; stroke-width: 1; stroke-dasharray: 5 4; }
+    .t { fill: #222; text-anchor: middle; }
+    .r { fill: #222; text-anchor: start; }
+    .muted { fill: #666; text-anchor: middle; }
+    .mr { fill: #666; text-anchor: start; }
+  </style>
+
+  <!-- ===================== S07 kitchen dashboard ===================== -->
+  <text class="t" x="400" y="20" font-size="14" font-weight="bold">S07 · דשבורד מטבח (צוות) · דוגמה: ארוחת צהריים</text>
+  <rect class="panel" x="20" y="30" width="760" height="330" rx="10"/>
+
+  <!-- app bar: title on the right, back arrow at the start (right in RTL) -->
+  <rect class="bar" x="20" y="30" width="760" height="36" rx="10"/>
+  <text class="r" x="760" y="54" font-size="14">→</text>
+  <text class="r" x="740" y="54" font-size="14" font-weight="bold">דשבורד מטבח</text>
+
+  <!-- meal chips -->
+  <rect class="chipOn" x="610" y="76" width="150" height="26" rx="13"/>
+  <text class="t" x="685" y="94" font-size="12">צהריים · פתוחה</text>
+  <rect class="chip" x="440" y="76" width="160" height="26" rx="13"/>
+  <text class="t" x="520" y="94" font-size="12">בוקר · נסגרה 09:40</text>
+  <text class="mr" x="430" y="94" font-size="11">(ארוחות של היום)</text>
+
+  <text class="r" x="760" y="126" font-size="13" font-weight="bold">צהריים · 3 מתוך 6 בחרו</text>
+
+  <!-- ===== totals (right column) ===== -->
+  <rect class="box" x="470" y="136" width="290" height="214" rx="8"/>
+  <text class="r" x="748" y="156" font-size="13" font-weight="bold">סה"כ להכנה</text>
+
+  <rect class="box" x="484" y="166" width="262" height="50" rx="6"/>
+  <text class="muted" x="716" y="196" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="198" font-size="18" font-weight="bold">קציצה</text>
+  <text class="t" x="520" y="199" font-size="20" font-weight="bold" direction="ltr">×3</text>
+
+  <rect class="box" x="484" y="224" width="262" height="50" rx="6"/>
+  <text class="muted" x="716" y="254" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="256" font-size="18" font-weight="bold">אורז</text>
+  <text class="t" x="520" y="257" font-size="20" font-weight="bold" direction="ltr">×1</text>
+
+  <rect class="box" x="484" y="282" width="262" height="50" rx="6"/>
+  <text class="muted" x="716" y="312" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="314" font-size="18" font-weight="bold">פסטה</text>
+  <text class="t" x="520" y="315" font-size="20" font-weight="bold" direction="ltr">×1</text>
+
+  <!-- ===== per child (left column) ===== -->
+  <rect class="box" x="40" y="136" width="415" height="214" rx="8"/>
+  <text class="r" x="443" y="156" font-size="13" font-weight="bold">לפי ילד</text>
+
+  <rect class="box" x="52" y="164" width="391" height="38" rx="6"/>
+  <circle cx="422" cy="183" r="12" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="187" font-size="11">ד</text>
+  <text class="r" x="402" y="188" font-size="13" font-weight="bold">דני</text>
+  <text class="r" x="370" y="188" font-size="12">קציצה ×2, אורז</text>
+  <text class="mr" x="135" y="188" font-size="11">סבב 1 · 12:41</text>
+
+  <rect class="box" x="52" y="208" width="391" height="38" rx="6"/>
+  <circle cx="422" cy="227" r="12" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="231" font-size="11">נ</text>
+  <text class="r" x="402" y="232" font-size="13" font-weight="bold">נועה</text>
+  <text class="r" x="370" y="232" font-size="12">קציצה, פסטה</text>
+  <text class="mr" x="135" y="232" font-size="11">סבב 1 · 12:43</text>
+
+  <rect class="box" x="52" y="252" width="391" height="38" rx="6"/>
+  <circle cx="422" cy="271" r="12" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="275" font-size="11">י</text>
+  <text class="r" x="402" y="276" font-size="13" font-weight="bold">יואב</text>
+  <text class="r" x="370" y="276" font-size="12">לא רוצה לאכול</text>
+  <text class="mr" x="135" y="276" font-size="11">סבב 1 · 12:44</text>
+
+  <rect class="dim" x="52" y="298" width="391" height="44" rx="6"/>
+  <text class="r" x="431" y="316" font-size="12" font-weight="bold">עוד לא בחרו</text>
+  <text class="r" x="431" y="334" font-size="12">מאיה (בארוחה) · איתי (ממתין) · שירה (ממתין)</text>
+
+  <!-- ===================== S03 close meal ===================== -->
+  <text class="t" x="400" y="392" font-size="14" font-weight="bold">S03 · ילדי הארוחה (צוות) · סגירת ארוחה</text>
+  <rect class="panel" x="20" y="402" width="760" height="150" rx="10"/>
+  <rect class="bar" x="20" y="402" width="760" height="36" rx="10"/>
+  <text class="r" x="760" y="426" font-size="14">→</text>
+  <text class="r" x="740" y="426" font-size="13" font-weight="bold">צהריים · 0 מתוך 6 סיימו</text>
+  <rect class="chipOn" x="34" y="408" width="120" height="24" rx="12"/>
+  <text class="t" x="94" y="425" font-size="12" font-weight="bold">סגירת ארוחה</text>
+  <text class="muted" x="94" y="452" font-size="10">(כפתור בסרגל העליון)</text>
+
+  <!-- dialog -->
+  <rect class="box" x="230" y="448" width="340" height="96" rx="10" stroke-width="1.5"/>
+  <text class="r" x="555" y="470" font-size="13" font-weight="bold">לסגור את ארוחת הצהריים?</text>
+  <text class="r" x="555" y="490" font-size="12">3 ילדים עוד לא בחרו: מאיה, איתי, שירה.</text>
+  <text class="r" x="555" y="507" font-size="12">הבחירות נשמרות בהיסטוריה.</text>
+  <rect class="chipOn" x="246" y="514" width="100" height="24" rx="12"/>
+  <text class="t" x="296" y="531" font-size="12" font-weight="bold">סגור ארוחה</text>
+  <text class="t" x="390" y="531" font-size="12">ביטול</text>
+</svg>
