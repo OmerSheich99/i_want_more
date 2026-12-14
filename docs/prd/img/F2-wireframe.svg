@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" font-family="Arial, sans-serif" direction="rtl">
+  <style>
+    .panel { fill: #ffffff; stroke: #555; stroke-width: 1.5; }
+    .box { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .empty { fill: #fafafa; stroke: #bbb; stroke-width: 1; stroke-dasharray: 5 4; }
+    .hl { fill: #dde3f5; stroke: #555; stroke-width: 1.2; }
+    .t { fill: #222; text-anchor: middle; }
+    .muted { fill: #666; text-anchor: middle; }
+  </style>
+
+  <text class="t" x="400" y="20" font-size="14" font-weight="bold">S05 · לוח הבחירה (מצב ילד) · דוגמה: דני, ארוחת צהריים</text>
+  <rect class="panel" x="20" y="30" width="760" height="318" rx="10"/>
+
+  <!-- staff button, top-left corner (same as S04) -->
+  <circle cx="46" cy="56" r="13" fill="none" stroke="#888"/>
+  <text class="muted" x="46" y="60" font-size="11">…</text>
+
+  <!-- ===== 3x3 board (right side). Fixed positions, same for every meal ===== -->
+  <!-- row 1: bread | egg (not on lunch menu) | cheese (not on lunch menu) -->
+  <rect class="box" x="665" y="50" width="100" height="85" rx="8"/>
+  <text class="muted" x="715" y="85" font-size="10">[תמונה]</text>
+  <text class="t" x="715" y="120" font-size="14" font-weight="bold">לחם</text>
+  <rect class="empty" x="555" y="50" width="100" height="85" rx="8"/>
+  <rect class="empty" x="445" y="50" width="100" height="85" rx="8"/>
+
+  <!-- row 2: meatball (selected) | rice (selected) | pasta -->
+  <rect class="hl" x="665" y="145" width="100" height="85" rx="8"/>
+  <text class="muted" x="715" y="180" font-size="10">[תמונה]</text>
+  <text class="t" x="715" y="215" font-size="14" font-weight="bold">קציצה</text>
+  <rect class="hl" x="555" y="145" width="100" height="85" rx="8"/>
+  <text class="muted" x="605" y="180" font-size="10">[תמונה]</text>
+  <text class="t" x="605" y="215" font-size="14" font-weight="bold">אורז</text>
+  <rect class="box" x="445" y="145" width="100" height="85" rx="8"/>
+  <text class="muted" x="495" y="180" font-size="10">[תמונה]</text>
+  <text class="t" x="495" y="215" font-size="14" font-weight="bold">פסטה</text>
+
+  <!-- row 3: cucumber | apple (not on lunch menu) | banana (not on lunch menu) -->
+  <rect class="box" x="665" y="240" width="100" height="85" rx="8"/>
+  <text class="muted" x="715" y="275" font-size="10">[תמונה]</text>
+  <text class="t" x="715" y="310" font-size="14" font-weight="bold">מלפפון</text>
+  <rect class="empty" x="555" y="240" width="100" height="85" rx="8"/>
+  <rect class="empty" x="445" y="240" width="100" height="85" rx="8"/>
+
+  <text class="muted" x="605" y="340" font-size="9.5">(משבצת ≥ 120dp)</text>
+
+  <!-- ===== plate (left side) ===== -->
+  <text class="t" x="235" y="62" font-size="14" font-weight="bold">הצלחת שלי</text>
+  <ellipse cx="235" cy="150" rx="150" ry="72" fill="#ffffff" stroke="#888"/>
+  <rect class="box" x="250" y="122" width="100" height="56" rx="8"/>
+  <text class="t" x="300" y="148" font-size="13" font-weight="bold">קציצה</text>
+  <text class="t" x="300" y="168" font-size="12" direction="ltr">×2</text>
+  <rect class="box" x="125" y="122" width="100" height="56" rx="8"/>
+  <text class="t" x="175" y="155" font-size="13" font-weight="bold">אורז</text>
+  <text class="muted" x="235" y="238" font-size="10">לחיצה על מאכל בצלחת מורידה אותו פעם אחת</text>
+
+  <rect class="hl" x="165" y="255" width="140" height="70" rx="10"/>
+  <text class="t" x="235" y="297" font-size="18" font-weight="bold">סיימתי</text>
+  <text class="muted" x="235" y="340" font-size="9.5">(כפתור ≥ 120dp)</text>
+
+  <!-- legend -->
+  <text class="muted" x="400" y="375" font-size="11">משבצת מקווקוות = מאכל שלא בתפריט של הארוחה (נשארת ריקה, לחיצה עליה לא עושה כלום) · מודגש = מאכל שנבחר · ○ = כפתור צוות בלחיצה ארוכה</text>
+</svg>
