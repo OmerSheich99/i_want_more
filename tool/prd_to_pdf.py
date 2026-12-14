@@ -39,6 +39,7 @@ pre code { background: none; padding: 0; }
 hr { border: none; border-top: 1px solid #d9dcf3; margin: 14px 0; }
 ul { margin: 4px 0 10px; padding-right: 20px; }
 td.id { white-space: nowrap; }
+span.id { white-space: nowrap; }
 img.diagram { display: block; max-width: 100%; margin: 8px auto; break-inside: avoid; }
 """
 
@@ -54,9 +55,24 @@ def split_row(line: str) -> list[str]:
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+def cell_html(cell: str) -> str:
+    """A list of IDs ("AC-1.8, AC-1.10") wraps only after a comma, never inside an ID."""
+    if re.fullmatch(r"(?:(?:FR|NFR|AC|US)-[\d.]+)(?:, (?:FR|NFR|AC|US)-[\d.]+)+", cell):
+        return ", ".join(f'<span class="id">{x}</span>' for x in cell.split(", "))
+    return inline(cell)
+
+
 def cell_class(cell: str) -> str:
-    """Requirement IDs (FR-1.2, AC-1.13, NFR-1.10) must not wrap."""
-    return ' class="id"' if re.fullmatch(r"(FR|NFR|AC|US)-[\d.]+", cell) else ""
+    """Requirement IDs (FR-1.2, AC-1.13, NFR-1.10) must not wrap.
+
+    A cell with Latin text and no Hebrew (file paths, class names) is laid out
+    left-to-right, so the bidi algorithm does not reorder its parentheses and
+    commas inside the RTL page. It stays right-aligned like the other cells.
+    """
+    attrs = ' class="id"' if re.fullmatch(r"(FR|NFR|AC|US)-[\d.]+", cell) else ""
+    if re.search(r"[A-Za-z]", cell) and not re.search(r"[֐-׿]", cell):
+        attrs += ' dir="ltr"'
+    return attrs
 
 
 def convert(md: str, base: Path) -> str:
@@ -105,7 +121,7 @@ def convert(md: str, base: Path) -> str:
             body = [split_row(r) for r in rows[2:]]
             t = ["<table><thead><tr>"] + [f"<th>{inline(c)}</th>" for c in header] + ["</tr></thead><tbody>"]
             for r in body:
-                t += ["<tr>"] + [f"<td{cell_class(c)}>{inline(c)}</td>" for c in r] + ["</tr>"]
+                t += ["<tr>"] + [f"<td{cell_class(c)}>{cell_html(c)}</td>" for c in r] + ["</tr>"]
             t.append("</tbody></table>")
             out.append("".join(t))
         elif s.startswith("- "):
