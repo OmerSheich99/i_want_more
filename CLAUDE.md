@@ -33,6 +33,11 @@ Sprint 01 features (status kept up to date here):
   Install on any device: Settings → System → Languages → Text-to-speech output → Speech Services by
   Google → ⚙ → Install voice data → Hebrew → download (or `adb shell am start -a
   android.speech.tts.engine.INSTALL_TTS_DATA`). Re-check offline on the real kindergarten tablet.
+  **How TTS is verified:** the emulators give Omer no sound, so on emulators TTS is checked from the
+  log only: the app line `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch`
+  (which voice) and `AudioTrack: stop(...) called with N frames delivered` (audio was produced).
+  Each feature's verification step reports these for both emulators. Omer will check the actual
+  sound himself on his physical tablet (USB / Wireless debugging).
 - **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
   Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
   down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
