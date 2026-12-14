@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_routes.dart';
+import '../../models/handwash_step.dart';
+import '../handwash/handwash_screen.dart';
 import 'meal_controller.dart';
 import 'widgets/child_card.dart';
 
@@ -52,7 +55,14 @@ class MealChildrenScreen extends StatelessWidget {
                 key: ValueKey(child.id),
                 child: child,
                 progress: meal.progressOf(child.id),
-                // Handwashing navigation is wired in the next step.
+                onTap: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.handwash,
+                  arguments: HandwashArgs(
+                    childId: child.id,
+                    phase: HandwashPhase.before,
+                  ),
+                ),
               );
             },
           );

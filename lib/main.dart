@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/app_routes.dart';
 import 'core/app_theme.dart';
+import 'core/services/tts_service.dart';
 import 'data/child_repository.dart';
 import 'data/local_meal_repository.dart';
 import 'features/meal/meal_controller.dart';
@@ -22,14 +23,18 @@ Future<void> main() async {
 }
 
 class IWantMoreApp extends StatelessWidget {
-  const IWantMoreApp({super.key, required this.prefs});
+  const IWantMoreApp({super.key, required this.prefs, this.tts});
 
   final SharedPreferences prefs;
+
+  /// Injected in tests; the real Android TTS engine otherwise.
+  final TtsService? tts;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        Provider<TtsService>(create: (_) => tts ?? FlutterTtsService()),
         ChangeNotifierProvider(
           create: (_) => MealController(
             mealRepository: LocalMealRepository(prefs),
@@ -51,6 +56,7 @@ class IWantMoreApp extends StatelessWidget {
         ],
         initialRoute: AppRoutes.home,
         routes: AppRoutes.table,
+        onGenerateRoute: AppRoutes.onGenerateRoute,
       ),
     );
   }
