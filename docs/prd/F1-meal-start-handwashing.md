@@ -105,7 +105,7 @@
 | מסך | מטרה | פעולות זמינות | מעבר אל |
 |-----|------|----------------|---------|
 | S02a · בחירת ארוחה (צוות) | בחירת הארוחה הפעילה | בוקר / צהריים / פרי | S03 |
-| S03 · ילדי הארוחה (צוות) | סטטוס של כל ילד | לחיצה על ילד "ממתין" → שטיפה "לפני". כפתור "סיום אכילה ← שטיפת ידיים" → שטיפה "אחרי" | S04 |
+| S03 · ילדי הארוחה (צוות) | סטטוס של כל ילד | לחיצה על ילד "ממתין" ← שטיפה "לפני". כפתור "סיום אכילה ← שטיפת ידיים" ← שטיפה "אחרי" | S04 |
 | S04 · שטיפת ידיים (מצב ילד) | רצף ויזואלי לפני הארוחה ואחריה | "הבא", "סיימתי", "השמע שוב", וכפתור צוות בלחיצה ארוכה | S05 (בסיום "לפני") או S03 (בסיום "אחרי" או ביציאה) |
 
 **תרשים 1 · Wireframe: מסך ילדי הארוחה (S03) ומסך שטיפת הידיים (S04).**
@@ -116,7 +116,7 @@
 **תרשים 2 · User Flow: המסלול של ילד אחד בארוחה.**
 התרשים מראה את סדר המסכים מרגע שהצוות פותח ארוחה ועד שהילד מסיים. רצף "אחרי" מתחיל רק מכפתור של הצוות (FR-1.11) ולא אוטומטית. השמות זהים לשמות המסכים בטבלה שלמעלה.
 
-בית → "ארוחה" → בחירת ארוחה (S02a) → ילדי הארוחה (S03) → [לחיצה על ילד] → שטיפה "לפני" (S04, 5 שלבים) → לוח בחירה (S05, F2) → ילדי הארוחה (S03) → [סיום אכילה] → שטיפה "אחרי" (S04, 5 שלבים) → ילדי הארוחה (S03).
+בית ← "ארוחה" ← בחירת ארוחה (S02a) ← ילדי הארוחה (S03) ← [לחיצה על ילד] ← שטיפה "לפני" (S04, 5 שלבים) ← לוח בחירה (S05, F2) ← ילדי הארוחה (S03) ← [סיום אכילה] ← שטיפה "אחרי" (S04, 5 שלבים) ← ילדי הארוחה (S03).
 
 ## 11. נתונים וממשקים חיצוניים
 בספרינט 01 הנתונים נשמרים מקומית (shared_preferences, בפורמט JSON) מאחורי ממשק Repository, כדי שאפשר יהיה להחליף אותו ב-Firestore בלי לשנות את ממשק המשתמש.
@@ -178,8 +178,25 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, כך שכל דרישה תפנה לקבצים ולמחלקות בפועל.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`). כל קריטריוני הקבלה AC-1.1 – AC-1.16 נבדקו גם ידנית על אמולטור אנדרואיד (14.12.2026).
 
-| דרישה | קובץ / מחלקה |
-|--------|----------------|
-| FR-1.1 – FR-1.16 | ימולא אחרי המימוש |
+| דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
+|--------|----------------|------------|-----|
+| FR-1.1 | `features/home/home_screen.dart` (HomeScreen), `features/meal/meal_type_screen.dart` (MealTypeScreen), `core/app_routes.dart` | `widget_test.dart` | AC-1.1 |
+| FR-1.2 | `features/meal/meal_controller.dart` (MealController.openMeal), `models/meal_session.dart`, `data/local_meal_repository.dart` | `meal_controller_test.dart` | AC-1.1, AC-1.2 |
+| FR-1.3 | `features/meal/meal_children_screen.dart` (MealChildrenScreen), `features/meal/widgets/child_card.dart` (ChildCard), `data/seed_data.dart` | `widget_test.dart` | AC-1.1 |
+| FR-1.4 | `models/child_meal_progress.dart` (MealProgressStatus), `features/meal/widgets/child_card.dart` (StatusStyle) | `meal_controller_test.dart` | AC-1.14 |
+| FR-1.5 | `features/meal/widgets/child_card.dart` (ChildCard.onTap), `features/handwash/handwash_screen.dart` (HandwashArgs) | `handwash_flow_test.dart` | AC-1.3, AC-1.14 |
+| FR-1.6 | `data/seed_data.dart`, `models/handwash_step.dart` (HandwashStep) | `handwash_flow_test.dart` | AC-1.4 |
+| FR-1.7 | `core/services/tts_service.dart` (FlutterTtsService), `features/handwash/handwash_screen.dart` | `handwash_flow_test.dart` | AC-1.3, AC-1.12 |
+| FR-1.8 | `features/handwash/widgets/transition_strip.dart` (TransitionStrip), `features/handwash/handwash_screen.dart` | `handwash_flow_test.dart` | AC-1.3, AC-1.7 |
+| FR-1.9 | `features/handwash/handwash_screen.dart` (HandwashScreen.tapLock) | `handwash_flow_test.dart` | AC-1.4, AC-1.13 |
+| FR-1.10 | `features/handwash/handwash_screen.dart`, `features/meal/meal_controller.dart` (completeHandwash), `features/choice_board/choice_board_screen.dart` | `handwash_flow_test.dart` | AC-1.5 |
+| FR-1.11 | `features/meal/widgets/child_card.dart` (ChildCard.onFinishEating), `models/child_meal_progress.dart` (canStartAfter) | `handwash_flow_test.dart` | AC-1.6 |
+| FR-1.12 | `features/handwash/handwash_screen.dart`, `features/meal/meal_controller.dart` (completeHandwash) | `handwash_flow_test.dart` | AC-1.7 |
+| FR-1.13 | `features/handwash/widgets/staff_exit_button.dart` (StaffExitButton), `features/handwash/handwash_screen.dart` (PopScope) | `handwash_flow_test.dart` | AC-1.8, AC-1.9, AC-1.10, AC-1.15 |
+| FR-1.14 | `data/meal_repository.dart` (MealRepository), `data/local_meal_repository.dart` (LocalMealRepository) | `local_meal_repository_test.dart`, `meal_controller_test.dart` | AC-1.11, AC-1.16 |
+| FR-1.15 | `features/handwash/handwash_screen.dart` | `handwash_flow_test.dart` | AC-1.12 |
+| FR-1.16 | `features/meal/meal_children_screen.dart`, `features/meal/meal_controller.dart` (doneCount) | `handwash_flow_test.dart` | AC-1.7 |
+
+בסוף רצף "לפני" נפתח בשלב זה מסך זמני (`choice_board_screen.dart`), עד שלוח הבחירה ימומש בפיצ'ר F2.
