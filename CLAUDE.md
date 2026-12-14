@@ -33,11 +33,10 @@ Sprint 01 features (status kept up to date here):
   Install on any device: Settings → System → Languages → Text-to-speech output → Speech Services by
   Google → ⚙ → Install voice data → Hebrew → download (or `adb shell am start -a
   android.speech.tts.engine.INSTALL_TTS_DATA`). Re-check offline on the real kindergarten tablet.
-- **Tablet layout (Pixel_Tablet, 1280×800 dp), found 14.12.2026.** F1 main flow AC-1.3–1.7 works.
-  S03: cards stretch to ~380×320 dp while their content stays small in the centre (wasted space);
-  the bottom card row runs under the gesture bar (no bottom SafeArea; same on the phone).
-  S04 is fine (the picture box sits ~40 dp right of centre because the "play again" button shares its row).
-  Not fixed yet; waiting for Omer's decision.
+- **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
+  Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
+  down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
+  full size. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
 - **README.md**: system description, features, setup & run, Screen Pinning instructions (PRD F1 §14),
   Hebrew voice installation (above).
 - **`docs/feature-ownership.md`**: table of features and owner.
