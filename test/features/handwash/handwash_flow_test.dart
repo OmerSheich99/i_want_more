@@ -1,21 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:i_want_more/core/services/tts_service.dart';
-import 'package:i_want_more/features/handwash/handwash_screen.dart';
-import 'package:i_want_more/features/handwash/widgets/staff_exit_button.dart';
-import 'package:i_want_more/main.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-/// Records what would be read aloud.
-class FakeTts implements TtsService {
-  final List<String> spoken = [];
-
-  @override
-  Future<void> speak(String text) async => spoken.add(text);
-
-  @override
-  Future<void> stop() async {}
-}
+import '../../helpers/app_driver.dart';
 
 const _steps = [
   'פותחים את הברז',
@@ -24,53 +10,6 @@ const _steps = [
   'שוטפים במים',
   'מנגבים במגבת',
 ];
-
-Future<FakeTts> openLunchAndTap(WidgetTester tester, String childName) async {
-  tester.view.physicalSize = const Size(1280, 800);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues({});
-  final tts = FakeTts();
-  await tester.pumpWidget(
-    IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: tts),
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('ארוחה'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('צהריים'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(childName));
-  await tester.pumpAndSettle();
-  return tts;
-}
-
-/// Taps "next" and waits past the double-tap lock.
-Future<void> tapNext(WidgetTester tester, String label) async {
-  await tester.tap(find.text(label));
-  await tester.pump(HandwashScreen.tapLock + const Duration(milliseconds: 50));
-  await tester.pumpAndSettle();
-}
-
-Future<void> holdStaffButton(WidgetTester tester) async {
-  final gesture = await tester.startGesture(
-    tester.getCenter(find.byKey(const ValueKey('staffExitButton'))),
-  );
-  await tester.pump(
-    StaffExitButton.holdDuration + const Duration(milliseconds: 100),
-  );
-  await gesture.up();
-  await tester.pumpAndSettle();
-}
-
-/// Runs the whole "before" sequence for the child on screen and returns to S03.
-Future<void> finishBefore(WidgetTester tester) async {
-  for (var i = 0; i < 4; i++) {
-    await tapNext(tester, 'הבא');
-  }
-  await tapNext(tester, 'סיימתי'); // -> choice board
-  await tester.tap(find.text('סיימתי')); // placeholder board -> S03
-  await tester.pumpAndSettle();
-}
 
 void main() {
   testWidgets(
@@ -122,9 +61,8 @@ void main() {
       expect(find.text(_steps[4]), findsOneWidget);
       await tapNext(tester, 'סיימתי');
 
-      expect(find.text('לוח הבחירה של נועה'), findsOneWidget);
-      await tester.tap(find.text('סיימתי'));
-      await tester.pumpAndSettle();
+      expect(choiceBoard, findsOneWidget);
+      await leaveBoard(tester);
       expect(find.text('בארוחה'), findsOneWidget);
       expect(find.text('ממתין'), findsNWidgets(5));
     },
@@ -169,7 +107,7 @@ void main() {
     await holdStaffButton(tester);
     await tester.tap(find.text('דלג על השטיפה'));
     await tester.pumpAndSettle();
-    expect(find.text('לוח הבחירה של דני'), findsOneWidget);
+    expect(choiceBoard, findsOneWidget);
   });
 
   testWidgets('AC-1.6: "finished eating" shows only for a child at the meal', (

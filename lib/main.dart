@@ -8,6 +8,7 @@ import 'core/app_routes.dart';
 import 'core/app_theme.dart';
 import 'core/services/tts_service.dart';
 import 'data/child_repository.dart';
+import 'data/food_repository.dart';
 import 'data/local_meal_repository.dart';
 import 'features/meal/meal_controller.dart';
 
@@ -35,6 +36,7 @@ class IWantMoreApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider<TtsService>(create: (_) => tts ?? FlutterTtsService()),
+        Provider<FoodRepository>(create: (_) => const SeedFoodRepository()),
         ChangeNotifierProvider(
           create: (_) => MealController(
             mealRepository: LocalMealRepository(prefs),

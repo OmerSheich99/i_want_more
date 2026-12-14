@@ -10,11 +10,18 @@ enum StaffExitAction { resume, backToList, skip }
 /// so a child does not leave by accident. It is NOT a security mechanism
 /// (PRD F1, NFR-1.10).
 class StaffExitButton extends StatelessWidget {
-  const StaffExitButton({super.key, required this.onAction});
+  const StaffExitButton({
+    super.key,
+    required this.onAction,
+    this.showSkip = true,
+  });
 
   static const Duration holdDuration = Duration(seconds: 2);
 
   final ValueChanged<StaffExitAction> onAction;
+
+  /// "Skip" belongs to handwashing; the choice board hides it (PRD F2, FR-2.9).
+  final bool showSkip;
 
   Future<void> _openDialog(BuildContext context) async {
     final action = await showDialog<StaffExitAction>(
@@ -22,10 +29,11 @@ class StaffExitButton extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: const Text('אפשרויות צוות'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, StaffExitAction.skip),
-            child: const Text('דלג על השטיפה'),
-          ),
+          if (showSkip)
+            TextButton(
+              onPressed: () => Navigator.pop(context, StaffExitAction.skip),
+              child: const Text('דלג על השטיפה'),
+            ),
           TextButton(
             onPressed: () => Navigator.pop(context, StaffExitAction.backToList),
             child: const Text('חזרה לרשימה'),
