@@ -21,7 +21,7 @@ in the app + a clean commit history. A basic app that works beats an ambitious a
 Sprint 01 features (status kept up to date here):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
-| F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/F1-meal-start-handwashing.md` | not started |
+| F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/F1-meal-start-handwashing.md` | PRD approved; implementation plan next |
 | F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | not started |
 | F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | not started |
 
