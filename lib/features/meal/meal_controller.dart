@@ -12,7 +12,7 @@ import '../../models/selection.dart';
 
 /// State of the active meal: which meal is open and where each child is
 /// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16;
-/// PRD F2, FR-2.7, FR-2.8, FR-2.11).
+/// PRD F2, FR-2.7, FR-2.8, FR-2.11; PRD F3, FR-3.7 – FR-3.9).
 class MealController extends ChangeNotifier {
   MealController({
     required MealRepository mealRepository,
@@ -33,6 +33,9 @@ class MealController extends ChangeNotifier {
   /// Children whose plate is being saved right now (double-tap guard, AC-2.15).
   final Set<String> _saving = {};
 
+  /// True while the meal is being closed (double-tap guard, AC-3.13).
+  bool _closing = false;
+
   List<Child> get children => _children;
   MealSession? get session => _session;
 
@@ -45,6 +48,11 @@ class MealController extends ChangeNotifier {
   ChildMealProgress progressOf(String childId) =>
       _progress[childId] ??
       ChildMealProgress(sessionId: _session?.id ?? '', childId: childId);
+
+  /// Children without a saved choice, in the fixed order. The close-meal
+  /// dialog lists them (FR-3.7).
+  List<Child> get pendingChildren =>
+      _children.where((c) => progressOf(c.id).choseAt == null).toList();
 
   Child childById(String childId) =>
       _children.firstWhere((c) => c.id == childId);
@@ -117,7 +125,10 @@ class MealController extends ChangeNotifier {
   Future<bool> saveChoice(String childId, Map<String, int> quantities) async {
     final session = _session;
     final current = progressOf(childId);
-    if (session == null || !current.canOpenBoard || !_saving.add(childId)) {
+    if (session == null ||
+        !session.isOpen ||
+        !current.canOpenBoard ||
+        !_saving.add(childId)) {
       return false;
     }
     try {
@@ -145,6 +156,30 @@ class MealController extends ChangeNotifier {
       return true;
     } finally {
       _saving.remove(childId);
+    }
+  }
+
+  /// Closes the active meal (FR-3.8). Only its status and closing time
+  /// change: every choice and status stays saved as history.
+  ///
+  /// Returns false and changes nothing if no meal is open or a close is
+  /// already running (AC-3.13). Opening the same meal type again later
+  /// starts a new meal, because only open meals are continued.
+  Future<bool> closeMeal() async {
+    final session = _session;
+    if (session == null || !session.isOpen || _closing) return false;
+    _closing = true;
+    try {
+      final closed = session.copyWith(
+        status: MealSessionStatus.closed,
+        closedAt: _now(),
+      );
+      await _meals.saveSession(closed);
+      _session = closed;
+      notifyListeners();
+      return true;
+    } finally {
+      _closing = false;
     }
   }
 }
