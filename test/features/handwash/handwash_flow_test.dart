@@ -62,6 +62,16 @@ Future<void> holdStaffButton(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Runs the whole "before" sequence for the child on screen and returns to S03.
+Future<void> finishBefore(WidgetTester tester) async {
+  for (var i = 0; i < 4; i++) {
+    await tapNext(tester, 'הבא');
+  }
+  await tapNext(tester, 'סיימתי'); // -> choice board
+  await tester.tap(find.text('סיימתי')); // placeholder board -> S03
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets(
     'AC-1.3: step 1 is shown and read aloud, first stage highlighted',
@@ -75,6 +85,11 @@ void main() {
         find.byKey(const ValueKey('activeStage')),
       );
       expect((active.child as Text).data, 'שטיפה');
+      // ...and it is the first stage: in RTL it is right of "אוכל".
+      expect(
+        tester.getCenter(find.byKey(const ValueKey('activeStage'))).dx,
+        greaterThan(tester.getCenter(find.text('אוכל')).dx),
+      );
     },
   );
 
@@ -155,5 +170,75 @@ void main() {
     await tester.tap(find.text('דלג על השטיפה'));
     await tester.pumpAndSettle();
     expect(find.text('לוח הבחירה של דני'), findsOneWidget);
+  });
+
+  testWidgets('AC-1.6: "finished eating" shows only for a child at the meal', (
+    tester,
+  ) async {
+    await openLunchAndTap(tester, 'נועה');
+    await finishBefore(tester);
+    expect(find.text('סיום אכילה ← שטיפת ידיים'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('c2')),
+        matching: find.text('סיום אכילה ← שטיפת ידיים'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('AC-1.7: the "after" sequence marks the child done', (
+    tester,
+  ) async {
+    await openLunchAndTap(tester, 'נועה');
+    await finishBefore(tester);
+    await tester.tap(find.text('סיום אכילה ← שטיפת ידיים'));
+    await tester.pumpAndSettle();
+
+    // The highlighted stage is the last one: in RTL it is left of "אוכל".
+    final active = tester.getCenter(find.byKey(const ValueKey('activeStage')));
+    final eat = tester.getCenter(find.text('אוכל'));
+    expect(active.dx, lessThan(eat.dx));
+    for (var i = 0; i < 4; i++) {
+      await tapNext(tester, 'הבא');
+    }
+    await tapNext(tester, 'סיימתי');
+
+    expect(find.text('צהריים · 1 מתוך 6 סיימו'), findsOneWidget);
+    expect(find.text('סיים'), findsOneWidget);
+    expect(find.text('סיום אכילה ← שטיפת ידיים'), findsNothing);
+  });
+
+  testWidgets('AC-1.14: tapping a finished child does not open a sequence', (
+    tester,
+  ) async {
+    await openLunchAndTap(tester, 'נועה');
+    await finishBefore(tester);
+    await tester.tap(find.text('סיום אכילה ← שטיפת ידיים'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await tapNext(tester, 'הבא');
+    }
+    await tapNext(tester, 'סיימתי');
+
+    await tester.tap(find.text('נועה'));
+    await tester.pumpAndSettle();
+    expect(find.text('שלב 1 מתוך 5'), findsNothing);
+    expect(find.text('סיים'), findsOneWidget);
+  });
+
+  testWidgets('AC-1.15: staff skip during "after" marks the child done', (
+    tester,
+  ) async {
+    await openLunchAndTap(tester, 'דני');
+    await finishBefore(tester);
+    await tester.tap(find.text('סיום אכילה ← שטיפת ידיים'));
+    await tester.pumpAndSettle();
+    await holdStaffButton(tester);
+    await tester.tap(find.text('דלג על השטיפה'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('צהריים · 1 מתוך 6 סיימו'), findsOneWidget);
+    expect(find.text('סיים'), findsOneWidget);
   });
 }

@@ -63,6 +63,14 @@ class MealChildrenScreen extends StatelessWidget {
                     phase: HandwashPhase.before,
                   ),
                 ),
+                onFinishEating: () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.handwash,
+                  arguments: HandwashArgs(
+                    childId: child.id,
+                    phase: HandwashPhase.after,
+                  ),
+                ),
               );
             },
           );
