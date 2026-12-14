@@ -23,6 +23,10 @@ class FlutterTtsService implements TtsService {
         if (available == true || available == 1) {
           await _tts.setLanguage(lang);
           await _tts.setSpeechRate(0.45); // slow and calm
+          // "Available" can mean the engine supports Hebrew but its voice
+          // data is not downloaded yet; log both for diagnosis.
+          final installed = await _tts.isLanguageInstalled(lang);
+          debugPrint('TTS: using $lang (voice data installed: $installed)');
           return true;
         }
       }
