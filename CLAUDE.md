@@ -29,12 +29,13 @@ Sprint 01 features (status kept up to date here):
 - **Hebrew TTS voice.** Checked 14.12.2026 through the app log line `TTS: using <lang> (voice data installed: …)`.
   Pixel_10_Pro_XL emulator: he-IL voice installed, offline voice `he-il-x-hec-seanet-embedded`, speaks.
   Pixel_Tablet emulator: on 14.12 morning voice data was NOT installed (online voice
-  `he-il-x-hec-server`, silent offline: NFR-1.7 risk). By the F2 check the same day Google TTS had
-  downloaded it in the background: `installed: true`, offline voice `he-il-x-hec-lstm-embedded`.
-  So a fresh device may start without it until it has been online for a while.
-  Install on any device: Settings → System → Languages → Text-to-speech output → Speech Services by
-  Google → ⚙ → Install voice data → Hebrew → download (or `adb shell am start -a
-  android.speech.tts.engine.INSTALL_TTS_DATA`). Re-check offline on the real kindergarten tablet.
+  `he-il-x-hec-server`, silent offline: NFR-1.7 risk). Omer then installed the Hebrew voice manually
+  in the TTS settings; since then: `installed: true`, offline voice `he-il-x-hec-lstm-embedded`.
+  It does NOT download by itself: every device needs the manual install below (goes into README).
+  **Manual install of the Hebrew voice (README instruction):** Settings → System → Languages →
+  Text-to-speech output → Speech Services by Google → ⚙ (settings) → Install voice data → Hebrew
+  (עברית) → download, while online. Then check in the app log, or by listening, that it speaks
+  with the device offline. Re-check offline on the real kindergarten tablet.
   **How TTS is verified:** the emulators give Omer no sound, so on emulators TTS is checked from the
   log only: the app line `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch`
   (which voice) and `AudioTrack: stop(...) called with N frames delivered` (audio was produced).
