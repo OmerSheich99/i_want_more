@@ -178,8 +178,29 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, כך שכל דרישה תפנה לקבצים ולמחלקות בפועל.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`).
 
 | דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
 |--------|----------------|------------|-----|
-| FR-2.1 – FR-2.12 | ימולא אחרי המימוש | | |
+| FR-2.1 | `data/seed_data.dart` (boardLayout), `models/board_item.dart` (BoardItem.slotIndex), `features/choice_board/board_controller.dart` (BoardController.forChild) | `food_repository_test.dart`, `board_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.1, AC-2.2 |
+| FR-2.2 | `data/food_repository.dart` (FoodRepository, SeedFoodRepository), `data/seed_data.dart` (menus, notOnBoard), `features/choice_board/widgets/food_tile.dart` (EmptySlot) | `board_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.1, AC-2.2, AC-2.3, AC-2.7 |
+| FR-2.3 | `features/choice_board/widgets/food_tile.dart` (FoodTile), `models/food.dart` (Food) | `choice_board_flow_test.dart` | AC-2.1 |
+| FR-2.4 | `features/choice_board/choice_board_screen.dart` (_onFoodTap), `core/services/tts_service.dart` (FlutterTtsService) | `choice_board_flow_test.dart` | AC-2.4 |
+| FR-2.5 | `features/choice_board/board_controller.dart` (tapFood, repeatWindow, maxPerFood) | `board_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.5, AC-2.6 |
+| FR-2.6 | `features/choice_board/widgets/plate_view.dart` (PlateView), `features/choice_board/board_controller.dart` (removeOne) | `board_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.8 |
+| FR-2.7 | `features/choice_board/choice_board_screen.dart` (_onDone), `features/meal/meal_controller.dart` (MealController.saveChoice) | `meal_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.9, AC-2.15 |
+| FR-2.8 | `features/choice_board/choice_board_screen.dart` (_confirmRefused), `models/child_meal_progress.dart` (refused) | `meal_controller_test.dart`, `choice_board_flow_test.dart` | AC-2.10 |
+| FR-2.9 | `features/choice_board/choice_board_screen.dart` (PopScope, _onStaffAction), `features/handwash/widgets/staff_exit_button.dart` (showSkip) | `choice_board_flow_test.dart` | AC-2.11, AC-2.12 |
+| FR-2.10 | `features/meal/meal_children_screen.dart`, `features/meal/widgets/child_card.dart` (ChildCard.onTap), `models/child_meal_progress.dart` (canOpenBoard) | `choice_board_flow_test.dart` | AC-2.12, AC-2.13 |
+| FR-2.11 | `models/selection.dart` (Selection), `data/meal_repository.dart` (saveSelections, loadSelections), `data/local_meal_repository.dart` | `local_meal_repository_test.dart`, `meal_controller_test.dart` | AC-2.14, AC-2.15, AC-2.16 |
+| FR-2.12 | `features/choice_board/widgets/food_tile.dart` (FoodTile.selected) | `choice_board_flow_test.dart` | AC-2.4, AC-2.8 |
+
+**בדיקה ידנית (14.12.2026):** על שני אמולטורים במצב לרוחב, טאבלט (Pixel Tablet) וטלפון (Pixel 10 Pro XL). ההקראה נבדקה דרך יומן המערכת: נבחר קול עברי מותקן, ונרשמה הקראה אחת לכל לחיצה שנספרה.
+
+| אופן הבדיקה | קריטריוני קבלה |
+|--------------|----------------|
+| ידנית על שני האמולטורים, וגם בבדיקות אוטומטיות | AC-2.1, AC-2.4 – AC-2.14 |
+| ידנית עם מאיה (אין פסטה במאגר הבטוח שלה), וגם בבדיקות אוטומטיות עם יואב | AC-2.3 |
+| בבדיקות האוטומטיות בלבד | AC-2.2, AC-2.15, AC-2.16 |
+
+**סטייה ידועה:** בטלפון במצב לרוחב המשבצת קטנה מהנדרש, כ-105dp במקום 120dp לפחות (ראו דרישה FR-2.3). בטאבלט, שהוא מכשיר היעד, המשבצת היא כ-230dp.

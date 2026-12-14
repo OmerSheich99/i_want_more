@@ -153,7 +153,7 @@
 ## 14. הנחות, אילוצים, תלויות וסיכונים
 - **אילוצים:** הפיצ'ר צריך להיות מוכן תוך יום אחד, על ידי מפתח יחיד. הנתונים נשמרים מקומית בלבד.
 - **הנחות:** טאבלט אחד משותף לכל הצוות. שלבי השטיפה זהים לכל הילדים.
-- **תלויות:** החבילות `flutter_tts`, `shared_preferences` ו-`provider` (מאושרות ב-CLAUDE.md). המעבר בסוף רצף "לפני" מוביל ללוח הבחירה של F2, ועד ש-F2 ימומש זה מסך זמני. הסטטוס "בחר" נקבע ב-F2.
+- **תלויות:** החבילות `flutter_tts`, `shared_preferences` ו-`provider` (מאושרות ב-CLAUDE.md). המעבר בסוף רצף "לפני" מוביל ללוח הבחירה של F2. הסטטוס "בחר" נקבע ב-F2.
 
 | סיכון | דרך התמודדות |
 |-------|----------------|
@@ -199,4 +199,4 @@
 | FR-1.15 | `features/handwash/handwash_screen.dart` | `handwash_flow_test.dart` | AC-1.12 |
 | FR-1.16 | `features/meal/meal_children_screen.dart`, `features/meal/meal_controller.dart` (doneCount) | `handwash_flow_test.dart` | AC-1.7 |
 
-בסוף רצף "לפני" נפתח בשלב זה מסך זמני (`choice_board_screen.dart`), עד שלוח הבחירה ימומש בפיצ'ר F2.
+בסוף רצף "לפני" נפתח לוח הבחירה (`choice_board_screen.dart`), שמומש בפיצ'ר F2. המיפוי שלו נמצא ב-PRD של F2.
