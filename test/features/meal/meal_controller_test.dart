@@ -5,6 +5,7 @@ import 'package:i_want_more/features/meal/meal_controller.dart';
 import 'package:i_want_more/models/child_meal_progress.dart';
 import 'package:i_want_more/models/handwash_step.dart';
 import 'package:i_want_more/models/meal_type.dart';
+import 'package:i_want_more/models/selection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<MealController> newController() async => MealController(
@@ -105,5 +106,66 @@ void main() {
     expect(second.progressOf('c2').status, MealProgressStatus.atMeal);
     expect(second.progressOf('c3').status, MealProgressStatus.done);
     expect(second.doneCount, 1);
+  });
+
+  Future<MealController> withDaniAtLunch() async {
+    final c = await newController();
+    await c.openMeal(MealType.lunch);
+    await c.completeHandwash('c1', HandwashPhase.before);
+    return c;
+  }
+
+  Future<List<Selection>> savedSelections(MealController c) async =>
+      LocalMealRepository(await SharedPreferences.getInstance())
+          .loadSelections(c.session!.id);
+
+  test('AC-2.9: "done" saves the plate and marks the child chose', () async {
+    final c = await withDaniAtLunch();
+    expect(await c.saveChoice('c1', {'meatball': 2, 'rice': 1}), isTrue);
+
+    final p = c.progressOf('c1');
+    expect(p.status, MealProgressStatus.chose);
+    expect(p.choseAt, DateTime(2026, 12, 14, 12, 30));
+    expect(p.refused, isFalse);
+    final saved = {
+      for (final x in await savedSelections(c)) x.foodId: x.quantity,
+    };
+    expect(saved, {'meatball': 2, 'rice': 1});
+  });
+
+  test('AC-2.10: an empty plate saves "does not want to eat"', () async {
+    final c = await withDaniAtLunch();
+    expect(await c.saveChoice('c1', {}), isTrue);
+    expect(c.progressOf('c1').status, MealProgressStatus.chose);
+    expect(c.progressOf('c1').refused, isTrue);
+    expect(await savedSelections(c), isEmpty);
+  });
+
+  test('AC-2.13: a child who already chose cannot save again', () async {
+    final c = await withDaniAtLunch();
+    await c.saveChoice('c1', {'rice': 1});
+    expect(await c.saveChoice('c1', {'pasta': 1}), isFalse);
+    expect(await c.saveChoice('c2', {'pasta': 1}), isFalse); // still waiting
+    expect((await savedSelections(c)).map((x) => x.foodId), ['rice']);
+  });
+
+  test('AC-2.15: a double "done" saves once', () async {
+    final c = await withDaniAtLunch();
+    final results = await Future.wait([
+      c.saveChoice('c1', {'rice': 1}),
+      c.saveChoice('c1', {'rice': 1}),
+    ]);
+    expect(results.where((r) => r), hasLength(1));
+    expect(await savedSelections(c), hasLength(1));
+  });
+
+  test('AC-2.14: choice and selections survive an app restart', () async {
+    final c = await withDaniAtLunch();
+    await c.saveChoice('c1', {'meatball': 2, 'rice': 1});
+
+    final restarted = await newController();
+    await restarted.openMeal(MealType.lunch);
+    expect(restarted.progressOf('c1').status, MealProgressStatus.chose);
+    expect(await savedSelections(restarted), hasLength(2));
   });
 }

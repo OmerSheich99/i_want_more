@@ -8,9 +8,11 @@ import '../../models/child_meal_progress.dart';
 import '../../models/handwash_step.dart';
 import '../../models/meal_session.dart';
 import '../../models/meal_type.dart';
+import '../../models/selection.dart';
 
 /// State of the active meal: which meal is open and where each child is
-/// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16).
+/// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16;
+/// PRD F2, FR-2.7, FR-2.8, FR-2.11).
 class MealController extends ChangeNotifier {
   MealController({
     required MealRepository mealRepository,
@@ -27,6 +29,9 @@ class MealController extends ChangeNotifier {
   List<Child> _children = const [];
   MealSession? _session;
   final Map<String, ChildMealProgress> _progress = {};
+
+  /// Children whose plate is being saved right now (double-tap guard, AC-2.15).
+  final Set<String> _saving = {};
 
   List<Child> get children => _children;
   MealSession? get session => _session;
@@ -100,5 +105,46 @@ class MealController extends ChangeNotifier {
     _progress[childId] = updated;
     notifyListeners();
     await _meals.saveProgress(updated);
+  }
+
+  /// Saves the plate of a child at the table and marks the child "chose"
+  /// (FR-2.7). An empty [quantities] saves "does not want to eat" (FR-2.8).
+  ///
+  /// Returns false and changes nothing if the child is not at the table or a
+  /// save for the child is already running (AC-2.13, AC-2.15).
+  /// Selections are written first and replace any earlier ones for the child,
+  /// so an interrupted save can be repeated safely.
+  Future<bool> saveChoice(String childId, Map<String, int> quantities) async {
+    final session = _session;
+    final current = progressOf(childId);
+    if (session == null || !current.canOpenBoard || !_saving.add(childId)) {
+      return false;
+    }
+    try {
+      final now = _now();
+      await _meals.saveSelections(session.id, childId, [
+        for (final e in quantities.entries)
+          if (e.value > 0)
+            Selection(
+              id: '${session.id}_${childId}_${e.key}',
+              sessionId: session.id,
+              childId: childId,
+              foodId: e.key,
+              quantity: e.value,
+              createdAt: now,
+            ),
+      ]);
+      final updated = current.copyWith(
+        status: MealProgressStatus.chose,
+        choseAt: now,
+        refused: quantities.values.every((q) => q <= 0),
+      );
+      _progress[childId] = updated;
+      notifyListeners();
+      await _meals.saveProgress(updated);
+      return true;
+    } finally {
+      _saving.remove(childId);
+    }
   }
 }
