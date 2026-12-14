@@ -27,6 +27,8 @@ class ChildMealProgress {
     this.washedAfterAt,
     this.skippedBefore = false,
     this.skippedAfter = false,
+    this.choseAt,
+    this.refused = false,
   });
 
   final String sessionId;
@@ -37,8 +39,18 @@ class ChildMealProgress {
   final bool skippedBefore;
   final bool skippedAfter;
 
+  /// When the child pressed "done" on the choice board (PRD F2, FR-2.7).
+  final DateTime? choseAt;
+
+  /// The child sent an empty plate and staff saved "does not want to eat" (FR-2.8).
+  final bool refused;
+
   /// The "before" handwashing can start only for a waiting child (FR-1.5, AC-1.14).
   bool get canStartBefore => status == MealProgressStatus.waiting;
+
+  /// Tapping the card of a child at the table reopens the choice board,
+  /// without another handwashing (PRD F2, FR-2.10).
+  bool get canOpenBoard => status == MealProgressStatus.atMeal;
 
   /// The staff "finished eating" button is shown only at the table (FR-1.11).
   bool get canStartAfter =>
@@ -50,6 +62,8 @@ class ChildMealProgress {
     DateTime? washedAfterAt,
     bool? skippedBefore,
     bool? skippedAfter,
+    DateTime? choseAt,
+    bool? refused,
   }) => ChildMealProgress(
     sessionId: sessionId,
     childId: childId,
@@ -58,6 +72,8 @@ class ChildMealProgress {
     washedAfterAt: washedAfterAt ?? this.washedAfterAt,
     skippedBefore: skippedBefore ?? this.skippedBefore,
     skippedAfter: skippedAfter ?? this.skippedAfter,
+    choseAt: choseAt ?? this.choseAt,
+    refused: refused ?? this.refused,
   );
 
   Map<String, dynamic> toJson() => {
@@ -68,6 +84,8 @@ class ChildMealProgress {
     'washedAfterAt': washedAfterAt?.toIso8601String(),
     'skippedBefore': skippedBefore,
     'skippedAfter': skippedAfter,
+    'choseAt': choseAt?.toIso8601String(),
+    'refused': refused,
   };
 
   factory ChildMealProgress.fromJson(Map<String, dynamic> json) =>
@@ -79,6 +97,9 @@ class ChildMealProgress {
         washedAfterAt: _date(json['washedAfterAt']),
         skippedBefore: json['skippedBefore'] as bool? ?? false,
         skippedAfter: json['skippedAfter'] as bool? ?? false,
+        // F2 fields; records saved by F1 do not have them.
+        choseAt: _date(json['choseAt']),
+        refused: json['refused'] as bool? ?? false,
       );
 
   static DateTime? _date(Object? v) =>

@@ -6,10 +6,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/child_meal_progress.dart';
 import '../models/meal_session.dart';
 import '../models/meal_type.dart';
+import '../models/selection.dart';
 import 'meal_repository.dart';
 
 /// [MealRepository] stored on the device only, as JSON in shared_preferences
-/// (PRD F1, FR-1.14, NFR-1.9). Nothing is sent to a server.
+/// (PRD F1, FR-1.14, NFR-1.9;
+/// PRD F2, FR-2.11, NFR-2.9). Nothing is sent to a server.
 ///
 /// Empty or corrupted stored data never crashes the app: it is treated as
 /// "no data" (AC-1.16).
@@ -18,6 +20,7 @@ class LocalMealRepository implements MealRepository {
 
   static const String sessionsKey = 'meal_sessions_v1';
   static const String progressKey = 'meal_progress_v1';
+  static const String selectionsKey = 'meal_selections_v1';
 
   final SharedPreferences _prefs;
 
@@ -57,6 +60,26 @@ class LocalMealRepository implements MealRepository {
             .toList()
           ..add(progress);
     await _writeList(progressKey, all.map((p) => p.toJson()));
+  }
+
+  @override
+  Future<List<Selection>> loadSelections(String sessionId) async => _readList(
+    selectionsKey,
+    Selection.fromJson,
+  ).where((x) => x.sessionId == sessionId).toList();
+
+  @override
+  Future<void> saveSelections(
+    String sessionId,
+    String childId,
+    List<Selection> selections,
+  ) async {
+    final all =
+        _readList(selectionsKey, Selection.fromJson)
+            .where((x) => !(x.sessionId == sessionId && x.childId == childId))
+            .toList()
+          ..addAll(selections);
+    await _writeList(selectionsKey, all.map((x) => x.toJson()));
   }
 
   /// Reads a JSON list. Records that cannot be parsed are skipped;

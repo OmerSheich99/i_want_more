@@ -3,6 +3,7 @@ import 'package:i_want_more/data/local_meal_repository.dart';
 import 'package:i_want_more/models/child_meal_progress.dart';
 import 'package:i_want_more/models/meal_session.dart';
 import 'package:i_want_more/models/meal_type.dart';
+import 'package:i_want_more/models/selection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<LocalMealRepository> repoWith(Map<String, Object> values) async {
@@ -17,6 +18,16 @@ final session = MealSession(
   status: MealSessionStatus.open,
   openedAt: DateTime(2026, 12, 14, 12),
 );
+
+Selection sel(String sessionId, String childId, String foodId, int qty) =>
+    Selection(
+      id: '$sessionId-$childId-$foodId',
+      sessionId: sessionId,
+      childId: childId,
+      foodId: foodId,
+      quantity: qty,
+      createdAt: DateTime(2026, 12, 14, 12, 30),
+    );
 
 void main() {
   test('saves and finds an open session by date and meal type', () async {
@@ -73,5 +84,49 @@ void main() {
     });
     final list = await repo.loadProgress('s1');
     expect(list.map((p) => p.childId), ['c1']);
+  });
+
+  test('F1 progress records without F2 fields still load', () async {
+    final repo = await repoWith({
+      LocalMealRepository.progressKey:
+          '[{"sessionId":"s1","childId":"c1","status":"atMeal"}]',
+    });
+    final p = (await repo.loadProgress('s1')).single;
+    expect(p.choseAt, isNull);
+    expect(p.refused, isFalse);
+    expect(p.canOpenBoard, isTrue);
+  });
+
+  // FR-2.11: selections round-trip; AC-2.15: a repeated save does not duplicate.
+  test('selections are replaced per (session, child), not appended', () async {
+    final repo = await repoWith({});
+    await repo.saveSelections('s1', 'c1', [
+      sel('s1', 'c1', 'meatball', 2),
+      sel('s1', 'c1', 'rice', 1),
+    ]);
+    await repo.saveSelections('s1', 'c2', [sel('s1', 'c2', 'pasta', 1)]);
+    await repo.saveSelections('s2', 'c1', [sel('s2', 'c1', 'bread', 1)]);
+    // Same child saved again: replaces, does not add.
+    await repo.saveSelections('s1', 'c1', [
+      sel('s1', 'c1', 'meatball', 2),
+      sel('s1', 'c1', 'rice', 1),
+    ]);
+
+    final s1 = await repo.loadSelections('s1');
+    expect(s1, hasLength(3));
+    final dani = {
+      for (final x in s1.where((x) => x.childId == 'c1')) x.foodId: x.quantity,
+    };
+    expect(dani, {'meatball': 2, 'rice': 1});
+    expect(s1.first.round, 1);
+    expect(s1.first.status, SelectionStatus.selected);
+  });
+
+  // AC-2.16: corrupted selections never crash.
+  test('corrupted selections are treated as empty', () async {
+    final repo = await repoWith({LocalMealRepository.selectionsKey: '[1,2,'});
+    expect(await repo.loadSelections('s1'), isEmpty);
+    await repo.saveSelections('s1', 'c1', [sel('s1', 'c1', 'rice', 1)]);
+    expect(await repo.loadSelections('s1'), hasLength(1));
   });
 }

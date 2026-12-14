@@ -1,6 +1,7 @@
 import '../models/child_meal_progress.dart';
 import '../models/meal_session.dart';
 import '../models/meal_type.dart';
+import '../models/selection.dart';
 
 /// Storage of meal sessions and per-child progress.
 /// Sprint 01 uses [LocalMealRepository]; Firestore can replace it later
@@ -16,4 +17,15 @@ abstract class MealRepository {
 
   /// Inserts or replaces the record of (sessionId, childId).
   Future<void> saveProgress(ChildMealProgress progress);
+
+  /// All saved selections of one session (PRD F2, FR-2.11).
+  Future<List<Selection>> loadSelections(String sessionId);
+
+  /// Replaces all selections of ([sessionId], [childId]) with [selections].
+  /// Replacing (not appending) makes a repeated save harmless (AC-2.15).
+  Future<void> saveSelections(
+    String sessionId,
+    String childId,
+    List<Selection> selections,
+  );
 }
