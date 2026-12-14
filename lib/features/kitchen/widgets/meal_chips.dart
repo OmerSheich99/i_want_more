@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/app_theme.dart';
+import '../../../core/utils/date_key.dart';
 import '../../../models/meal_session.dart';
 
-/// Today's meals at the top of the dashboard; one is selected
-/// (PRD F3, FR-3.2).
+/// Today's meals at the top of the dashboard, open and closed; one may be
+/// selected (PRD F3, FR-3.2, FR-3.10).
 class MealChips extends StatelessWidget {
   const MealChips({
     super.key,
@@ -14,10 +15,19 @@ class MealChips extends StatelessWidget {
   });
 
   final List<MealSession> sessions;
-  final String selectedId;
+  final String? selectedId;
   final ValueChanged<String> onSelected;
 
-  static String labelOf(MealSession s) => '${s.mealType.labelHe} · פתוחה';
+  /// "צהריים · פתוחה" or "בוקר · נסגרה 09:40".
+  static String labelOf(MealSession s) {
+    final closedAt = s.closedAt;
+    final state = s.isOpen
+        ? 'פתוחה'
+        : closedAt == null
+        ? 'נסגרה'
+        : 'נסגרה ${hourMinute(closedAt)}';
+    return '${s.mealType.labelHe} · $state';
+  }
 
   @override
   Widget build(BuildContext context) {

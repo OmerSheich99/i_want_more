@@ -9,8 +9,9 @@ import 'widgets/child_summary_list.dart';
 import 'widgets/meal_chips.dart';
 import 'widgets/totals_panel.dart';
 
-/// S07 · Kitchen dashboard, a staff screen (PRD F3, FR-3.1 – FR-3.6).
-/// Read only: totals to prepare on the right, choices per child on the left.
+/// S07 · Kitchen dashboard, a staff screen (PRD F3, FR-3.1 – FR-3.6,
+/// FR-3.10). Read only: totals to prepare on the right, choices per child on
+/// the left. A meal closed today can be chosen and is marked "נסגרה".
 class KitchenDashboardScreen extends StatefulWidget {
   const KitchenDashboardScreen({super.key});
 
@@ -61,28 +62,41 @@ class _KitchenDashboardScreenState extends State<KitchenDashboardScreen> {
   Widget _buildBody() {
     if (!_kitchen.loaded) return const SizedBox.shrink();
     final summary = _kitchen.summary;
+    final chips = _kitchen.showMealChips
+        ? [
+            MealChips(
+              sessions: _kitchen.sessions,
+              selectedId: summary?.session.id,
+              onSelected: _kitchen.select,
+            ),
+            const SizedBox(height: 8),
+          ]
+        : const <Widget>[];
     if (summary == null) {
-      return const Center(
-        child: Text(
-          'אין ארוחה פתוחה כרגע',
-          style: TextStyle(fontSize: 26, color: Color(0xFF555555)),
-        ),
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ...chips,
+          const Expanded(
+            child: Center(
+              child: Text(
+                'אין ארוחה פתוחה כרגע',
+                style: TextStyle(fontSize: 26, color: Color(0xFF555555)),
+              ),
+            ),
+          ),
+        ],
       );
     }
+    final closed = !summary.session.isOpen;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_kitchen.sessions.length > 1) ...[
-          MealChips(
-            sessions: _kitchen.sessions,
-            selectedId: summary.session.id,
-            onSelected: _kitchen.select,
-          ),
-          const SizedBox(height: 8),
-        ],
+        ...chips,
         Text(
           '${summary.session.mealType.labelHe} · '
-          '${summary.choseCount} מתוך ${summary.childCount} בחרו',
+          '${summary.choseCount} מתוך ${summary.childCount} בחרו'
+          '${closed ? ' · נסגרה (לקריאה בלבד)' : ''}',
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 10),

@@ -123,4 +123,26 @@ void main() {
     expect(find.text('אין ארוחה פתוחה כרגע'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('AC-3.14: a meal closed today can be viewed, read only', (
+    tester,
+  ) async {
+    final k = await today();
+    final meal = await k.baseState();
+    k.at(13, 5);
+    await meal.closeMeal();
+    await openKitchen(tester);
+
+    expect(find.text('אין ארוחה פתוחה כרגע'), findsOneWidget);
+    await tester.tap(find.text('צהריים · נסגרה 13:05'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('צהריים · 3 מתוך 6 בחרו · נסגרה (לקריאה בלבד)'),
+      findsOneWidget,
+    );
+    expect(label('להכנה: קציצה ×3'), findsOneWidget);
+    expect(find.byType(FilledButton), findsNothing);
+    expect(find.byType(TextButton), findsNothing);
+  });
 }

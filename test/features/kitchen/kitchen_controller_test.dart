@@ -199,4 +199,43 @@ void main() {
     expect(kitchen.loaded, isTrue);
     expect(kitchen.summary, isNull);
   });
+
+  group('FR-3.10: meals closed today', () {
+    test('a closed meal is listed but not selected by itself', () async {
+      final m = await k.baseState();
+      k.at(13, 5);
+      await m.closeMeal();
+      final kitchen = k.kitchen();
+      await kitchen.load();
+      expect(kitchen.summary, isNull);
+      expect(kitchen.sessions.single.isOpen, isFalse);
+      expect(kitchen.showMealChips, isTrue);
+    });
+
+    test('AC-3.14: choosing a closed meal shows its summary', () async {
+      final m = await k.baseState();
+      await m.closeMeal();
+      final kitchen = k.kitchen();
+      await kitchen.load();
+      await kitchen.select(kitchen.sessions.single.id);
+      final s = kitchen.summary!;
+      expect(s.session.isOpen, isFalse);
+      expect(lines(s.totals), [('meatball', 3), ('rice', 1), ('pasta', 1)]);
+      // Staying on it across a reload.
+      await kitchen.load();
+      expect(kitchen.summary!.session.isOpen, isFalse);
+    });
+
+    test('a newly opened meal is shown before the closed one', () async {
+      final m = await k.baseState();
+      await m.closeMeal();
+      k.at(13, 10);
+      await m.openMeal(MealType.lunch);
+      final kitchen = k.kitchen();
+      await kitchen.load();
+      expect(kitchen.sessions, hasLength(2));
+      expect(kitchen.summary!.session.isOpen, isTrue);
+      expect(kitchen.summary!.choseCount, 0);
+    });
+  });
 }

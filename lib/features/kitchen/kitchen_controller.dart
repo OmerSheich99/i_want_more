@@ -7,7 +7,8 @@ import '../../data/meal_repository.dart';
 import '../../models/meal_session.dart';
 import 'meal_summary.dart';
 
-/// State of the kitchen dashboard while it is open (PRD F3, FR-3.2, FR-3.6).
+/// State of the kitchen dashboard while it is open (PRD F3, FR-3.2, FR-3.6,
+/// FR-3.10).
 /// Read only: it never changes saved data.
 class KitchenController extends ChangeNotifier {
   KitchenController({
@@ -30,8 +31,13 @@ class KitchenController extends ChangeNotifier {
   MealSummary? _summary;
   bool _loaded = false;
 
-  /// Today's meals that can be shown, oldest first.
+  /// Today's meals, open and closed, oldest first (FR-3.2, FR-3.10).
   List<MealSession> get sessions => _sessions;
+
+  /// True when there is something to choose between: several meals, or a
+  /// meal closed today that can be looked at again.
+  bool get showMealChips =>
+      _sessions.length > 1 || _sessions.any((s) => !s.isOpen);
 
   /// Summary of the selected meal; null when there is none (FR-3.2).
   MealSummary? get summary => _summary;
@@ -40,16 +46,15 @@ class KitchenController extends ChangeNotifier {
   bool get loaded => _loaded;
 
   /// Reads today's meals and the selected one's data again (FR-3.6).
-  /// Keeps the current selection while it is still shown; otherwise selects
-  /// the open meal that was opened last.
+  /// Keeps the current selection while it is still there; otherwise selects
+  /// the open meal that was opened last. A closed meal is shown only when
+  /// staff choose it (FR-3.10).
   Future<void> load() async {
-    final today = dateKey(_now());
-    _sessions = (await _meals.loadSessionsOn(today))
-        .where((s) => s.isOpen)
-        .toList();
+    _sessions = await _meals.loadSessionsOn(dateKey(_now()));
     final keep = _sessions.any((s) => s.id == _selectedId);
     if (!keep) {
-      _selectedId = _sessions.isEmpty ? null : _sessions.last.id;
+      final open = _sessions.where((s) => s.isOpen);
+      _selectedId = open.isEmpty ? null : open.last.id;
     }
     await _buildSummary();
   }
