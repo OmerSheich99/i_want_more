@@ -25,6 +25,25 @@ Sprint 01 features (status kept up to date here):
 | F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | not started |
 | F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | not started |
 
+### Open items (keep current; remove a line only when it is done)
+- **Hebrew TTS voice.** Checked 14.12.2026 through the app log line `TTS: using <lang> (voice data installed: …)`.
+  Pixel_10_Pro_XL emulator: he-IL voice installed, offline voice `he-il-x-hec-seanet-embedded`, speaks.
+  Pixel_Tablet emulator: he-IL supported but voice data NOT installed, so the engine uses the online
+  voice `he-il-x-hec-server`; it speaks only with internet, offline it stays silent (NFR-1.7 risk).
+  Install on any device: Settings → System → Languages → Text-to-speech output → Speech Services by
+  Google → ⚙ → Install voice data → Hebrew → download (or `adb shell am start -a
+  android.speech.tts.engine.INSTALL_TTS_DATA`). Re-check offline on the real kindergarten tablet.
+- **Tablet layout (Pixel_Tablet, 1280×800 dp), found 14.12.2026.** F1 main flow AC-1.3–1.7 works.
+  S03: cards stretch to ~380×320 dp while their content stays small in the centre (wasted space);
+  the bottom card row runs under the gesture bar (no bottom SafeArea; same on the phone).
+  S04 is fine (the picture box sits ~40 dp right of centre because the "play again" button shares its row).
+  Not fixed yet; waiting for Omer's decision.
+- **README.md**: system description, features, setup & run, Screen Pinning instructions (PRD F1 §14),
+  Hebrew voice installation (above).
+- **`docs/feature-ownership.md`**: table of features and owner.
+- **Choice board placeholder**: `lib/features/choice_board/choice_board_screen.dart` is temporary until F2.
+- **Repo check (Omer)**: Public repo, link opened in an Incognito window, no secrets.
+
 Approved scope decisions (Omer, 14.12.2026):
 - Flow: staff picks meal → child → handwashing "before" → choice board → "done" saves the plate.
 - F1: the "after" handwashing is NOT shown right after "done" (the child still eats). Staff triggers it
