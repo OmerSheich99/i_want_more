@@ -170,8 +170,27 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, כך שכל דרישה תפנה לקבצים ולמחלקות בפועל.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`).
 
 | דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
 |--------|----------------|------------|-----|
-| FR-3.1 – FR-3.10 | ימולא אחרי המימוש | | |
+| FR-3.1 | `features/home/home_screen.dart` (HomeScreen), `core/app_routes.dart`, `features/kitchen/kitchen_dashboard_screen.dart` (KitchenDashboardScreen) | `widget_test.dart`, `kitchen_dashboard_test.dart` | AC-3.1 |
+| FR-3.2 | `features/kitchen/kitchen_controller.dart` (KitchenController.load, select), `features/kitchen/widgets/meal_chips.dart` (MealChips), `data/local_meal_repository.dart` (loadSessionsOn) | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart` | AC-3.1, AC-3.2, AC-3.7 |
+| FR-3.3 | `features/kitchen/meal_summary.dart` (MealSummary.totals), `features/kitchen/widgets/totals_panel.dart` (TotalsPanel), `data/food_repository.dart` (boardOrder) | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart`, `food_repository_test.dart` | AC-3.2, AC-3.6 |
+| FR-3.4 | `features/kitchen/meal_summary.dart` (ChildChoice), `features/kitchen/widgets/child_summary_list.dart` (ChildSummaryList) | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart` | AC-3.3 |
+| FR-3.5 | `features/kitchen/meal_summary.dart` (PendingChild), `features/kitchen/widgets/child_summary_list.dart` | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart` | AC-3.4, AC-3.6 |
+| FR-3.6 | `features/kitchen/kitchen_dashboard_screen.dart` (initState, AppLifecycleListener) | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart` | AC-3.5 |
+| FR-3.7 | `features/meal/meal_children_screen.dart` (_closeMeal), `features/meal/widgets/close_meal_dialog.dart` (confirmCloseMeal), `features/meal/meal_controller.dart` (pendingChildren) | `close_meal_test.dart`, `kitchen_controller_test.dart` | AC-3.8, AC-3.9 |
+| FR-3.8 | `features/meal/meal_controller.dart` (MealController.closeMeal), `models/meal_session.dart` (closedAt) | `close_meal_test.dart`, `kitchen_controller_test.dart` | AC-3.10, AC-3.11 |
+| FR-3.9 | `features/meal/meal_controller.dart` (closeMeal), `data/local_meal_repository.dart` (LocalMealRepository) | `kitchen_controller_test.dart`, `close_meal_test.dart`, `local_meal_repository_test.dart` | AC-3.12, AC-3.13 |
+| FR-3.10 | `features/kitchen/kitchen_controller.dart` (showMealChips), `features/kitchen/widgets/meal_chips.dart` (labelOf), `features/kitchen/kitchen_dashboard_screen.dart` | `kitchen_controller_test.dart`, `kitchen_dashboard_test.dart` | AC-3.14 |
+
+**בדיקה ידנית (14.12.2026):** על שני אמולטורים במצב לרוחב, טאבלט (Pixel Tablet) וטלפון (Pixel 10 Pro XL), עם נתונים שנבנו דרך המסכים עצמם (שטיפה, לוח בחירה ו"סיימתי"). כל קריטריוני הקבלה נבדקים גם בבדיקות האוטומטיות.
+
+| אופן הבדיקה | קריטריוני קבלה |
+|--------------|----------------|
+| ידנית בטאבלט | AC-3.2 – AC-3.4, AC-3.8, AC-3.10, AC-3.11, AC-3.14 |
+| ידנית בטלפון | AC-3.1 – AC-3.8, AC-3.12 |
+| בבדיקות האוטומטיות בלבד | AC-3.9, AC-3.13, AC-3.15 |
+
+**סטייה ידועה:** בטלפון במצב לרוחב אין מספיק גובה לכל הדשבורד, ולכן הרשימות נגללות: הסיכום השלישי ו"עוד לא בחרו" מופיעים רק אחרי גלילה. בטאבלט, שהוא מכשיר היעד, הכול מוצג בלי גלילה.
