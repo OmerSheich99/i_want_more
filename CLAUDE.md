@@ -22,14 +22,16 @@ Sprint 01 features (status kept up to date here):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
 | F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/F1-meal-start-handwashing.md` | Done (implemented, verified on emulator, PRD mapping synced) |
-| F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | not started |
+| F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | Done (implemented, verified on both emulators, PRD mapping synced) |
 | F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | not started |
 
 ### Open items (keep current; remove a line only when it is done)
 - **Hebrew TTS voice.** Checked 14.12.2026 through the app log line `TTS: using <lang> (voice data installed: …)`.
   Pixel_10_Pro_XL emulator: he-IL voice installed, offline voice `he-il-x-hec-seanet-embedded`, speaks.
-  Pixel_Tablet emulator: he-IL supported but voice data NOT installed, so the engine uses the online
-  voice `he-il-x-hec-server`; it speaks only with internet, offline it stays silent (NFR-1.7 risk).
+  Pixel_Tablet emulator: on 14.12 morning voice data was NOT installed (online voice
+  `he-il-x-hec-server`, silent offline: NFR-1.7 risk). By the F2 check the same day Google TTS had
+  downloaded it in the background: `installed: true`, offline voice `he-il-x-hec-lstm-embedded`.
+  So a fresh device may start without it until it has been online for a while.
   Install on any device: Settings → System → Languages → Text-to-speech output → Speech Services by
   Google → ⚙ → Install voice data → Hebrew → download (or `adb shell am start -a
   android.speech.tts.engine.INSTALL_TTS_DATA`). Re-check offline on the real kindergarten tablet.
@@ -42,10 +44,11 @@ Sprint 01 features (status kept up to date here):
   Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
   down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
   full size. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
+  S05 (choice board): food tiles are ~105 dp on the phone in landscape (tablet: ~230 dp), below
+  the 120 dp rule; noted as a known deviation in the F2 PRD mapping.
 - **README.md**: system description, features, setup & run, Screen Pinning instructions (PRD F1 §14),
   Hebrew voice installation (above).
 - **`docs/feature-ownership.md`**: table of features and owner.
-- **Choice board placeholder**: `lib/features/choice_board/choice_board_screen.dart` is temporary until F2.
 - **Repo check (Omer)**: Public repo, link opened in an Incognito window, no secrets.
 
 Approved scope decisions (Omer, 14.12.2026):
