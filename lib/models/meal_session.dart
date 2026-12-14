@@ -24,26 +24,26 @@ class MealSession {
   bool get isOpen => status == MealSessionStatus.open;
 
   MealSession copyWith({MealSessionStatus? status}) => MealSession(
-        id: id,
-        date: date,
-        mealType: mealType,
-        status: status ?? this.status,
-        openedAt: openedAt,
-      );
+    id: id,
+    date: date,
+    mealType: mealType,
+    status: status ?? this.status,
+    openedAt: openedAt,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'date': date,
-        'mealType': mealType.name,
-        'status': status.name,
-        'openedAt': openedAt.toIso8601String(),
-      };
+    'id': id,
+    'date': date,
+    'mealType': mealType.name,
+    'status': status.name,
+    'openedAt': openedAt.toIso8601String(),
+  };
 
   factory MealSession.fromJson(Map<String, dynamic> json) => MealSession(
-        id: json['id'] as String,
-        date: json['date'] as String,
-        mealType: MealType.values.byName(json['mealType'] as String),
-        status: MealSessionStatus.values.byName(json['status'] as String),
-        openedAt: DateTime.parse(json['openedAt'] as String),
-      );
+    id: json['id'] as String,
+    date: json['date'] as String,
+    mealType: MealType.values.byName(json['mealType'] as String),
+    status: MealSessionStatus.values.byName(json['status'] as String),
+    openedAt: DateTime.parse(json['openedAt'] as String),
+  );
 }

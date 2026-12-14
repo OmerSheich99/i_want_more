@@ -31,26 +31,31 @@ class LocalMealRepository implements MealRepository {
 
   @override
   Future<void> saveSession(MealSession session) async {
-    final all = _readList(sessionsKey, MealSession.fromJson)
-        .where((s) => s.id != session.id)
-        .toList()
-      ..add(session);
+    final all = _readList(
+      sessionsKey,
+      MealSession.fromJson,
+    ).where((s) => s.id != session.id).toList()..add(session);
     await _writeList(sessionsKey, all.map((s) => s.toJson()));
   }
 
   @override
   Future<List<ChildMealProgress>> loadProgress(String sessionId) async =>
-      _readList(progressKey, ChildMealProgress.fromJson)
-          .where((p) => p.sessionId == sessionId)
-          .toList();
+      _readList(
+        progressKey,
+        ChildMealProgress.fromJson,
+      ).where((p) => p.sessionId == sessionId).toList();
 
   @override
   Future<void> saveProgress(ChildMealProgress progress) async {
-    final all = _readList(progressKey, ChildMealProgress.fromJson)
-        .where((p) =>
-            !(p.sessionId == progress.sessionId && p.childId == progress.childId))
-        .toList()
-      ..add(progress);
+    final all =
+        _readList(progressKey, ChildMealProgress.fromJson)
+            .where(
+              (p) =>
+                  !(p.sessionId == progress.sessionId &&
+                      p.childId == progress.childId),
+            )
+            .toList()
+          ..add(progress);
     await _writeList(progressKey, all.map((p) => p.toJson()));
   }
 

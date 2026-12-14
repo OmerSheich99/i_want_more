@@ -23,7 +23,10 @@ void main() {
     final repo = await repoWith({});
     await repo.saveSession(session);
 
-    expect((await repo.findOpenSession('2026-12-14', MealType.lunch))?.id, 's1');
+    expect(
+      (await repo.findOpenSession('2026-12-14', MealType.lunch))?.id,
+      's1',
+    );
     expect(await repo.findOpenSession('2026-12-14', MealType.fruit), isNull);
     expect(await repo.findOpenSession('2026-12-15', MealType.lunch), isNull);
   });
@@ -39,7 +42,9 @@ void main() {
     const p = ChildMealProgress(sessionId: 's1', childId: 'c1');
     await repo.saveProgress(p);
     await repo.saveProgress(p.copyWith(status: MealProgressStatus.atMeal));
-    await repo.saveProgress(const ChildMealProgress(sessionId: 's2', childId: 'c1'));
+    await repo.saveProgress(
+      const ChildMealProgress(sessionId: 's2', childId: 'c1'),
+    );
 
     final s1 = await repo.loadProgress('s1');
     expect(s1, hasLength(1));
@@ -64,7 +69,7 @@ void main() {
     final repo = await repoWith({
       LocalMealRepository.progressKey:
           '[{"sessionId":"s1","childId":"c1","status":"atMeal"},'
-              '{"sessionId":"s1","childId":"c2","status":"no-such-status"}]',
+          '{"sessionId":"s1","childId":"c2","status":"no-such-status"}]',
     });
     final list = await repo.loadProgress('s1');
     expect(list.map((p) => p.childId), ['c1']);

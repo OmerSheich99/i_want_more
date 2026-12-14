@@ -15,10 +15,7 @@ class AppTheme {
   static const double minStaffButton = 48;
 
   static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: seed,
-      surface: background,
-    );
+    final scheme = ColorScheme.fromSeed(seedColor: seed, surface: background);
     return ThemeData(
       colorScheme: scheme,
       scaffoldBackgroundColor: background,

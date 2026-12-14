@@ -15,7 +15,9 @@ Future<void> pumpApp(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('Home is RTL and navigates to the kitchen screen', (tester) async {
+  testWidgets('Home is RTL and navigates to the kitchen screen', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     final dir = Directionality.of(tester.element(find.text('ארוחה')));
@@ -26,7 +28,9 @@ void main() {
     expect(find.text('בבנייה (F3)'), findsOneWidget);
   });
 
-  testWidgets('AC-1.1: lunch opens with all 6 children waiting', (tester) async {
+  testWidgets('AC-1.1: lunch opens with all 6 children waiting', (
+    tester,
+  ) async {
     await pumpApp(tester);
 
     await tester.tap(find.text('ארוחה'));

@@ -50,26 +50,25 @@ class ChildMealProgress {
     DateTime? washedAfterAt,
     bool? skippedBefore,
     bool? skippedAfter,
-  }) =>
-      ChildMealProgress(
-        sessionId: sessionId,
-        childId: childId,
-        status: status ?? this.status,
-        washedBeforeAt: washedBeforeAt ?? this.washedBeforeAt,
-        washedAfterAt: washedAfterAt ?? this.washedAfterAt,
-        skippedBefore: skippedBefore ?? this.skippedBefore,
-        skippedAfter: skippedAfter ?? this.skippedAfter,
-      );
+  }) => ChildMealProgress(
+    sessionId: sessionId,
+    childId: childId,
+    status: status ?? this.status,
+    washedBeforeAt: washedBeforeAt ?? this.washedBeforeAt,
+    washedAfterAt: washedAfterAt ?? this.washedAfterAt,
+    skippedBefore: skippedBefore ?? this.skippedBefore,
+    skippedAfter: skippedAfter ?? this.skippedAfter,
+  );
 
   Map<String, dynamic> toJson() => {
-        'sessionId': sessionId,
-        'childId': childId,
-        'status': status.name,
-        'washedBeforeAt': washedBeforeAt?.toIso8601String(),
-        'washedAfterAt': washedAfterAt?.toIso8601String(),
-        'skippedBefore': skippedBefore,
-        'skippedAfter': skippedAfter,
-      };
+    'sessionId': sessionId,
+    'childId': childId,
+    'status': status.name,
+    'washedBeforeAt': washedBeforeAt?.toIso8601String(),
+    'washedAfterAt': washedAfterAt?.toIso8601String(),
+    'skippedBefore': skippedBefore,
+    'skippedAfter': skippedAfter,
+  };
 
   factory ChildMealProgress.fromJson(Map<String, dynamic> json) =>
       ChildMealProgress(
@@ -82,5 +81,6 @@ class ChildMealProgress {
         skippedAfter: json['skippedAfter'] as bool? ?? false,
       );
 
-  static DateTime? _date(Object? v) => v == null ? null : DateTime.parse(v as String);
+  static DateTime? _date(Object? v) =>
+      v == null ? null : DateTime.parse(v as String);
 }

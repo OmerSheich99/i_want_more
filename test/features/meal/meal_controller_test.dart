@@ -8,10 +8,10 @@ import 'package:i_want_more/models/meal_type.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<MealController> newController() async => MealController(
-      mealRepository: LocalMealRepository(await SharedPreferences.getInstance()),
-      childRepository: const SeedChildRepository(),
-      clock: () => DateTime(2026, 12, 14, 12, 30),
-    );
+  mealRepository: LocalMealRepository(await SharedPreferences.getInstance()),
+  childRepository: const SeedChildRepository(),
+  clock: () => DateTime(2026, 12, 14, 12, 30),
+);
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -22,8 +22,12 @@ void main() {
 
     expect(c.session?.mealType, MealType.lunch);
     expect(c.children, hasLength(6));
-    expect(c.children.every((ch) => c.progressOf(ch.id).status == MealProgressStatus.waiting),
-        isTrue);
+    expect(
+      c.children.every(
+        (ch) => c.progressOf(ch.id).status == MealProgressStatus.waiting,
+      ),
+      isTrue,
+    );
     expect(c.doneCount, 0);
   });
 
@@ -41,20 +45,23 @@ void main() {
     expect(c.progressOf('c1').status, MealProgressStatus.atMeal);
   });
 
-  test('before -> atMeal, after -> done, with timestamps and counter', () async {
-    final c = await newController();
-    await c.openMeal(MealType.lunch);
+  test(
+    'before -> atMeal, after -> done, with timestamps and counter',
+    () async {
+      final c = await newController();
+      await c.openMeal(MealType.lunch);
 
-    await c.completeHandwash('c2', HandwashPhase.before);
-    expect(c.progressOf('c2').status, MealProgressStatus.atMeal);
-    expect(c.progressOf('c2').washedBeforeAt, isNotNull);
-    expect(c.progressOf('c2').canStartAfter, isTrue);
+      await c.completeHandwash('c2', HandwashPhase.before);
+      expect(c.progressOf('c2').status, MealProgressStatus.atMeal);
+      expect(c.progressOf('c2').washedBeforeAt, isNotNull);
+      expect(c.progressOf('c2').canStartAfter, isTrue);
 
-    await c.completeHandwash('c2', HandwashPhase.after);
-    expect(c.progressOf('c2').status, MealProgressStatus.done);
-    expect(c.progressOf('c2').washedAfterAt, isNotNull);
-    expect(c.doneCount, 1);
-  });
+      await c.completeHandwash('c2', HandwashPhase.after);
+      expect(c.progressOf('c2').status, MealProgressStatus.done);
+      expect(c.progressOf('c2').washedAfterAt, isNotNull);
+      expect(c.doneCount, 1);
+    },
+  );
 
   test('AC-1.9 / AC-1.15: skips are recorded per phase', () async {
     final c = await newController();

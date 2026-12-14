@@ -5,7 +5,11 @@ enum HandwashPhase { before, after }
 
 /// One fixed step of the handwashing sequence (PRD F1, FR-1.6).
 class HandwashStep {
-  const HandwashStep({required this.order, required this.text, required this.icon});
+  const HandwashStep({
+    required this.order,
+    required this.text,
+    required this.icon,
+  });
 
   /// 1-based position in the sequence.
   final int order;
