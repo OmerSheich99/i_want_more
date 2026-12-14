@@ -12,6 +12,10 @@ abstract class MealRepository {
 
   Future<void> saveSession(MealSession session);
 
+  /// All sessions of [date] (yyyy-MM-dd), open and closed, oldest first
+  /// (PRD F3, FR-3.2, FR-3.10).
+  Future<List<MealSession>> loadSessionsOn(String date);
+
   /// All saved progress records of one session.
   Future<List<ChildMealProgress>> loadProgress(String sessionId);
 

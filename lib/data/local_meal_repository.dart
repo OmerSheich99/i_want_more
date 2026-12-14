@@ -11,7 +11,7 @@ import 'meal_repository.dart';
 
 /// [MealRepository] stored on the device only, as JSON in shared_preferences
 /// (PRD F1, FR-1.14, NFR-1.9;
-/// PRD F2, FR-2.11, NFR-2.9). Nothing is sent to a server.
+/// PRD F2, FR-2.11, NFR-2.9; PRD F3, FR-3.8, FR-3.9). Nothing is sent to a server.
 ///
 /// Empty or corrupted stored data never crashes the app: it is treated as
 /// "no data" (AC-1.16).
@@ -31,6 +31,14 @@ class LocalMealRepository implements MealRepository {
     }
     return null;
   }
+
+  @override
+  Future<List<MealSession>> loadSessionsOn(String date) async =>
+      _readList(
+          sessionsKey,
+          MealSession.fromJson,
+        ).where((s) => s.date == date).toList()
+        ..sort((a, b) => a.openedAt.compareTo(b.openedAt));
 
   @override
   Future<void> saveSession(MealSession session) async {

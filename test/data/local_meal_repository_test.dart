@@ -129,4 +129,51 @@ void main() {
     await repo.saveSelections('s1', 'c1', [sel('s1', 'c1', 'rice', 1)]);
     expect(await repo.loadSelections('s1'), hasLength(1));
   });
+
+  // PRD F3, FR-3.8: closing keeps the session with its closing time.
+  test('a closed session keeps its closing time', () async {
+    final repo = await repoWith({});
+    await repo.saveSession(
+      session.copyWith(
+        status: MealSessionStatus.closed,
+        closedAt: DateTime(2026, 12, 14, 13, 5),
+      ),
+    );
+    final saved = (await repo.loadSessionsOn('2026-12-14')).single;
+    expect(saved.isOpen, isFalse);
+    expect(saved.closedAt, DateTime(2026, 12, 14, 13, 5));
+  });
+
+  test('sessions saved before F3 load without a closing time', () async {
+    final repo = await repoWith({
+      LocalMealRepository.sessionsKey:
+          '[{"id":"s1","date":"2026-12-14","mealType":"lunch",'
+          '"status":"open","openedAt":"2026-12-14T12:00:00.000"}]',
+    });
+    final saved = (await repo.loadSessionsOn('2026-12-14')).single;
+    expect(saved.closedAt, isNull);
+    expect(saved.isOpen, isTrue);
+  });
+
+  // PRD F3, FR-3.2: the dashboard reads all of today's meals, oldest first.
+  test('loadSessionsOn returns only that day, oldest first', () async {
+    final repo = await repoWith({});
+    MealSession s(String id, String date, int hour, MealType type) =>
+        MealSession(
+          id: id,
+          date: date,
+          mealType: type,
+          status: MealSessionStatus.open,
+          openedAt: DateTime.parse(
+            '${date}T${hour.toString().padLeft(2, '0')}:00:00',
+          ),
+        );
+    await repo.saveSession(s('lunch', '2026-12-14', 12, MealType.lunch));
+    await repo.saveSession(s('breakfast', '2026-12-14', 8, MealType.breakfast));
+    await repo.saveSession(s('yesterday', '2026-12-13', 12, MealType.lunch));
+
+    final today = await repo.loadSessionsOn('2026-12-14');
+    expect(today.map((x) => x.id), ['breakfast', 'lunch']);
+    expect(await repo.loadSessionsOn('2026-12-15'), isEmpty);
+  });
 }

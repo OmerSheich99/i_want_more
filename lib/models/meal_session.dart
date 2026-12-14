@@ -2,7 +2,8 @@ import 'meal_type.dart';
 
 enum MealSessionStatus { open, closed }
 
-/// One concrete meal on one day (PRD F1, section 11).
+/// One concrete meal on one day (PRD F1, section 11; PRD F3, FR-3.8).
+/// A closed session is kept as history, never deleted.
 /// At most one open session exists per [date] and [mealType].
 class MealSession {
   const MealSession({
@@ -11,6 +12,7 @@ class MealSession {
     required this.mealType,
     required this.status,
     required this.openedAt,
+    this.closedAt,
   });
 
   final String id;
@@ -21,15 +23,20 @@ class MealSession {
   final MealSessionStatus status;
   final DateTime openedAt;
 
+  /// When staff closed the meal; null while it is open.
+  final DateTime? closedAt;
+
   bool get isOpen => status == MealSessionStatus.open;
 
-  MealSession copyWith({MealSessionStatus? status}) => MealSession(
-    id: id,
-    date: date,
-    mealType: mealType,
-    status: status ?? this.status,
-    openedAt: openedAt,
-  );
+  MealSession copyWith({MealSessionStatus? status, DateTime? closedAt}) =>
+      MealSession(
+        id: id,
+        date: date,
+        mealType: mealType,
+        status: status ?? this.status,
+        openedAt: openedAt,
+        closedAt: closedAt ?? this.closedAt,
+      );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -37,6 +44,7 @@ class MealSession {
     'mealType': mealType.name,
     'status': status.name,
     'openedAt': openedAt.toIso8601String(),
+    'closedAt': closedAt?.toIso8601String(),
   };
 
   factory MealSession.fromJson(Map<String, dynamic> json) => MealSession(
@@ -45,5 +53,9 @@ class MealSession {
     mealType: MealType.values.byName(json['mealType'] as String),
     status: MealSessionStatus.values.byName(json['status'] as String),
     openedAt: DateTime.parse(json['openedAt'] as String),
+    // Sessions saved before F3 have no closedAt.
+    closedAt: json['closedAt'] == null
+        ? null
+        : DateTime.parse(json['closedAt'] as String),
   );
 }

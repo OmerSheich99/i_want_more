@@ -14,6 +14,10 @@ abstract class FoodRepository {
 
   /// Ids of the foods on the menu of [type] (FR-2.2).
   Set<String> menuFor(MealType type);
+
+  /// All food ids in their fixed board order (row by row, starting top-right
+  /// in RTL). The kitchen totals use this order (PRD F3, NFR-3.4).
+  List<String> get boardOrder;
 }
 
 class SeedFoodRepository implements FoodRepository {
@@ -32,4 +36,9 @@ class SeedFoodRepository implements FoodRepository {
 
   @override
   Set<String> menuFor(MealType type) => SeedData.menus[type] ?? const {};
+
+  @override
+  List<String> get boardOrder => [
+    for (final row in SeedData.boardLayout) ...row,
+  ];
 }

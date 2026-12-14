@@ -57,4 +57,16 @@ void main() {
       'cucumber',
     });
   });
+
+  // PRD F3, NFR-3.4: kitchen totals follow the fixed board order.
+  test('board order lists every food once, row by row', () {
+    expect(repo.boardOrder, [
+      'bread', 'egg', 'cheese', //
+      'meatball', 'rice', 'pasta',
+      'cucumber', 'apple', 'banana',
+    ]);
+    for (final id in repo.boardOrder) {
+      expect(repo.foodById(id), isNotNull, reason: id);
+    }
+  });
 }
