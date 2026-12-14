@@ -101,6 +101,8 @@ Owner (אפיון ופיתוח): Omer Sheich | Sprint: 01 | Version / date:
 11. Implementation mapping (FR → file/class) — filled after implementation
 ```
 PRDs are written in **Hebrew** (they are submitted to the lecturer). Exported to PDF for Moodle.
+In Hebrew (RTL) text, use ← for 'next/leads to', never →.
+Export with `python tool/prd_to_pdf.py docs/prd/<file>.md` and check the PDF pages before committing.
 
 ## 7. Definition of done for the sprint
 - [ ] 3 features × (PRD + working code + commits)
