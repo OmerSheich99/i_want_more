@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -6,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/app_routes.dart';
 import 'core/app_theme.dart';
+import 'core/services/firebase_connection.dart';
 import 'core/services/tts_service.dart';
 import 'data/child_repository.dart';
 import 'data/food_repository.dart';
@@ -21,6 +24,8 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   final prefs = await SharedPreferences.getInstance();
+  // In the background: the first screen never waits for Firebase.
+  unawaited(FirebaseConnection.connect());
   runApp(IWantMoreApp(prefs: prefs));
 }
 

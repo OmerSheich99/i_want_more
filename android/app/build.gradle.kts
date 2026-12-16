@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// google-services.json is not in git (see README). Without it the app is built
+// without Firebase and works with local storage only.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.omersheich.i_want_more"
     compileSdk = flutter.compileSdkVersion
