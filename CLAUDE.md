@@ -52,11 +52,12 @@ Sprint 01 features (closed):
   Text-to-speech output → Speech Services by Google → ⚙ (settings) → Install voice data → Hebrew
   (עברית) → download, while online. (Now in README §4.) Then check in the app log, or by listening, that it speaks
   with the device offline. Re-check offline on the real kindergarten tablet.
-  **How TTS is verified:** the emulators give Omer no sound, so on emulators TTS is checked from the
-  log only: the app line `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch`
-  (which voice) and `AudioTrack: stop(...) called with N frames delivered` (audio was produced).
-  Each feature's verification step reports these for both emulators. Omer will check the actual
-  sound himself on his physical tablet (USB / Wireless debugging).
+  **How TTS is verified:** since 28.12.2026 Omer hears sound on the Pixel_Tablet emulator and can check
+  speech there by listening. Claude checks TTS from the log on both emulators: the app line
+  `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch` (which voice) and
+  `AudioTrack: stop(...) called with N frames delivered` (audio was produced). Each feature's
+  verification step reports these. The final sound check is still Omer's, on his physical tablet
+  (USB / Wireless debugging).
 - **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
   Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
   down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
