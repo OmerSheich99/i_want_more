@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/quantity_text.dart';
 import '../meal_summary.dart';
 import 'dashboard_panel.dart';
 
 /// "Total to prepare": one large line per food, readable at a glance from
-/// about a metre away (PRD F3, FR-3.3, NFR-3.2).
+/// about a metre away (PRD F3, FR-3.3, NFR-3.2). A food also chosen in an
+/// extra round says how many of the total that is (PRD F4, FR-4.10).
 class TotalsPanel extends StatelessWidget {
   const TotalsPanel({super.key, required this.totals});
 
-  final List<FoodQuantity> totals;
+  final List<FoodTotal> totals;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,9 @@ class TotalsPanel extends StatelessWidget {
               itemBuilder: (context, i) {
                 final t = totals[i];
                 return Semantics(
-                  label: 'להכנה: ${t.food.nameHe} ×${t.quantity}',
+                  label:
+                      'להכנה: ${t.food.nameHe} ×${t.quantity}'
+                      '${t.extraQuantity > 0 ? ', מזה בסבב נוסף ×${t.extraQuantity}' : ''}',
                   excludeSemantics: true,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -45,12 +49,25 @@ class TotalsPanel extends StatelessWidget {
                         Icon(t.food.icon, size: 36, color: scheme.primary),
                         const SizedBox(width: 14),
                         Expanded(
-                          child: Text(
-                            t.food.nameHe,
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w700,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                t.food.nameHe,
+                                style: const TextStyle(
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              if (t.extraQuantity > 0)
+                                Text(
+                                  'מזה בסבב נוסף ${timesLtr(t.extraQuantity)}',
+                                  style: const TextStyle(
+                                    fontSize: 17,
+                                    color: Color(0xFF54407A),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                         // "×3" kept left-to-right inside the RTL layout.

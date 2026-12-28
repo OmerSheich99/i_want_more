@@ -58,6 +58,26 @@ class Kindergarten {
     await m.saveChoice(childId, plate);
   }
 
+  /// Opens an extra round for [childId] and saves [plate] at [hour]:[minute].
+  Future<void> chooseMore(
+    MealController m,
+    String childId,
+    Map<String, int> plate,
+    int hour,
+    int minute,
+  ) async {
+    at(hour, minute);
+    m.startExtraRound(childId);
+    await m.saveChoice(childId, plate);
+  }
+
+  /// PRD F4, section 9, "round 2 state": Dani chose one more meatball.
+  Future<MealController> roundTwoState() async {
+    final m = await baseState();
+    await chooseMore(m, 'c1', {'meatball': 1}, 12, 55);
+    return m;
+  }
+
   /// PRD F3, section 9, "base state": an open lunch.
   Future<MealController> baseState() async {
     final m = meal();

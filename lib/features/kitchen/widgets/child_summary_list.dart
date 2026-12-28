@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/utils/date_key.dart';
+import '../../../core/utils/quantity_text.dart';
 import '../meal_summary.dart';
 import 'dashboard_panel.dart';
 
-/// "Per child": every saved choice in the order the children chose, then
-/// the children who did not choose yet (PRD F3, FR-3.4, FR-3.5).
+/// "Per child": every saved round in the order they were chosen, then the
+/// children who did not choose yet (PRD F3, FR-3.4, FR-3.5; PRD F4, FR-4.9,
+/// FR-4.17).
 class ChildSummaryList extends StatelessWidget {
   const ChildSummaryList({
     super.key,
@@ -43,12 +45,13 @@ class ChildSummaryList extends StatelessWidget {
 
 /// Text of a child's plate, e.g. "קציצה ×2, אורז".
 ///
-/// With [forDisplay], "×2" is wrapped in a left-to-right isolate: in a
-/// Hebrew line the "×" would otherwise attach to the word and show as "2×".
-/// The accessibility label keeps the plain text.
+/// With [forDisplay], "×2" is wrapped by [timesLtr]. The accessibility label
+/// keeps the plain text.
 String plateText(ChildChoice c, {bool forDisplay = false}) {
   if (c.refused) return 'לא רוצה לאכול';
-  String qty(int q) => forDisplay ? '\u2066×$q\u2069' : '×$q';
+  // Saved foods that could not be read are not a refusal.
+  if (c.foods.isEmpty) return 'אין פירוט';
+  String qty(int q) => forDisplay ? timesLtr(q) : '×$q';
   return c.foods
       .map(
         (f) => f.quantity > 1
@@ -68,15 +71,23 @@ class _ChoiceRow extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final c = choice;
     final meta = 'סבב ${c.round} · ${hourMinute(c.choseAt)}';
+    final refusedAt = c.firstRefusedAt;
+    final note = refusedAt == null
+        ? null
+        : 'בהתחלה לא רצה לאכול · ${hourMinute(refusedAt)}';
     return Semantics(
-      label: '${c.child.name}: ${plateText(c)}, $meta',
+      label: ['${c.child.name}: ${plateText(c)}', ?note, meta].join(', '),
       excludeSemantics: true,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        // An extra round stands out calmly: a soft tint, a thicker border and
+        // a bold round number, so colour is not the only sign (NFR-4.7).
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: c.isExtraRound ? const Color(0xFFF1EDF7) : Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: scheme.outlineVariant),
+          border: c.isExtraRound
+              ? Border.all(color: const Color(0xFF54407A), width: 2)
+              : Border.all(color: scheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -98,18 +109,37 @@ class _ChoiceRow extends StatelessWidget {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: Text(
-                plateText(c, forDisplay: true),
-                style: TextStyle(
-                  fontSize: 20,
-                  color: c.refused ? const Color(0xFF6B5422) : null,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    plateText(c, forDisplay: true),
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: c.refused ? const Color(0xFF6B5422) : null,
+                    ),
+                  ),
+                  if (note != null)
+                    Text(
+                      note,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        color: Color(0xFF6B5422),
+                      ),
+                    ),
+                ],
               ),
             ),
             const SizedBox(width: 12),
             Text(
               meta,
-              style: const TextStyle(fontSize: 15, color: Color(0xFF666666)),
+              style: c.isExtraRound
+                  ? const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF54407A),
+                    )
+                  : const TextStyle(fontSize: 15, color: Color(0xFF666666)),
             ),
           ],
         ),
