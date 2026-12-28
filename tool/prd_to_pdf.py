@@ -4,7 +4,7 @@ Supports the Markdown subset used in docs/prd: headings, paragraphs, bullet list
 pipe tables, fenced code blocks, horizontal rules, **bold** and `code`.
 Rendering is done by headless Chrome (no extra Python packages needed).
 
-Usage: python tool/prd_to_pdf.py docs/prd/F1-meal-start-handwashing.md
+Usage: python tool/prd_to_pdf.py docs/prd/sprint-01/F1-meal-start-handwashing.md
 Output: same path with .pdf (the intermediate .html goes to the system temp dir).
 """
 import html

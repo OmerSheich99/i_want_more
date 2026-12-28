@@ -12,18 +12,18 @@ Background docs (read before planning anything):
 - `docs/PRD_I_Want_More_v1.0.pdf` — product-level PRD (37 functional requirements, MoSCoW in section 7).
 - `docs/sprint-01-assignment.md` — what the current sprint must deliver and how it is graded.
 - `docs/PRD_guidelines.pdf` — course guidelines for writing a PRD (local only, gitignored).
-- `docs/prd/` — one PRD per feature (written BEFORE the feature is coded).
+- `docs/prd/sprint-<NN>/` — one PRD per feature, grouped by sprint (written BEFORE the feature is coded).
 
 ## 2. Current sprint: Sprint 01 (deadline Tue 15.12.2026 23:59)
-Deliver **3 new features**, each with: its own PRD in `docs/prd/` + full working implementation integrated
+Deliver **3 new features**, each with: its own PRD in `docs/prd/sprint-01/` + full working implementation integrated
 in the app + a clean commit history. A basic app that works beats an ambitious app that breaks.
 
 Sprint 01 features (status kept up to date here):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
-| F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/F1-meal-start-handwashing.md` | Done (implemented, verified on emulator, PRD mapping synced) |
-| F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/F2-choice-board.md` | Done (implemented, verified on both emulators, PRD mapping synced) |
-| F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/F3-kitchen-dashboard.md` | Done (implemented incl. FR-3.10, verified on both emulators, PRD mapping synced) |
+| F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/sprint-01/F1-meal-start-handwashing.md` | Done (implemented, verified on emulator, PRD mapping synced) |
+| F2 | Child choice board with TTS (FR-10, FR-11, FR-12) | `docs/prd/sprint-01/F2-choice-board.md` | Done (implemented, verified on both emulators, PRD mapping synced) |
+| F3 | Kitchen dashboard & meal closing (FR-15, FR-16, FR-21) | `docs/prd/sprint-01/F3-kitchen-dashboard.md` | Done (implemented incl. FR-3.10, verified on both emulators, PRD mapping synced) |
 
 ### Open items (keep current; remove a line only when it is done)
 - **Hebrew TTS voice.** Checked 14.12.2026 through the app log line `TTS: using <lang> (voice data installed: …)`.
@@ -62,7 +62,7 @@ Approved scope decisions (Omer, 14.12.2026):
   Put the detail into requirements, acceptance criteria and the implementation mapping table.
 
 ## 3. Workflow (mandatory order, per feature)
-1. **PRD** — write `docs/prd/F<n>-<slug>.md` using the template in section 6. Omer approves it.
+1. **PRD** — write `docs/prd/sprint-<NN>/F<n>-<slug>.md` using the template in section 6. Omer approves it.
 2. **Plan** — list files to create/change and the steps. Omer approves.
 3. **Implement** — in small steps; the app must compile after each step.
 4. **Verify** — `flutter analyze` clean, run on the Android emulator, walk the acceptance criteria.
@@ -128,7 +128,7 @@ Owner (אפיון ופיתוח): Omer Sheich | Sprint: 01 | Version / date:
 ```
 PRDs are written in **Hebrew** (they are submitted to the lecturer). Exported to PDF for Moodle.
 In Hebrew (RTL) text, use ← for 'next/leads to', never →.
-Export with `python tool/prd_to_pdf.py docs/prd/<file>.md` and check the PDF pages before committing.
+Export with `python tool/prd_to_pdf.py docs/prd/sprint-<NN>/<file>.md` and check the PDF pages before committing.
 
 ## 7. Definition of done for the sprint
 - [x] 3 features × (PRD + working code + commits)
