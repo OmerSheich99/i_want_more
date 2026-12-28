@@ -175,6 +175,32 @@ void main() {
     expect((await k.repo.loadProgress(sessionId)).last.round, 2);
   });
 
+  testWidgets('two children\'s buttons at once open a round for the first '
+      'child only', (tester) async {
+    final tts = await openStoredLunch(tester);
+    // Called directly: the Navigator drops ordinary touches after a push, but
+    // not other ways of pressing, such as an accessibility service.
+    VoidCallback press(String childId) => tester
+        .widget<ButtonStyleButton>(
+          find.ancestor(
+            of: inCard(childId, 'עוד צלחת'),
+            matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+          ),
+        )
+        .onPressed!;
+    final dani = press('c1');
+    final noa = press('c2');
+    dani();
+    noa();
+    await tester.pumpAndSettle();
+    expect(tts.spoken, ['עוד צלחת']);
+    await leaveBoard(tester);
+    expect(choiceBoard, findsNothing);
+    expect(inCard('c1', 'בסבב נוסף'), findsOneWidget);
+    expect(inCard('c2', 'בחר'), findsOneWidget);
+    expect(inCard('c2', 'עוד צלחת'), findsOneWidget);
+  });
+
   testWidgets('a double tap on "choose a plate" opens one board', (
     tester,
   ) async {

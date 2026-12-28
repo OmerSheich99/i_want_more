@@ -102,10 +102,13 @@ class MealChildrenScreen extends StatelessWidget {
     );
   }
 
+  bool _isCurrent(BuildContext context) =>
+      ModalRoute.of(context)?.isCurrent ?? true;
+
   /// Opens a child screen once: the second tap of a double tap finds this
   /// screen already covered and does nothing.
   void _open(BuildContext context, String route, Object args) {
-    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    if (!_isCurrent(context)) return;
     Navigator.pushNamed(context, route, arguments: args);
   }
 
@@ -116,6 +119,9 @@ class MealChildrenScreen extends StatelessWidget {
     MealController meal,
     String childId,
   ) {
+    // Checked before the round is opened: when two children's buttons are
+    // tapped almost together, the second must not get a round without a board.
+    if (!_isCurrent(context)) return;
     if (!meal.startExtraRound(childId)) return; // double tap (AC-4.17)
     context.read<TtsService>().speak('עוד צלחת');
     _open(context, AppRoutes.choiceBoard, childId);
