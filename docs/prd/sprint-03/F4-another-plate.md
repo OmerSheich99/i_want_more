@@ -6,7 +6,7 @@
 | פיצ'ר | F4 · עוד צלחת (סבב בחירה נוסף) |
 | אחראי (אפיון ופיתוח) | עומר שייך |
 | ספרינט | 03 |
-| גרסה ותאריך | 1.1 · 28.12.2026 |
+| גרסה ותאריך | 1.2 · 28.12.2026 |
 | מסמך אב | PRD I Want More v1.0 (`docs/PRD_I_Want_More_v1.0.pdf`), דרישות FR-18, FR-35 (הסימון "בסבב נוסף"), סיפור משתמש US-5 |
 
 ---
@@ -192,8 +192,39 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, עם קבצים, מחלקות ובדיקות אוטומטיות לכל דרישה.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`).
 
 | דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
 |--------|----------------|------------|-----|
-| FR-4.1 – FR-4.17 | ימולא אחרי המימוש | ימולא אחרי המימוש | — |
+| FR-4.1 | `models/child_meal_progress.dart` (canStartExtraRound), `features/meal/widgets/child_card.dart` (ChildCard) | `another_plate_flow_test.dart`, `extra_round_test.dart` | AC-4.1 |
+| FR-4.2 | `features/meal/meal_controller.dart` (startExtraRound), `features/meal/meal_children_screen.dart` (_anotherPlate) | `extra_round_test.dart`, `another_plate_flow_test.dart` | AC-4.2, AC-4.12, AC-4.17 |
+| FR-4.3 | `features/choice_board/choice_board_screen.dart` (ChoiceBoardScreen), `features/choice_board/board_controller.dart` (BoardController) | `another_plate_flow_test.dart`, `board_controller_test.dart` | AC-4.2 |
+| FR-4.4 | `features/meal/meal_controller.dart` (saveChoice), `data/local_meal_repository.dart` (saveSelections) | `extra_round_test.dart`, `local_meal_repository_test.dart`, `another_plate_flow_test.dart` | AC-4.3, AC-4.18 |
+| FR-4.5 | `features/meal/meal_controller.dart` (cancelExtraRound), `features/choice_board/choice_board_screen.dart` (_confirmEmptyPlate) | `extra_round_test.dart`, `another_plate_flow_test.dart` | AC-4.7, AC-4.8 |
+| FR-4.6 | `models/child_meal_progress.dart` (inExtraRound), `features/meal/widgets/child_card.dart` (statusLabel, StatusStyle) | `another_plate_flow_test.dart` | AC-4.9, AC-4.14 |
+| FR-4.7 | `features/choice_board/choice_board_screen.dart` (_onStaffAction) | `another_plate_flow_test.dart` | AC-4.9 |
+| FR-4.8 | `features/meal/meal_controller.dart` (completeHandwash), `models/child_meal_progress.dart` (lastSavedRound) | `extra_round_test.dart`, `another_plate_flow_test.dart` | AC-4.10 |
+| FR-4.9 | `features/kitchen/meal_summary.dart` (MealSummary.build, ChildChoice), `features/kitchen/widgets/child_summary_list.dart` (ChildSummaryList) | `kitchen_rounds_test.dart` | AC-4.4, AC-4.12 |
+| FR-4.10 | `features/kitchen/meal_summary.dart` (FoodTotal), `features/kitchen/widgets/totals_panel.dart` (TotalsPanel), `core/utils/quantity_text.dart` (timesLtr) | `kitchen_rounds_test.dart` | AC-4.5, AC-4.12 |
+| FR-4.11 | `features/kitchen/meal_summary.dart` (choseCount) | `kitchen_rounds_test.dart` | AC-4.6, AC-4.11 |
+| FR-4.12 | `models/child_meal_progress.dart` (fromJson), `models/selection.dart` (round), `data/local_meal_repository.dart` | `local_meal_repository_test.dart`, `extra_round_test.dart` | AC-4.13, AC-4.14, AC-4.15 |
+| FR-4.13 | `features/meal/widgets/child_card.dart` (statusLabel) | `another_plate_flow_test.dart` | AC-4.3 |
+| FR-4.14 | `features/meal/widgets/close_meal_dialog.dart` (confirmCloseMeal), `features/meal/meal_controller.dart` (extraRoundChildren) | `close_meal_test.dart` | AC-4.16 |
+| FR-4.15 | `features/meal/meal_children_screen.dart` (_anotherPlate), `features/choice_board/choice_board_screen.dart` (_leave), `features/handwash/handwash_screen.dart` (_stopSpeech), `core/services/tts_service.dart` (FlutterTtsService) | `another_plate_flow_test.dart`, `tts_service_test.dart` | AC-4.19, AC-4.20 |
+| FR-4.16 | `models/child_meal_progress.dart` (canChooseFirstPlate), `features/meal/meal_controller.dart` (saveChoice), `features/meal/widgets/child_card.dart` | `extra_round_test.dart`, `another_plate_flow_test.dart` | AC-4.11, AC-4.21 |
+| FR-4.17 | `models/child_meal_progress.dart` (refusedAt), `features/kitchen/meal_summary.dart` (firstRefusedAt), `features/kitchen/widgets/child_summary_list.dart` | `extra_round_test.dart`, `kitchen_rounds_test.dart`, `local_meal_repository_test.dart` | AC-4.11, AC-4.22 |
+
+**שמירה שנקטעה (סעיף 11):** `features/kitchen/meal_summary.dart` (MealSummary.build), עם בדיקות ב-`kitchen_rounds_test.dart` (הקבוצה "interrupted save").
+
+**בדיקה באמולטור (28.12.2026):** מעבר על הזרימה בשני אמולטורים במצב לרוחב, טאבלט (Pixel Tablet) וטלפון (Pixel 10 Pro XL), בלחיצות על המסכים עצמם. המצב ההתחלתי היה ארוחה בפורמט השמירה של ספרינט 01.
+
+| אופן הבדיקה | קריטריוני קבלה |
+|--------------|----------------|
+| באמולטור הטאבלט ובאמולטור הטלפון, וגם בבדיקות האוטומטיות | AC-4.1 – AC-4.18, AC-4.21, AC-4.22 |
+| ההקראה לפי לוג מנוע הדיבור בשני האמולטורים: בקשה אחת, קול עברי מותקן, שמע מלא | AC-4.19 |
+| בבדיקות האוטומטיות בלבד | AC-4.20 |
+
+**סטיות ידועות:**
+- בטלפון במצב לרוחב הכפתורים בכרטיס בגובה של כ-30dp, פחות מ-48dp, ורשימות המטבח נגללות. בטאבלט, שהוא מכשיר היעד, הכפתורים בגובה 62dp, ובטאבלט קטן (960×600dp) בגובה 48dp.
+- בטאבלט נמוך העיגול עם האות מוצג ליד השם ולא מעליו, כדי ששני הכפתורים ייכנסו בגודל מלא.
+- אם המאכלים של סבב 1 לא ניתנים לקריאה (נתונים פגומים), המטבח מציג "אין פירוט" ולא "לא רוצה לאכול".

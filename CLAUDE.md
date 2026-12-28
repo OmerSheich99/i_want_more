@@ -27,7 +27,7 @@ A basic app that works beats an ambitious app that breaks.
 Sprint 03 features, approved by Omer 28.12.2026, built in this order (status kept up to date here):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
-| F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | PRD approved |
+| F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Implemented, waiting for Omer's check |
 | F5 | Amount eaten & dish replacement without deletion (FR-19, FR-20) | `docs/prd/sprint-03/F5-amount-and-replacement.md` | Not started |
 | F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | Not started |
 
@@ -59,9 +59,9 @@ Sprint 01 features (closed):
   verification step reports these. The final sound check is still Omer's, on his physical tablet
   (USB / Wireless debugging).
 - **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
-  Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
-  down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
-  full size. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
+  Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a child card scales its content
+  down, so its buttons ("עוד צלחת", "סיום אכילה") are ~30 dp there, below 48 dp. The target device is
+  a tablet: 62 dp on Pixel_Tablet, 48 dp at 960×600 dp (F4 compact card). Noted in the F4 PRD mapping. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
   S05 (choice board): food tiles are ~105 dp on the phone in landscape (tablet: ~230 dp), below
   the 120 dp rule; noted as a known deviation in the F2 PRD mapping.
   S07 (kitchen dashboard): on the phone the lists scroll (third total and "עוד לא בחרו" below the
