@@ -25,11 +25,13 @@ abstract class MealRepository {
   /// All saved selections of one session (PRD F2, FR-2.11).
   Future<List<Selection>> loadSelections(String sessionId);
 
-  /// Replaces all selections of ([sessionId], [childId]) with [selections].
+  /// Replaces the selections of ([sessionId], [childId], [round]) with
+  /// [selections]; other rounds are never touched (PRD F4, FR-4.4, NFR-4.5).
   /// Replacing (not appending) makes a repeated save harmless (AC-2.15).
   Future<void> saveSelections(
     String sessionId,
     String childId,
-    List<Selection> selections,
-  );
+    List<Selection> selections, {
+    required int round,
+  });
 }

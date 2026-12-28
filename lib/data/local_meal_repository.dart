@@ -80,11 +80,18 @@ class LocalMealRepository implements MealRepository {
   Future<void> saveSelections(
     String sessionId,
     String childId,
-    List<Selection> selections,
-  ) async {
+    List<Selection> selections, {
+    required int round,
+  }) async {
+    assert(selections.every((x) => x.round == round));
     final all =
         _readList(selectionsKey, Selection.fromJson)
-            .where((x) => !(x.sessionId == sessionId && x.childId == childId))
+            .where(
+              (x) =>
+                  !(x.sessionId == sessionId &&
+                      x.childId == childId &&
+                      x.round == round),
+            )
             .toList()
           ..addAll(selections);
     await _writeList(selectionsKey, all.map((x) => x.toJson()));

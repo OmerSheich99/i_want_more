@@ -144,7 +144,7 @@ class MealController extends ChangeNotifier {
               quantity: e.value,
               createdAt: now,
             ),
-      ]);
+      ], round: 1);
       final updated = current.copyWith(
         status: MealProgressStatus.chose,
         choseAt: now,

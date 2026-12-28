@@ -23,7 +23,7 @@ class Selection {
   /// How many times the child chose this food (1–3, FR-2.5).
   final int quantity;
 
-  /// Plate round. Always 1 in Sprint 01 ("another plate" is FR-18).
+  /// Plate round, from 1; "another plate" adds a round (PRD F4, FR-4.4).
   final int round;
   final SelectionStatus status;
   final DateTime createdAt;

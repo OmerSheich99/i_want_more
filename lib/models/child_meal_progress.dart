@@ -29,6 +29,8 @@ class ChildMealProgress {
     this.skippedAfter = false,
     this.choseAt,
     this.refused = false,
+    this.refusedAt,
+    this.round = 1,
   });
 
   final String sessionId;
@@ -39,11 +41,33 @@ class ChildMealProgress {
   final bool skippedBefore;
   final bool skippedAfter;
 
-  /// When the child pressed "done" on the choice board (PRD F2, FR-2.7).
+  /// When the child pressed "done" in the first round (PRD F2, FR-2.7). An
+  /// extra round does not change it; its time is on its selections (PRD F4).
   final DateTime? choseAt;
 
   /// The child sent an empty plate and staff saved "does not want to eat" (FR-2.8).
+  /// Current state: false again once the child chose a first plate (FR-4.16).
   final bool refused;
+
+  /// When the child first refused; kept after a later choice (PRD F4, FR-4.17).
+  final DateTime? refusedAt;
+
+  /// Current plate round, from 1. Above 1 while [status] is "at the meal"
+  /// means an extra round is open and not saved yet (PRD F4, FR-4.6).
+  final int round;
+
+  /// "In an extra round" (PRD F4, FR-4.6).
+  bool get inExtraRound => status == MealProgressStatus.atMeal && round > 1;
+
+  /// The last round whose plate was saved, at least 1. Selections of a later
+  /// round belong to an open round or to an interrupted save.
+  int get lastSavedRound => inExtraRound ? round - 1 : round;
+
+  /// "Another plate" is offered to a child with a saved plate (FR-4.1).
+  bool get canStartExtraRound => status == MealProgressStatus.chose && !refused;
+
+  /// "Choose a plate" is offered to a child who refused (FR-4.16).
+  bool get canChooseFirstPlate => status == MealProgressStatus.chose && refused;
 
   /// The "before" handwashing can start only for a waiting child (FR-1.5, AC-1.14).
   bool get canStartBefore => status == MealProgressStatus.waiting;
@@ -64,6 +88,8 @@ class ChildMealProgress {
     bool? skippedAfter,
     DateTime? choseAt,
     bool? refused,
+    DateTime? refusedAt,
+    int? round,
   }) => ChildMealProgress(
     sessionId: sessionId,
     childId: childId,
@@ -74,6 +100,8 @@ class ChildMealProgress {
     skippedAfter: skippedAfter ?? this.skippedAfter,
     choseAt: choseAt ?? this.choseAt,
     refused: refused ?? this.refused,
+    refusedAt: refusedAt ?? this.refusedAt,
+    round: round ?? this.round,
   );
 
   Map<String, dynamic> toJson() => {
@@ -86,6 +114,8 @@ class ChildMealProgress {
     'skippedAfter': skippedAfter,
     'choseAt': choseAt?.toIso8601String(),
     'refused': refused,
+    'refusedAt': refusedAt?.toIso8601String(),
+    'round': round,
   };
 
   factory ChildMealProgress.fromJson(Map<String, dynamic> json) =>
@@ -100,6 +130,13 @@ class ChildMealProgress {
         // F2 fields; records saved by F1 do not have them.
         choseAt: _date(json['choseAt']),
         refused: json['refused'] as bool? ?? false,
+        // F4 fields. Sprint 01 records have neither: they are round 1, and
+        // the time of a refusal was saved as choseAt.
+        refusedAt: _date(
+          json['refusedAt'] ??
+              (json['refused'] == true ? json['choseAt'] : null),
+        ),
+        round: json['round'] as int? ?? 1,
       );
 
   static DateTime? _date(Object? v) =>
