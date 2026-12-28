@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" font-family="Arial, sans-serif" direction="rtl" xmlns:c2pa="http://c2pa.org/manifest">
+  <style>
+    .panel { fill: #ffffff; stroke: #555; stroke-width: 1.5; }
+    .bar { fill: #f2f2f2; stroke: #888; stroke-width: 1; }
+    .box { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chip { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chipOn { fill: #dde3f5; stroke: #555; stroke-width: 1.2; }
+    .new { fill: #eef1fa; stroke: #555; stroke-width: 2; }
+    .dim { fill: #f7f7f7; stroke: #bbb; stroke-width: 1; stroke-dasharray: 5 4; }
+    .t { fill: #222; text-anchor: middle; }
+    .r { fill: #222; text-anchor: start; }
+    .mr { fill: #666; text-anchor: start; }
+    .muted { fill: #666; text-anchor: middle; }
+  </style>
+  <text class="t" x="400" y="20" font-size="14" font-weight="bold">S03 · כרטיס ילד במסך ילדי הארוחה (צוות) · ארבעה מצבים</text>
+  <rect class="panel" x="605" y="48" width="175" height="192" rx="10"/>
+  <text class="muted" x="692.5" y="40" font-size="12">1. אחרי הבחירה הראשונה</text>
+  <circle cx="692.5" cy="74" r="16" fill="#eee" stroke="#888"/>
+  <text class="t" x="692.5" y="79" font-size="13">ד</text>
+  <text class="t" x="692.5" y="107" font-size="14" font-weight="bold">דני</text>
+  <rect class="chip" x="642.5" y="115" width="100" height="22" rx="11"/>
+  <text class="t" x="692.5" y="130" font-size="12">בחר</text>
+  <rect class="chipOn" x="613" y="148" width="159" height="34" rx="17"/>
+  <text class="t" x="692.5" y="170" font-size="13" font-weight="bold">עוד צלחת [רמקול]</text>
+  <rect class="chip" x="613" y="194" width="159" height="34" rx="17"/>
+  <text class="t" x="692.5" y="216" font-size="12">סיום אכילה ← שטיפת ידיים</text>
+  <rect class="panel" x="410" y="48" width="175" height="192" rx="10"/>
+  <text class="muted" x="497.5" y="40" font-size="12">2. הסבב נפתח, עוד לא נשמר</text>
+  <circle cx="497.5" cy="74" r="16" fill="#eee" stroke="#888"/>
+  <text class="t" x="497.5" y="79" font-size="13">ד</text>
+  <text class="t" x="497.5" y="107" font-size="14" font-weight="bold">דני</text>
+  <rect class="chipOn" x="447.5" y="115" width="100" height="22" rx="11"/>
+  <text class="t" x="497.5" y="130" font-size="12" font-weight="bold">בסבב נוסף</text>
+  <text class="muted" x="497.5" y="169" font-size="10">(לחיצה על הכרטיס ← חזרה ללוח)</text>
+  <rect class="chip" x="418" y="194" width="159" height="34" rx="17"/>
+  <text class="t" x="497.5" y="216" font-size="12">סיום אכילה ← שטיפת ידיים</text>
+  <rect class="panel" x="215" y="48" width="175" height="192" rx="10"/>
+  <text class="muted" x="302.5" y="40" font-size="12">3. אחרי הבחירה בסבב נוסף</text>
+  <circle cx="302.5" cy="74" r="16" fill="#eee" stroke="#888"/>
+  <text class="t" x="302.5" y="79" font-size="13">ד</text>
+  <text class="t" x="302.5" y="107" font-size="14" font-weight="bold">דני</text>
+  <rect class="chip" x="252.5" y="115" width="100" height="22" rx="11"/>
+  <text class="t" x="302.5" y="130" font-size="12">בחר · סבב 2</text>
+  <rect class="chipOn" x="223" y="148" width="159" height="34" rx="17"/>
+  <text class="t" x="302.5" y="170" font-size="13" font-weight="bold">עוד צלחת [רמקול]</text>
+  <rect class="chip" x="223" y="194" width="159" height="34" rx="17"/>
+  <text class="t" x="302.5" y="216" font-size="12">סיום אכילה ← שטיפת ידיים</text>
+  <rect class="panel" x="20" y="48" width="175" height="192" rx="10"/>
+  <text class="muted" x="107.5" y="40" font-size="12">4. סומן 'לא רוצה לאכול'</text>
+  <circle cx="107.5" cy="74" r="16" fill="#eee" stroke="#888"/>
+  <text class="t" x="107.5" y="79" font-size="13">י</text>
+  <text class="t" x="107.5" y="107" font-size="14" font-weight="bold">יואב</text>
+  <rect class="chip" x="57.5" y="115" width="100" height="22" rx="11"/>
+  <text class="t" x="107.5" y="130" font-size="12">בחר</text>
+  <rect class="chipOn" x="28" y="148" width="159" height="34" rx="17"/>
+  <text class="t" x="107.5" y="170" font-size="13" font-weight="bold">בחירת צלחת</text>
+  <rect class="chip" x="28" y="194" width="159" height="34" rx="17"/>
+  <text class="t" x="107.5" y="216" font-size="12">סיום אכילה ← שטיפת ידיים</text>
+  <text class="t" x="400" y="268" font-size="14" font-weight="bold">S07 · דשבורד מטבח (צוות) · דני בחר עוד קציצה בסבב 2</text>
+  <rect class="panel" x="20" y="278" width="760" height="312" rx="10"/>
+  <rect class="bar" x="20" y="278" width="760" height="34" rx="10"/>
+  <text class="r" x="760" y="300" font-size="14">→</text>
+  <text class="r" x="740" y="300" font-size="14" font-weight="bold">דשבורד מטבח</text>
+  <text class="r" x="760" y="334" font-size="13" font-weight="bold">צהריים · 3 מתוך 6 בחרו</text>
+  <rect class="box" x="470" y="344" width="290" height="236" rx="8"/>
+  <text class="r" x="748" y="364" font-size="13" font-weight="bold">סה"כ להכנה</text>
+  <rect class="box" x="484" y="374" width="262" height="60" rx="6"/>
+  <text class="muted" x="716" y="409" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="401" font-size="18" font-weight="bold">קציצה</text>
+  <text class="mr" x="680" y="422" font-size="12">מזה בסבב נוסף ⁦×1⁩</text>
+  <text class="t" x="520" y="412" font-size="20" font-weight="bold" direction="ltr">×4</text>
+  <rect class="box" x="484" y="442" width="262" height="60" rx="6"/>
+  <text class="muted" x="716" y="477" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="479" font-size="18" font-weight="bold">אורז</text>
+  <text class="t" x="520" y="480" font-size="20" font-weight="bold" direction="ltr">×1</text>
+  <rect class="box" x="484" y="510" width="262" height="60" rx="6"/>
+  <text class="muted" x="716" y="545" font-size="10">[סמל]</text>
+  <text class="r" x="680" y="547" font-size="18" font-weight="bold">פסטה</text>
+  <text class="t" x="520" y="548" font-size="20" font-weight="bold" direction="ltr">×1</text>
+  <rect class="box" x="40" y="344" width="415" height="236" rx="8"/>
+  <text class="r" x="443" y="364" font-size="13" font-weight="bold">לפי ילד</text>
+  <rect class="box" x="52" y="372" width="391" height="34" rx="6"/>
+  <circle cx="422" cy="389" r="11" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="393" font-size="11">ד</text>
+  <text class="r" x="402" y="394" font-size="13" font-weight="bold">דני</text>
+  <text class="r" x="365" y="394" font-size="12">קציצה ⁦×2⁩, אורז</text>
+  <text class="mr" x="145" y="394" font-size="11">סבב 1 · 12:41</text>
+  <rect class="box" x="52" y="411" width="391" height="34" rx="6"/>
+  <circle cx="422" cy="428" r="11" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="432" font-size="11">נ</text>
+  <text class="r" x="402" y="433" font-size="13" font-weight="bold">נועה</text>
+  <text class="r" x="365" y="433" font-size="12">קציצה, פסטה</text>
+  <text class="mr" x="145" y="433" font-size="11">סבב 1 · 12:43</text>
+  <rect class="box" x="52" y="450" width="391" height="34" rx="6"/>
+  <circle cx="422" cy="467" r="11" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="471" font-size="11">י</text>
+  <text class="r" x="402" y="472" font-size="13" font-weight="bold">יואב</text>
+  <text class="r" x="365" y="472" font-size="12">לא רוצה לאכול</text>
+  <text class="mr" x="145" y="472" font-size="11">סבב 1 · 12:44</text>
+  <rect class="new" x="52" y="489" width="391" height="34" rx="6"/>
+  <circle cx="422" cy="506" r="11" fill="#eee" stroke="#888"/>
+  <text class="t" x="422" y="510" font-size="11">ד</text>
+  <text class="r" x="402" y="511" font-size="13" font-weight="bold">דני</text>
+  <text class="r" x="365" y="511" font-size="12">קציצה</text>
+  <text class="r" x="145" y="511" font-size="11" font-weight="bold">סבב 2 · 12:55</text>
+  <rect class="dim" x="52" y="530" width="391" height="42" rx="6"/>
+  <text class="r" x="431" y="547" font-size="12" font-weight="bold">עוד לא בחרו</text>
+  <text class="r" x="431" y="564" font-size="12">מאיה (בארוחה) · איתי (ממתין) · שירה (ממתין)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMzlkNzlkYS03MjUzLTQ0MTctYjBlZC0xMjk2NzUzMjJlZmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJXL/Nt9QMUAfNXq6UKb5/YAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMjc2MGFmYi02NDMwLTQ5MWYtYWY2Yi0xNTY4ZjUyNDczMjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNof2JH/esjFIjmNUyL9iTBfQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggyV5Ico7BKzhqnDO2Qetu4AwlrcNIsZd/wJZs1Y7oQV+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKv44BHyHw9eybTfLJ+tZCoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIE4IQYL20kiXJMmTx9/J79uF+bYysUY/Q4cLkDyNt7ilZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSDwZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMzOWQ3OWRhLTcyNTMtNDQxNy1iMGVkLTEyOTY3NTMyMmVmYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYxMzFmMGNlLTRhNDYtNDFjMC1hZDU5LThhZjM5OGJhNmU0N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDJXkhyjsErOGqcM7ZB627gDCWtw0ixl3/AlmzVjuhBX6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg46Mt8m5dcxiiQg0CzvZZ600xxkZaQxNlgL0pHg3/tFOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZYAEt4Vc7uWL54ea5XUHIcc7zs0TJLIXlGhYijWsJV10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJ8vwvAY7WArojz8w+tM0TWTGdK2I0XXqhgzQ11FRXLPTcoW2mx2DUMe17ttCabItTamjxcQxf2dKjbLHXaTgog=</c2pa:manifest></metadata></svg>
