@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/app_routes.dart';
 import '../../core/app_theme.dart';
+import '../../core/services/tts_service.dart';
 import '../../models/handwash_step.dart';
 import '../handwash/handwash_screen.dart';
 import 'meal_controller.dart';
@@ -12,7 +13,8 @@ import 'widgets/child_card.dart';
 import 'widgets/close_meal_dialog.dart';
 
 /// S03 · Children of the active meal (PRD F1, FR-1.3, FR-1.4, FR-1.11, FR-1.16;
-/// PRD F3, FR-3.7, FR-3.8: closing the meal).
+/// PRD F3, FR-3.7, FR-3.8: closing the meal; PRD F4, FR-4.1, FR-4.2, FR-4.6,
+/// FR-4.8, FR-4.15, FR-4.16: another plate).
 class MealChildrenScreen extends StatelessWidget {
   const MealChildrenScreen({super.key});
 
@@ -73,26 +75,23 @@ class MealChildrenScreen extends StatelessWidget {
                   progress: meal.progressOf(child.id),
                   onTap: () => meal.progressOf(child.id).canOpenBoard
                       // FR-2.10: a child at the table goes back to the board.
-                      ? Navigator.pushNamed(
-                          context,
-                          AppRoutes.choiceBoard,
-                          arguments: child.id,
-                        )
-                      : Navigator.pushNamed(
+                      // In an extra round it is the same round (FR-4.6).
+                      ? _open(context, AppRoutes.choiceBoard, child.id)
+                      : _open(
                           context,
                           AppRoutes.handwash,
-                          arguments: HandwashArgs(
+                          HandwashArgs(
                             childId: child.id,
                             phase: HandwashPhase.before,
                           ),
                         ),
-                  onFinishEating: () => Navigator.pushNamed(
+                  onAnotherPlate: () => _anotherPlate(context, meal, child.id),
+                  onChoosePlate: () =>
+                      _open(context, AppRoutes.choiceBoard, child.id),
+                  onFinishEating: () => _open(
                     context,
                     AppRoutes.handwash,
-                    arguments: HandwashArgs(
-                      childId: child.id,
-                      phase: HandwashPhase.after,
-                    ),
+                    HandwashArgs(childId: child.id, phase: HandwashPhase.after),
                   ),
                 );
               },
@@ -101,6 +100,25 @@ class MealChildrenScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Opens a child screen once: the second tap of a double tap finds this
+  /// screen already covered and does nothing.
+  void _open(BuildContext context, String route, Object args) {
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    Navigator.pushNamed(context, route, arguments: args);
+  }
+
+  /// FR-4.2, FR-4.15: opens an extra round, says the request aloud once and
+  /// goes to the board without waiting for the speech to end.
+  void _anotherPlate(
+    BuildContext context,
+    MealController meal,
+    String childId,
+  ) {
+    if (!meal.startExtraRound(childId)) return; // double tap (AC-4.17)
+    context.read<TtsService>().speak('עוד צלחת');
+    _open(context, AppRoutes.choiceBoard, childId);
   }
 
   /// FR-3.7, FR-3.8: confirm, close, and go back to the meal selection.

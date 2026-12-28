@@ -13,11 +13,38 @@ import 'package:shared_preferences/shared_preferences.dart';
 class FakeTts implements TtsService {
   final List<String> spoken = [];
 
-  @override
-  Future<void> speak(String text) async => spoken.add(text);
+  /// The text being read now; null after [stop]. Speech never ends by itself
+  /// here, so a test sees whether it was stopped.
+  String? current;
 
   @override
-  Future<void> stop() async {}
+  Future<void> speak(String text) async {
+    spoken.add(text);
+    current = text;
+  }
+
+  @override
+  Future<void> stop() async => current = null;
+}
+
+/// Starts the app on stored data and continues today's lunch (S03).
+Future<FakeTts> openStoredLunch(
+  WidgetTester tester, {
+  Size size = const Size(1280, 800),
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  final tts = FakeTts();
+  await tester.pumpWidget(
+    IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: tts),
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('ארוחה'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('צהריים'));
+  await tester.pumpAndSettle();
+  return tts;
 }
 
 Future<FakeTts> openLunchAndTap(WidgetTester tester, String childName) async {

@@ -54,9 +54,13 @@ class _HandwashScreenState extends State<HandwashScreen> {
   @override
   void dispose() {
     _unlock?.cancel();
-    _tts.stop();
     super.dispose();
   }
+
+  /// Called when leaving starts, not in dispose(): that runs only after the
+  /// closing animation and could cut off speech started meanwhile on the next
+  /// screen (PRD F4, FR-4.15).
+  void _stopSpeech() => _tts.stop();
 
   void _speak() => _tts.speak(_step.text);
 
@@ -82,6 +86,7 @@ class _HandwashScreenState extends State<HandwashScreen> {
       skipped: skipped,
     );
     if (!mounted) return;
+    _stopSpeech();
     if (args.phase == HandwashPhase.before) {
       // FR-1.10: after "before" the child goes to the choice board (F2).
       Navigator.pushReplacementNamed(
@@ -100,6 +105,7 @@ class _HandwashScreenState extends State<HandwashScreen> {
       case StaffExitAction.resume:
         break;
       case StaffExitAction.backToList:
+        _stopSpeech();
         Navigator.pop(context);
       case StaffExitAction.skip:
         _finish(skipped: true);
