@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../core/utils/date_key.dart';
@@ -12,7 +14,8 @@ import '../../models/selection.dart';
 
 /// State of the active meal: which meal is open and where each child is
 /// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16;
-/// PRD F2, FR-2.7, FR-2.8, FR-2.11; PRD F3, FR-3.7 – FR-3.9).
+/// PRD F2, FR-2.7, FR-2.8, FR-2.11; PRD F3, FR-3.7 – FR-3.9;
+/// PRD F4, FR-4.2 – FR-4.8, FR-4.16, FR-4.17).
 class MealController extends ChangeNotifier {
   MealController({
     required MealRepository mealRepository,
@@ -54,6 +57,10 @@ class MealController extends ChangeNotifier {
   List<Child> get pendingChildren =>
       _children.where((c) => progressOf(c.id).choseAt == null).toList();
 
+  /// Children with an open extra round, in the fixed order (PRD F4, FR-4.14).
+  List<Child> get extraRoundChildren =>
+      _children.where((c) => progressOf(c.id).inExtraRound).toList();
+
   Child childById(String childId) =>
       _children.firstWhere((c) => c.id == childId);
 
@@ -85,7 +92,8 @@ class MealController extends ChangeNotifier {
 
   /// Records the end of a handwashing sequence, completed or skipped by staff
   /// (FR-1.10, FR-1.12, FR-1.13).
-  /// "before" moves a waiting child to the table; "after" marks the child done.
+  /// "before" moves a waiting child to the table; "after" marks the child done
+  /// and drops an extra round that was not saved (PRD F4, FR-4.8).
   Future<void> completeHandwash(
     String childId,
     HandwashPhase phase, {
@@ -106,6 +114,7 @@ class MealController extends ChangeNotifier {
         if (!current.canStartAfter) return;
         updated = current.copyWith(
           status: MealProgressStatus.done,
+          round: current.lastSavedRound,
           washedAfterAt: now,
           skippedAfter: skipped,
         );
@@ -115,19 +124,67 @@ class MealController extends ChangeNotifier {
     await _meals.saveProgress(updated);
   }
 
-  /// Saves the plate of a child at the table and marks the child "chose"
-  /// (FR-2.7). An empty [quantities] saves "does not want to eat" (FR-2.8).
+  /// Opens another round for a child with a saved plate (PRD F4, FR-4.2).
+  /// Earlier rounds are not touched.
   ///
-  /// Returns false and changes nothing if the child is not at the table or a
-  /// save for the child is already running (AC-2.13, AC-2.15).
-  /// Selections are written first and replace any earlier ones for the child,
-  /// so an interrupted save can be repeated safely.
-  Future<bool> saveChoice(String childId, Map<String, int> quantities) async {
+  /// The state changes before this returns, so the second tap of a double tap
+  /// gets false and does nothing (AC-4.17).
+  bool startExtraRound(String childId) {
+    final session = _session;
+    final current = progressOf(childId);
+    if (session == null || !session.isOpen || !current.canStartExtraRound) {
+      return false;
+    }
+    final updated = current.copyWith(
+      status: MealProgressStatus.atMeal,
+      round: current.round + 1,
+    );
+    _progress[childId] = updated;
+    notifyListeners();
+    unawaited(_meals.saveProgress(updated));
+    return true;
+  }
+
+  /// Ends an open extra round without saving a plate: the child goes back to
+  /// the last saved round (PRD F4, FR-4.5). Returns false and changes nothing
+  /// if the child is not in an extra round or its plate is being saved.
+  Future<bool> cancelExtraRound(String childId) async {
     final session = _session;
     final current = progressOf(childId);
     if (session == null ||
         !session.isOpen ||
-        !current.canOpenBoard ||
+        !current.inExtraRound ||
+        _saving.contains(childId)) {
+      return false;
+    }
+    final updated = current.copyWith(
+      status: MealProgressStatus.chose,
+      round: current.lastSavedRound,
+    );
+    _progress[childId] = updated;
+    notifyListeners();
+    await _meals.saveProgress(updated);
+    return true;
+  }
+
+  /// Saves the plate of the child's current round and marks the child "chose"
+  /// (FR-2.7; PRD F4, FR-4.4). In a first round an empty [quantities] saves
+  /// "does not want to eat" (FR-2.8). A child who refused can still save a
+  /// first plate; the time of the refusal is kept (FR-4.16, FR-4.17).
+  ///
+  /// Returns false and changes nothing if the child cannot save a plate, a
+  /// save for the child is already running (AC-2.13, AC-2.15), or the plate is
+  /// empty in an extra round or after a refusal (FR-4.5, FR-4.16).
+  /// Selections are written first and replace only those of the same round,
+  /// so an interrupted save can be repeated safely.
+  Future<bool> saveChoice(String childId, Map<String, int> quantities) async {
+    final session = _session;
+    final current = progressOf(childId);
+    final isEmpty = quantities.values.every((q) => q <= 0);
+    if (session == null ||
+        !session.isOpen ||
+        !current.canSavePlate ||
+        (isEmpty && (current.inExtraRound || current.refused)) ||
         !_saving.add(childId)) {
       return false;
     }
@@ -137,19 +194,24 @@ class MealController extends ChangeNotifier {
         for (final e in quantities.entries)
           if (e.value > 0)
             Selection(
-              id: '${session.id}_${childId}_${e.key}',
+              id: '${session.id}_${childId}_r${current.round}_${e.key}',
               sessionId: session.id,
               childId: childId,
               foodId: e.key,
               quantity: e.value,
+              round: current.round,
               createdAt: now,
             ),
-      ], round: 1);
-      final updated = current.copyWith(
-        status: MealProgressStatus.chose,
-        choseAt: now,
-        refused: quantities.values.every((q) => q <= 0),
-      );
+      ], round: current.round);
+      final updated = current.inExtraRound
+          // choseAt and refused keep describing the first round.
+          ? current.copyWith(status: MealProgressStatus.chose)
+          : current.copyWith(
+              status: MealProgressStatus.chose,
+              choseAt: now,
+              refused: isEmpty,
+              refusedAt: isEmpty ? current.refusedAt ?? now : null,
+            );
       _progress[childId] = updated;
       notifyListeners();
       await _meals.saveProgress(updated);

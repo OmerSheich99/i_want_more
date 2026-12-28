@@ -76,6 +76,10 @@ class ChildMealProgress {
   /// without another handwashing (PRD F2, FR-2.10).
   bool get canOpenBoard => status == MealProgressStatus.atMeal;
 
+  /// A plate can be saved: the child is at the table, or refused before and
+  /// now chooses a first plate (PRD F4, FR-4.16).
+  bool get canSavePlate => canOpenBoard || canChooseFirstPlate;
+
   /// The staff "finished eating" button is shown only at the table (FR-1.11).
   bool get canStartAfter =>
       status == MealProgressStatus.atMeal || status == MealProgressStatus.chose;
