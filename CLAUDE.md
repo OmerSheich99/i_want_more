@@ -2,6 +2,9 @@
 
 Read this file fully at the start of every session. It is the single source of truth for how we work.
 
+**Language:** always answer Omer in Hebrew: summaries, plans, questions and answer options. Code, identifiers,
+comments, commit messages and this file stay in English.
+
 ## 1. What this project is
 An AAC (Augmentative & Alternative Communication) + nutrition-tracking app for non-verbal / minimally verbal
 children on the autism spectrum in special-education kindergartens, plus the kindergarten staff and parents.
