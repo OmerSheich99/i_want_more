@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" width="800" height="720" font-family="Arial, sans-serif" direction="rtl" xmlns:c2pa="http://c2pa.org/manifest">
+  <style>
+    .panel { fill: #ffffff; stroke: #555; stroke-width: 1.5; }
+    .bar { fill: #f2f2f2; stroke: #888; stroke-width: 1; }
+    .box { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chip { fill: #ffffff; stroke: #888; stroke-width: 1; }
+    .chipOn { fill: #dde3f5; stroke: #555; stroke-width: 1.2; }
+    .new { fill: #eef1fa; stroke: #555; stroke-width: 2; }
+    .dim { fill: #f7f7f7; stroke: #bbb; stroke-width: 1; stroke-dasharray: 5 4; }
+    .t { fill: #222; text-anchor: middle; }
+    .r { fill: #222; text-anchor: start; }
+    .mr { fill: #666; text-anchor: start; }
+    .muted { fill: #666; text-anchor: middle; }
+  </style>
+  <text class="t" x="400" y="20" font-size="14" font-weight="bold">S06 · כרטיס ילד בארוחה (צוות) · נועה, אחרי החלפה</text>
+  <rect class="panel" x="20" y="30" width="760" height="250" rx="10"/>
+  <rect class="bar" x="20" y="30" width="760" height="34" rx="10"/>
+  <text class="r" x="760" y="52" font-size="14">→</text>
+  <text class="r" x="740" y="52" font-size="14" font-weight="bold">נועה · צהריים</text>
+  <text class="r" x="760" y="84" font-size="13" font-weight="bold">סבב 1 · 12:43</text>
+  <rect class="box" x="40" y="94" width="720" height="52" rx="8"/>
+  <text class="muted" x="735" y="124" font-size="10">[סמל]</text>
+  <text class="r" x="708" y="125" font-size="16" font-weight="bold">קציצה</text>
+  <rect class="chip" x="480" y="104" width="76" height="32" rx="6"/>
+  <text class="t" x="518" y="125" font-size="12">לא נגע</text>
+  <rect class="chip" x="398" y="104" width="76" height="32" rx="6"/>
+  <text class="t" x="436" y="125" font-size="12">מעט</text>
+  <rect class="chipOn" x="316" y="104" width="76" height="32" rx="6"/>
+  <text class="t" x="354" y="125" font-size="12" font-weight="bold">✓ חצי</text>
+  <rect class="chip" x="234" y="104" width="76" height="32" rx="6"/>
+  <text class="t" x="272" y="125" font-size="12">הכול</text>
+  <rect class="chip" x="52" y="104" width="130" height="32" rx="16"/>
+  <text class="t" x="117" y="125" font-size="12">החלפה</text>
+  <rect class="dim" x="40" y="152" width="720" height="52" rx="8"/>
+  <text class="muted" x="735" y="182" font-size="10">[סמל]</text>
+  <text class="mr" x="708" y="183" font-size="16" text-decoration="line-through">פסטה</text>
+  <text class="mr" x="556" y="183" font-size="12">הוחלף לפני הגשה · 12:50</text>
+  <rect class="new" x="40" y="210" width="720" height="60" rx="8"/>
+  <text class="muted" x="735" y="244" font-size="10">[סמל]</text>
+  <text class="r" x="708" y="237" font-size="16" font-weight="bold">אורז</text>
+  <text class="mr" x="708" y="257" font-size="11">במקום פסטה · לא תועד</text>
+  <rect class="chip" x="480" y="224" width="76" height="32" rx="6"/>
+  <text class="t" x="518" y="245" font-size="12">לא נגע</text>
+  <rect class="chip" x="398" y="224" width="76" height="32" rx="6"/>
+  <text class="t" x="436" y="245" font-size="12">מעט</text>
+  <rect class="chip" x="316" y="224" width="76" height="32" rx="6"/>
+  <text class="t" x="354" y="245" font-size="12">חצי</text>
+  <rect class="chip" x="234" y="224" width="76" height="32" rx="6"/>
+  <text class="t" x="272" y="245" font-size="12">הכול</text>
+  <rect class="chip" x="52" y="214" width="130" height="24" rx="12"/>
+  <text class="t" x="117" y="231" font-size="12">החלפה</text>
+  <rect class="chipOn" x="52" y="242" width="130" height="24" rx="12"/>
+  <text class="t" x="117" y="259" font-size="11" font-weight="bold">ביטול החלפה (דקה)</text>
+  <text class="t" x="540" y="306" font-size="14" font-weight="bold">חלון ההחלפה (S06)</text>
+  <rect class="panel" x="300" y="316" width="480" height="190" rx="10"/>
+  <text class="r" x="762" y="340" font-size="14" font-weight="bold">במקום פסטה</text>
+  <text class="mr" x="762" y="364" font-size="12">סיבה:</text>
+  <rect class="chipOn" x="560" y="352" width="160" height="30" rx="6"/>
+  <text class="t" x="640" y="372" font-size="12" font-weight="bold">✓ הוחלף לפני הגשה</text>
+  <rect class="chip" x="360" y="352" width="190" height="30" rx="6"/>
+  <text class="t" x="455" y="372" font-size="12">נאכל ביס אחד והוחלף</text>
+  <text class="mr" x="762" y="408" font-size="12">מאכל:</text>
+  <rect class="chip" x="640" y="390" width="80" height="44" rx="6"/>
+  <text class="t" x="680" y="417" font-size="13">לחם</text>
+  <rect class="chip" x="550" y="390" width="80" height="44" rx="6"/>
+  <text class="t" x="590" y="417" font-size="13">קציצה</text>
+  <rect class="chipOn" x="460" y="390" width="80" height="44" rx="6"/>
+  <text class="t" x="500" y="417" font-size="13" font-weight="bold">✓ אורז</text>
+  <rect class="chip" x="370" y="390" width="80" height="44" rx="6"/>
+  <text class="t" x="410" y="417" font-size="13">מלפפון</text>
+  <text class="mr" x="762" y="460" font-size="12">כמות:</text>
+  <rect class="chipOn" x="670" y="444" width="50" height="26" rx="6"/>
+  <text class="t" x="695" y="462" font-size="12" font-weight="bold" direction="ltr">×1</text>
+  <rect class="chip" x="610" y="444" width="50" height="26" rx="6"/>
+  <text class="t" x="635" y="462" font-size="12" direction="ltr">×2</text>
+  <rect class="chip" x="550" y="444" width="50" height="26" rx="6"/>
+  <text class="t" x="575" y="462" font-size="12" direction="ltr">×3</text>
+  <rect class="chipOn" x="320" y="466" width="100" height="30" rx="15"/>
+  <text class="t" x="370" y="486" font-size="12" font-weight="bold">אישור</text>
+  <text class="t" x="460" y="486" font-size="12">ביטול</text>
+  <text class="t" x="150" y="306" font-size="14" font-weight="bold">S03 · כרטיס ילד</text>
+  <rect class="panel" x="20" y="316" width="260" height="190" rx="10"/>
+  <rect class="chipOn" x="188" y="326" width="82" height="32" rx="8"/>
+  <text class="t" x="229" y="347" font-size="12" font-weight="bold">תיעוד</text>
+  <circle cx="150" cy="346" r="16" fill="#eee" stroke="#888"/>
+  <text class="t" x="150" y="351" font-size="13">נ</text>
+  <text class="t" x="150" y="380" font-size="14" font-weight="bold">נועה</text>
+  <rect class="chip" x="105" y="388" width="90" height="20" rx="10"/>
+  <text class="t" x="150" y="402" font-size="11">בחר</text>
+  <rect class="chipOn" x="50" y="416" width="200" height="34" rx="17"/>
+  <text class="t" x="150" y="438" font-size="13" font-weight="bold">עוד צלחת [רמקול]</text>
+  <rect class="chip" x="50" y="460" width="200" height="34" rx="17"/>
+  <text class="t" x="150" y="482" font-size="12">סיום אכילה ← שטיפת ידיים</text>
+  <text class="t" x="400" y="532" font-size="14" font-weight="bold">S07 · דשבורד מטבח (צוות) · ההחלפה של נועה</text>
+  <rect class="panel" x="20" y="542" width="760" height="166" rx="10"/>
+  <rect class="box" x="470" y="554" width="290" height="142" rx="8"/>
+  <text class="r" x="748" y="574" font-size="13" font-weight="bold">סה"כ להכנה</text>
+  <rect class="box" x="484" y="584" width="262" height="42" rx="6"/>
+  <text class="r" x="735" y="611" font-size="16" font-weight="bold">קציצה</text>
+  <text class="t" x="520" y="612" font-size="18" font-weight="bold" direction="ltr">×3</text>
+  <rect class="box" x="484" y="634" width="262" height="52" rx="6"/>
+  <text class="r" x="735" y="656" font-size="16" font-weight="bold">אורז</text>
+  <text class="mr" x="735" y="675" font-size="12">מזה בהחלפה ⁦×1⁩</text>
+  <text class="t" x="520" y="667" font-size="18" font-weight="bold" direction="ltr">×2</text>
+  <rect class="box" x="40" y="554" width="415" height="142" rx="8"/>
+  <text class="r" x="443" y="574" font-size="13" font-weight="bold">לפי ילד</text>
+  <rect class="box" x="52" y="584" width="391" height="42" rx="6"/>
+  <text class="r" x="430" y="610" font-size="13" font-weight="bold">נועה</text>
+  <text class="r" x="390" y="610" font-size="12">קציצה,</text>
+  <text class="mr" x="350" y="610" font-size="12" text-decoration="line-through">פסטה</text>
+  <text class="mr" x="317" y="610" font-size="12">(הוחלף)</text>
+  <text class="mr" x="150" y="610" font-size="11">סבב 1 · 12:43</text>
+  <rect class="new" x="52" y="634" width="391" height="52" rx="6"/>
+  <text class="r" x="430" y="665" font-size="13" font-weight="bold">נועה</text>
+  <text class="r" x="390" y="656" font-size="12" font-weight="bold">אורז</text>
+  <text class="mr" x="390" y="675" font-size="11">במקום פסטה · הוחלף לפני הגשה</text>
+  <text class="r" x="150" y="665" font-size="11" font-weight="bold">החלפה · 12:50</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MTQ1N2U0MS1iOTIwLTRkMjAtODhjOS04ZDZhYWJiNmEzNTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFuSIN9WRuHuND+HBynHphYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0YzJmMjBkMi0yYzgyLTQ1MzUtYjg2Ni1lZTYyODZhNWUwMGJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo7qCP6E0eB2S2hNIjDWA6VgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsALEHJ01ihj5MR7KEsKLIFAwnA4IO+0uBH3Me4UPSkykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaL8Z2HwjSJ9CAkku8QWxMEkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIC77ocCLuvPFJ23KnR6/erMGzvi2mjKQ5SrCHQKBuR1DZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgxNDU3ZTQxLWI5MjAtNGQyMC04OGM5LThkNmFhYmI2YTM1Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjcxMzNlMGU5LWVmOTUtNGU3Mi05NzE5LTY5NjBhZWUzYmYwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCwAsQcnTWKGPkxHsoSwosgUDCcDgg77S4Efcx7hQ9KTKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVfxkH9G54ob0XoBNP1o3aIumQepGJjDKcxoUsNgdMh+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggr5hiJ4XauQwxRztS29v9OCVTb9yFDWpFinoT5BA61rF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIyxXmB1dwZUSqKyDEpwC+JAESy/uKo7X7fcscmLJ1RGIaT7JKAVKjusjcu5pGMozCKnj6eiHgjH/MP046XV1dM=</c2pa:manifest></metadata></svg>
