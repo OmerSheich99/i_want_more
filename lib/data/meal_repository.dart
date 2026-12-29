@@ -34,4 +34,13 @@ abstract class MealRepository {
     List<Selection> selections, {
     required int round,
   });
+
+  /// Changes several selections in ONE write (PRD F5, section 11): saves each
+  /// of [save] by its id, in place or at the end, and removes [removeIds].
+  /// A replacement and its undo touch two records; an app that stops in the
+  /// middle leaves either all of the change or none of it.
+  Future<void> updateSelections({
+    List<Selection> save = const [],
+    Set<String> removeIds = const {},
+  });
 }

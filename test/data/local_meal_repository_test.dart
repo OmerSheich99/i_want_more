@@ -275,4 +275,104 @@ void main() {
       expect(p.lastSavedRound, 1);
     });
   });
+
+  group('PRD F5: amounts and replacements', () {
+    test('AC-5.21: F2 and F4 selections load as not documented', () async {
+      final repo = await repoWith({
+        LocalMealRepository.selectionsKey:
+            '[{"id":"s1_c1_rice","sessionId":"s1","childId":"c1",'
+            '"foodId":"rice","quantity":1,"status":"selected",'
+            '"createdAt":"2026-12-14T12:41:00.000"},'
+            '{"id":"s1_c1_r2_rice","sessionId":"s1","childId":"c1",'
+            '"foodId":"rice","quantity":2,"round":2,"status":"selected",'
+            '"createdAt":"2026-12-14T12:55:00.000"}]',
+      });
+      final all = await repo.loadSelections('s1');
+      expect(all.map((x) => x.round), [1, 2]);
+      for (final x in all) {
+        expect(x.amountEaten, isNull);
+        expect(x.isReplaced, isFalse);
+        expect(x.replacedById, isNull);
+        expect(x.replaceReason, isNull);
+      }
+    });
+
+    test('an unknown amount or reason does not lose the food', () async {
+      final repo = await repoWith({
+        LocalMealRepository.selectionsKey:
+            '[{"id":"a","sessionId":"s1","childId":"c1",'
+            '"foodId":"rice","quantity":1,"status":"replaced",'
+            '"amountEaten":"most","replacedById":"b","replaceReason":"other",'
+            '"createdAt":"2026-12-14T12:41:00.000"}]',
+      });
+      final x = (await repo.loadSelections('s1')).single;
+      expect(x.amountEaten, isNull);
+      expect(x.replaceReason, isNull);
+      expect(x.isReplaced, isTrue);
+    });
+
+    test('every field is saved and loaded', () async {
+      final repo = await repoWith({});
+      final x = sel('s1', 'c1', 'rice', 2)
+          .withAmount(AmountEaten.half)
+          .replacedBy('new', ReplaceReason.afterOneBite);
+      await repo.updateSelections(save: [x]);
+      final loaded = (await repo.loadSelections('s1')).single;
+      expect(loaded.toJson(), x.toJson());
+      expect(loaded.amountEaten, AmountEaten.half);
+      expect(loaded.replaceReason, ReplaceReason.afterOneBite);
+      expect(
+        loaded.restored().toJson(),
+        sel('s1', 'c1', 'rice', 2).withAmount(AmountEaten.half).toJson(),
+      );
+      expect(loaded.withAmount(null).amountEaten, isNull);
+    });
+
+    test('a replacement and its undo are one write each', () async {
+      final prefs = _CountingPrefs();
+      final repo = LocalMealRepository(prefs);
+      final rice = sel('s1', 'c1', 'rice', 1);
+      final other = sel('s1', 'c2', 'rice', 1);
+      final bread = sel('s1', 'c1', 'bread', 1);
+      await repo.updateSelections(save: [rice, other]);
+      final before = prefs.values[LocalMealRepository.selectionsKey];
+
+      prefs.writes = 0;
+      final replaced = rice.replacedBy(bread.id, ReplaceReason.beforeServing);
+      await repo.updateSelections(save: [replaced, bread]);
+      expect(prefs.writes, 1);
+      // Changed in place; the new food is added at the end.
+      expect((await repo.loadSelections('s1')).map((x) => x.id), [
+        rice.id,
+        other.id,
+        bread.id,
+      ]);
+
+      await repo.updateSelections(
+        save: [replaced.restored()],
+        removeIds: {bread.id},
+      );
+      expect(prefs.writes, 2);
+      expect(prefs.values[LocalMealRepository.selectionsKey], before);
+    });
+  });
+}
+
+/// Counts writes; only what [LocalMealRepository] uses is implemented.
+class _CountingPrefs implements SharedPreferences {
+  final Map<String, String> values = {};
+  int writes = 0;
+
+  @override
+  String? getString(String key) => values[key];
+
+  @override
+  Future<bool> setString(String key, String value) async {
+    writes++;
+    values[key] = value;
+    return true;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
