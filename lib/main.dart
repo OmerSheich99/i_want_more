@@ -30,12 +30,15 @@ Future<void> main() async {
 }
 
 class IWantMoreApp extends StatelessWidget {
-  const IWantMoreApp({super.key, required this.prefs, this.tts});
+  const IWantMoreApp({super.key, required this.prefs, this.tts, this.clock});
 
   final SharedPreferences prefs;
 
   /// Injected in tests; the real Android TTS engine otherwise.
   final TtsService? tts;
+
+  /// Injected in tests; the real time otherwise.
+  final DateTime Function()? clock;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +54,7 @@ class IWantMoreApp extends StatelessWidget {
           create: (context) => MealController(
             mealRepository: context.read<MealRepository>(),
             childRepository: context.read<ChildRepository>(),
+            clock: clock,
           ),
         ),
       ],

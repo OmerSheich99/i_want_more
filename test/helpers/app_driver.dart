@@ -31,13 +31,20 @@ class FakeTts implements TtsService {
 Future<FakeTts> openStoredLunch(
   WidgetTester tester, {
   Size size = const Size(1280, 800),
+  DateTime Function()? clock,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   final tts = FakeTts();
   await tester.pumpWidget(
-    IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: tts),
+    IWantMoreApp(
+      // A new app each time, also twice in one test (a restart).
+      key: UniqueKey(),
+      prefs: await SharedPreferences.getInstance(),
+      tts: tts,
+      clock: clock,
+    ),
   );
   await tester.pumpAndSettle();
   await tester.tap(find.text('ארוחה'));

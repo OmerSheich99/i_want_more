@@ -63,6 +63,10 @@ class ChildMealProgress {
   /// round belong to an open round or to an interrupted save.
   int get lastSavedRound => inExtraRound ? round - 1 : round;
 
+  /// At least one plate was saved; not true for a child who only refused
+  /// (PRD F5, FR-5.1).
+  bool get hasSavedPlate => choseAt != null && !refused;
+
   /// "Another plate" is offered to a child with a saved plate (FR-4.1).
   bool get canStartExtraRound => status == MealProgressStatus.chose && !refused;
 

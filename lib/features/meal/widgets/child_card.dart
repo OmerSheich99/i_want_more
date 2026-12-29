@@ -7,7 +7,7 @@ import '../../../models/child.dart';
 import '../../../models/child_meal_progress.dart';
 
 /// A fixed card for one child on the meal screen (PRD F1, FR-1.3, FR-1.4,
-/// FR-1.11; PRD F4, FR-4.1, FR-4.6, FR-4.13, FR-4.16).
+/// FR-1.11; PRD F4, FR-4.1, FR-4.6, FR-4.13, FR-4.16; PRD F5, FR-5.1, FR-5.15).
 class ChildCard extends StatelessWidget {
   const ChildCard({
     super.key,
@@ -17,6 +17,8 @@ class ChildCard extends StatelessWidget {
     this.onFinishEating,
     this.onAnotherPlate,
     this.onChoosePlate,
+    this.onDocument,
+    this.documented = false,
   });
 
   final Child child;
@@ -36,6 +38,19 @@ class ChildCard extends StatelessWidget {
   /// "Choose a plate", for a child who refused before (PRD F4, FR-4.16).
   final VoidCallback? onChoosePlate;
 
+  /// "Document" in the corner, for a child with a saved plate (PRD F5, FR-5.1).
+  final VoidCallback? onDocument;
+
+  /// Everything the child got is documented: ✓ on that button (FR-5.15).
+  final bool documented;
+
+  static const double _padding = 10;
+
+  /// Size of the "document" button before scaling, and its distance from the
+  /// card's edge.
+  static const Size _documentSize = Size(80, AppTheme.minStaffButton);
+  static const double _documentInset = 4;
+
   /// Below this height the avatar moves beside the name, so that two buttons
   /// still fit at full size on a small tablet (PRD F4, NFR-4.2).
   static const double _compactBelow = 232;
@@ -53,75 +68,130 @@ class ChildCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: progress.canStartBefore || progress.canOpenBoard ? onTap : null,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: LayoutBuilder(
-            builder: (context, box) {
-              // One scale per card size (all cards share a size, so all scale
-              // alike): content grows on a tablet instead of floating small in
-              // a large card. Base content, with two buttons, is about
-              // 232x280 dp, or 190x280 dp in the compact form.
-              final compact = box.maxHeight < _compactBelow;
-              final s = math
-                  .min(
-                    box.maxHeight / (compact ? 190 : _compactBelow),
-                    box.maxWidth / 280,
-                  )
-                  .clamp(1.0, 1.6);
-              final avatar = CircleAvatar(
-                radius: (compact ? 20 : 24) * s,
-                backgroundColor: scheme.primaryContainer,
-                child: Text(
-                  child.initial,
-                  style: TextStyle(
-                    fontSize: 22 * s,
-                    color: scheme.onPrimaryContainer,
-                  ),
+        child: LayoutBuilder(
+          builder: (context, card) {
+            final box = card.deflate(const EdgeInsets.all(_padding));
+            // One scale per card size (all cards share a size, so all scale
+            // alike): content grows on a tablet instead of floating small in
+            // a large card. Base content, with two buttons, is about
+            // 232x280 dp, or 190x280 dp in the compact form.
+            final compact = box.maxHeight < _compactBelow;
+            final s = math
+                .min(
+                  box.maxHeight / (compact ? 190 : _compactBelow),
+                  box.maxWidth / 280,
+                )
+                .clamp(1.0, 1.6);
+            final avatar = CircleAvatar(
+              radius: (compact ? 20 : 24) * s,
+              backgroundColor: scheme.primaryContainer,
+              child: Text(
+                child.initial,
+                style: TextStyle(
+                  fontSize: 22 * s,
+                  color: scheme.onPrimaryContainer,
                 ),
+              ),
+            );
+            final showDocument = progress.hasSavedPlate;
+            Widget name = Text(
+              child.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 20 * s, fontWeight: FontWeight.w600),
+            );
+            if (showDocument) {
+              // The name stays centred; a long one ends with "…" instead of
+              // going under the corner button (NFR-5.2).
+              final corner =
+                  _documentSize.width * s + _documentInset - _padding + 8;
+              final beside = compact ? (2 * 20 + 8) * s : 0;
+              name = ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(0, box.maxWidth - 2 * corner - beside),
+                ),
+                child: name,
               );
-              final name = Text(
-                child.name,
-                style: TextStyle(fontSize: 20 * s, fontWeight: FontWeight.w600),
-              );
-              // Still scales down on short screens (a phone in landscape).
-              return FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (compact)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          avatar,
-                          SizedBox(width: 8 * s),
-                          name,
-                        ],
-                      )
-                    else ...[
-                      avatar,
-                      SizedBox(height: 6 * s),
-                      name,
-                    ],
-                    SizedBox(height: 4 * s),
-                    _StatusChip(
-                      style: style,
-                      label: statusLabel(progress),
-                      scale: s,
-                    ),
-                    if (progress.canStartAfter) ...[
-                      SizedBox(height: 8 * s),
-                      _buttons(s, gap: (compact ? 8 : 12) * s),
-                    ],
+            }
+            // Still scales down on short screens (a phone in landscape).
+            final content = FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (compact)
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        avatar,
+                        SizedBox(width: 8 * s),
+                        name,
+                      ],
+                    )
+                  else ...[
+                    avatar,
+                    SizedBox(height: 6 * s),
+                    name,
                   ],
+                  SizedBox(height: 4 * s),
+                  _StatusChip(
+                    style: style,
+                    label: statusLabel(progress),
+                    scale: s,
+                  ),
+                  if (progress.canStartAfter) ...[
+                    SizedBox(height: 8 * s),
+                    _buttons(s, gap: (compact ? 8 : 12) * s),
+                  ],
+                ],
+              ),
+            );
+            // The corner button is a layer of its own, so it takes no room
+            // from the two buttons below (NFR-5.2).
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(_padding),
+                  child: content,
                 ),
-              );
-            },
-          ),
+                if (showDocument)
+                  PositionedDirectional(
+                    top: _documentInset,
+                    start: _documentInset,
+                    child: _documentButton(s),
+                  ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
+
+  Widget _documentButton(double s) => FilledButton.tonal(
+    onPressed: onDocument,
+    style: FilledButton.styleFrom(
+      fixedSize: _documentSize * s,
+      minimumSize: Size.zero,
+      padding: EdgeInsets.symmetric(horizontal: 6 * s),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      textStyle: TextStyle(fontSize: 15 * s, fontWeight: FontWeight.w600),
+    ),
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('תיעוד'),
+          if (documented) ...[
+            SizedBox(width: 3 * s),
+            Icon(Icons.check, size: 18 * s, semanticLabel: 'הכול תועד'),
+          ],
+        ],
+      ),
+    ),
+  );
 
   /// One or two staff buttons of equal width, [gap] apart.
   Widget _buttons(double s, {required double gap}) {

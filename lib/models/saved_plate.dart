@@ -49,7 +49,7 @@ class SavedPlate {
     Iterable<Selection> selections,
   ) {
     final choseAt = progress.choseAt;
-    if (choseAt == null || progress.refused) return const [];
+    if (choseAt == null || !progress.hasSavedPlate) return const [];
     final plates = <SavedPlate>[];
     for (var round = 1; round <= progress.lastSavedRound; round++) {
       final foods = [

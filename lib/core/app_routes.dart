@@ -4,6 +4,7 @@ import '../features/choice_board/choice_board_screen.dart';
 import '../features/handwash/handwash_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/kitchen/kitchen_dashboard_screen.dart';
+import '../features/meal/child_meal_screen.dart';
 import '../features/meal/meal_children_screen.dart';
 import '../features/meal/meal_type_screen.dart';
 
@@ -16,6 +17,7 @@ class AppRoutes {
   static const String mealChildren = '/meal/children'; // S03 (F1)
   static const String handwash = '/handwash'; // S04, args: HandwashArgs (F1)
   static const String choiceBoard = '/choice-board'; // S05, args: childId (F2)
+  static const String childMeal = '/meal/child'; // S06, args: childId (F5)
   static const String kitchen = '/kitchen'; // S07 kitchen dashboard (F3)
 
   static Map<String, WidgetBuilder> get table => {
@@ -36,6 +38,10 @@ class AppRoutes {
       choiceBoard when args is String => MaterialPageRoute(
         settings: settings,
         builder: (_) => ChoiceBoardScreen(childId: args),
+      ),
+      childMeal when args is String => MaterialPageRoute(
+        settings: settings,
+        builder: (_) => ChildMealScreen(childId: args),
       ),
       _ => null,
     };

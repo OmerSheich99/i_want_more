@@ -149,12 +149,16 @@ void main() {
     await anotherPlate(tester, 'c1');
     await leaveBoard(tester);
 
+    // Round 1 is not documented, so the F5 reminder comes first (FR-5.5).
+    const goOn = 'להמשיך בלי תיעוד';
     await tap(tester, inCard('c1', finish));
+    await tap(tester, find.text(goOn));
     await holdStaffButton(tester);
     await tap(tester, find.text('חזרה לרשימה'));
     expect(inCard('c1', 'בסבב נוסף'), findsOneWidget);
 
     await tap(tester, inCard('c1', finish));
+    await tap(tester, find.text(goOn));
     await washToBoard(tester); // all 5 steps; "after" returns to S03
     expect(inCard('c1', 'סיים'), findsOneWidget);
     expect(inCard('c1', 'עוד צלחת'), findsNothing);
