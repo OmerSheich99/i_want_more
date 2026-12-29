@@ -29,7 +29,7 @@ Sprint 03 features, approved by Omer 28.12.2026, built in this order (status kep
 |----|---------|----------|--------|
 | F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
 | F5 | Amount eaten & dish replacement without deletion (FR-19, FR-20) | `docs/prd/sprint-03/F5-amount-and-replacement.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
-| F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | Not started |
+| F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | PRD approved |
 
 Only if time is left: drink tracking (FR-23–FR-25). Not in Sprint 03: login and moving data to Firebase.
 Saved data from Sprint 01 must keep loading after every model change.
