@@ -7,7 +7,7 @@ Future<bool?> remindToDocument(BuildContext context, String childName) =>
     showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('עוד לא תועד כמה $childName אכל'),
+        title: Text('עוד לא תועד כמה נאכל · $childName'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),

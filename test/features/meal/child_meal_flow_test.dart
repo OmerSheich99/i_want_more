@@ -147,7 +147,7 @@ void main() {
     await tap(tester, find.byType(BackButton));
 
     await tap(tester, inCard('c1', find.text(finish)));
-    expect(find.text('עוד לא תועד כמה דני אכל'), findsOneWidget);
+    expect(find.text('עוד לא תועד כמה נאכל · דני'), findsOneWidget);
     await tap(tester, find.text('לתעד עכשיו'));
     expect(find.text('דני · צהריים'), findsOneWidget);
     await tap(tester, find.byType(BackButton));
