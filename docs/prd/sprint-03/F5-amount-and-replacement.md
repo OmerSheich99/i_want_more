@@ -131,8 +131,6 @@
 **תרשים 1 · Wireframe: כרטיס ילד (S06), חלון ההחלפה והמטבח (S07).**
 התרשים מראה רק מה נמצא איפה, בלי צבעים ובלי עיצוב. למעלה S06 של נועה אחרי שפסטה הוחלפה באורז. באמצע חלון ההחלפה, וכרטיס הילד ב-S03 עם הכפתור "תיעוד". למטה השורות של נועה במטבח. השמות והשעות לקוחים מסעיף 9.
 
-בתרשים הכפתורים "החלפה" ו"ביטול החלפה" מוצגים זה מעל זה. במסך עצמו הם זה לצד זה, כדי שכל אחד יהיה בגובה 48dp לפחות (NFR-5.2), והטקסט הוא "ביטול החלפה".
-
 ![תרשים 1 · Wireframe של S06, חלון ההחלפה, כרטיס ב-S03 ושורות ב-S07](img/F5-wireframe.svg)
 
 **תרשים 2 · User Flow: תיעוד והחלפה.**
@@ -216,8 +214,35 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, עם קבצים, מחלקות ובדיקות אוטומטיות לכל דרישה.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`).
 
 | דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
 |--------|----------------|------------|-----|
-| FR-5.1 – FR-5.17 | ימולא אחרי המימוש | ימולא אחרי המימוש | — |
+| FR-5.1 | `features/meal/widgets/child_card.dart` (ChildCard), `models/child_meal_progress.dart` (hasSavedPlate) | `child_meal_flow_test.dart` | AC-5.1 |
+| FR-5.2 | `features/meal/child_meal_screen.dart` (ChildMealScreen), `features/meal/widgets/plate_item_row.dart` (PlateItemRow), `models/saved_plate.dart` (SavedPlate.of), `core/app_routes.dart` | `child_meal_flow_test.dart`, `amount_and_replacement_test.dart` | AC-5.2, AC-5.29 |
+| FR-5.3 | `features/meal/meal_controller.dart` (tapAmount), `features/meal/widgets/select_button.dart` (SelectButton), `features/meal/widgets/plate_item_row.dart` | `amount_and_replacement_test.dart`, `child_meal_flow_test.dart` | AC-5.3, AC-5.4, AC-5.23 |
+| FR-5.4 | `models/selection.dart` (amountEaten, AmountEaten), `features/meal/widgets/plate_item_row.dart` | `child_meal_flow_test.dart` | AC-5.2 |
+| FR-5.5 | `features/meal/meal_children_screen.dart` (_finishEating), `features/meal/widgets/document_reminder_dialog.dart`, `features/meal/meal_controller.dart` (hasUndocumented) | `child_meal_flow_test.dart`, `replace_flow_test.dart` | AC-5.5, AC-5.6, AC-5.7, AC-5.18, AC-5.29 |
+| FR-5.6 | `features/meal/meal_controller.dart` (tapAmount, replaceFood) | `amount_and_replacement_test.dart`, `child_meal_flow_test.dart`, `replace_flow_test.dart` | AC-5.8, AC-5.27 |
+| FR-5.7 | `features/meal/widgets/replace_dialog.dart` | `replace_flow_test.dart` | AC-5.9 |
+| FR-5.8 | `data/available_foods.dart` (availableFoods), `features/meal/widgets/replace_dialog.dart`, `features/choice_board/board_controller.dart` (forChild) | `amount_and_replacement_test.dart`, `replace_flow_test.dart` | AC-5.9, AC-5.10 |
+| FR-5.9 | `features/meal/meal_controller.dart` (replaceFood), `models/selection.dart` (replacedBy), `data/local_meal_repository.dart` (updateSelections) | `amount_and_replacement_test.dart`, `replace_flow_test.dart`, `local_meal_repository_test.dart` | AC-5.11, AC-5.16, AC-5.17, AC-5.22, AC-5.27 |
+| FR-5.10 | `features/meal/widgets/plate_item_row.dart` (PlateItemRow), `models/saved_plate.dart` (PlateItem) | `replace_flow_test.dart`, `amount_and_replacement_test.dart` | AC-5.11, AC-5.18 |
+| FR-5.11 | `features/meal/meal_controller.dart` (undoTimeLeft, undoReplacement), `features/meal/child_meal_screen.dart`, `models/selection.dart` (restored) | `amount_and_replacement_test.dart`, `replace_flow_test.dart`, `kitchen_replacements_test.dart` | AC-5.14, AC-5.15, AC-5.16, AC-5.28 |
+| FR-5.12 | `features/kitchen/meal_summary.dart` (MealSummary.build, ChildChoice, ReplacementInfo), `features/kitchen/widgets/child_summary_list.dart` (plateSpan, replacementText) | `kitchen_replacements_test.dart` | AC-5.12, AC-5.24, AC-5.25 |
+| FR-5.13 | `features/kitchen/meal_summary.dart` (FoodTotal), `features/kitchen/widgets/totals_panel.dart` (TotalsPanel) | `kitchen_replacements_test.dart` | AC-5.12, AC-5.13, AC-5.17, AC-5.24, AC-5.25, AC-5.26 |
+| FR-5.14 | `models/selection.dart` (fromJson, toJson), `data/local_meal_repository.dart` (updateSelections) | `local_meal_repository_test.dart`, `amount_and_replacement_test.dart`, `replace_flow_test.dart` | AC-5.3, AC-5.21 |
+| FR-5.15 | `features/meal/widgets/child_card.dart` (ChildCard), `features/meal/meal_controller.dart` (isFullyDocumented) | `child_meal_flow_test.dart`, `amount_and_replacement_test.dart` | AC-5.6, AC-5.29 |
+| FR-5.16 | `features/meal/widgets/close_meal_dialog.dart` (confirmCloseMeal), `features/meal/meal_controller.dart` (undocumentedChildren) | `kitchen_replacements_test.dart` | AC-5.19 |
+| FR-5.17 | `features/kitchen/widgets/child_summary_list.dart` (eatenText), `features/kitchen/kitchen_dashboard_screen.dart` | `kitchen_replacements_test.dart` | AC-5.20, AC-5.30 |
+
+**כלל אחד לסבבים (סעיף 11):** `models/saved_plate.dart` (SavedPlate.of) משמש את S06, התזכורת, הסימן ✓, השורה בחלון הסגירה והמטבח.
+
+**בדיקה באמולטור (29.12.2026):** מעבר על הקריטריונים בשני אמולטורים במצב לרוחב, טאבלט (Pixel Tablet) וטלפון (Pixel 10 Pro), בלחיצות על המסכים עצמם. ארוחות הבדיקה הוכנסו ישירות לאחסון של האפליקציה, וגם ארוחה בפורמט השמירה של ספרינט 01.
+
+- בשני האמולטורים וגם בבדיקות האוטומטיות: AC-5.1 – AC-5.30.
+- AC-5.28 ו-AC-5.29 נבדקו באמולטורים עם נתונים ששונו באחסון: שעת החלפה עתידית במקום הזזת השעון, ורשומות פגומות.
+
+**סטיות ידועות:**
+- בטלפון במצב לרוחב צריך לגלול בחלון ההחלפה כדי לראות את המאכלים והכמות, ורשימות המטבח נגללות. בטאבלט, שהוא מכשיר היעד, הכול מוצג בלי גלילה.
+- מאכל ששמור עם מזהה שלא קיים ברשימת המאכלים מוצג ב-S06 "מאכל לא מוכר", ואפשר לסמן לו כמות. במטבח הוא לא מוצג.

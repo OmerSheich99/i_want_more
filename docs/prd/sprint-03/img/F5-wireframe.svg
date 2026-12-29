@@ -29,8 +29,8 @@
   <text class="t" x="354" y="125" font-size="12" font-weight="bold">✓ חצי</text>
   <rect class="chip" x="234" y="104" width="76" height="32" rx="6"/>
   <text class="t" x="272" y="125" font-size="12">הכול</text>
-  <rect class="chip" x="52" y="104" width="130" height="32" rx="16"/>
-  <text class="t" x="117" y="125" font-size="12">החלפה</text>
+  <rect class="chip" x="52" y="104" width="64" height="32" rx="16"/>
+  <text class="t" x="84" y="125" font-size="12">החלפה</text>
   <rect class="dim" x="40" y="152" width="720" height="52" rx="8"/>
   <text class="muted" x="735" y="182" font-size="10">[סמל]</text>
   <text class="mr" x="708" y="183" font-size="16" text-decoration="line-through">פסטה</text>
@@ -47,10 +47,10 @@
   <text class="t" x="354" y="245" font-size="12">חצי</text>
   <rect class="chip" x="234" y="224" width="76" height="32" rx="6"/>
   <text class="t" x="272" y="245" font-size="12">הכול</text>
-  <rect class="chip" x="52" y="214" width="130" height="24" rx="12"/>
-  <text class="t" x="117" y="231" font-size="12">החלפה</text>
-  <rect class="chipOn" x="52" y="242" width="130" height="24" rx="12"/>
-  <text class="t" x="117" y="259" font-size="11" font-weight="bold">ביטול החלפה (דקה)</text>
+  <rect class="chip" x="52" y="224" width="64" height="32" rx="16"/>
+  <text class="t" x="84" y="245" font-size="12">החלפה</text>
+  <rect class="chipOn" x="122" y="224" width="100" height="32" rx="16"/>
+  <text class="t" x="172" y="245" font-size="12" font-weight="bold">ביטול החלפה</text>
   <text class="t" x="540" y="306" font-size="14" font-weight="bold">חלון ההחלפה (S06)</text>
   <rect class="panel" x="300" y="316" width="480" height="190" rx="10"/>
   <text class="r" x="762" y="340" font-size="14" font-weight="bold">במקום פסטה</text>
