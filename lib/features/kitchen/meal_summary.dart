@@ -3,6 +3,7 @@ import '../../models/child.dart';
 import '../../models/child_meal_progress.dart';
 import '../../models/food.dart';
 import '../../models/meal_session.dart';
+import '../../models/saved_plate.dart';
 import '../../models/selection.dart';
 
 /// A food with a quantity: one line of the totals or of a child's plate.
@@ -13,15 +14,47 @@ class FoodQuantity {
   final int quantity;
 }
 
-/// One line of the totals: a food over the whole meal, and how many of it were
-/// chosen in extra rounds (PRD F4, FR-4.10).
+/// One line of the totals: a food over the whole meal, how many of it were
+/// chosen in extra rounds (PRD F4, FR-4.10) and how many came instead of
+/// another food (PRD F5, FR-5.13). No food is in both parts.
 class FoodTotal extends FoodQuantity {
-  const FoodTotal(super.food, super.quantity, {this.extraQuantity = 0});
+  const FoodTotal(
+    super.food,
+    super.quantity, {
+    this.extraQuantity = 0,
+    this.replacementQuantity = 0,
+  });
 
   final int extraQuantity;
+  final int replacementQuantity;
 }
 
-/// What one child chose in one round (PRD F3, FR-3.4; PRD F4, FR-4.9).
+/// One food of a row (PRD F5, FR-5.12, FR-5.17).
+class PlateFood extends FoodQuantity {
+  const PlateFood(
+    super.food,
+    super.quantity, {
+    this.replaced = false,
+    this.amountEaten,
+  });
+
+  final bool replaced;
+
+  /// Null is "not documented".
+  final AmountEaten? amountEaten;
+}
+
+/// What a replacement came instead of, and why (PRD F5, FR-5.12). Either may
+/// be null in damaged data.
+class ReplacementInfo {
+  const ReplacementInfo(this.food, this.reason);
+
+  final Food? food;
+  final ReplaceReason? reason;
+}
+
+/// What one child chose in one round (PRD F3, FR-3.4; PRD F4, FR-4.9), or one
+/// replacement (PRD F5, FR-5.12).
 class ChildChoice {
   const ChildChoice({
     required this.child,
@@ -30,26 +63,35 @@ class ChildChoice {
     required this.round,
     required this.choseAt,
     this.firstRefusedAt,
+    this.replacement,
   });
 
   final Child child;
 
   /// In board order; empty when the child did not want to eat, or when the
   /// saved foods could not be read.
-  final List<FoodQuantity> foods;
+  final List<PlateFood> foods;
 
   /// The child does not want to eat, as saved in the progress record.
   final bool refused;
   final int round;
 
-  /// When this round was saved.
+  /// When this round was saved, or the food was replaced.
   final DateTime choseAt;
 
   /// Set on round 1 of a child who refused first and then chose a plate
   /// (PRD F4, FR-4.17).
   final DateTime? firstRefusedAt;
 
+  /// Set on a row of its own for a food that replaced another one.
+  final ReplacementInfo? replacement;
+
   bool get isExtraRound => round > 1;
+
+  /// Highlighted means there is something new to prepare (PRD F5, FR-5.12):
+  /// an extra round or a replacement, unless all of it was replaced since.
+  bool get isHighlighted =>
+      (isExtraRound || replacement != null) && foods.any((f) => !f.replaced);
 }
 
 /// A child with no saved choice yet, and where they are in the flow (FR-3.5).
@@ -79,9 +121,8 @@ class MealSummary {
   /// handwashing. Foods are listed in the fixed board order (NFR-3.4).
   ///
   /// The progress record decides what counts, because it is saved after the
-  /// foods: foods of a round it does not confirm, or of a child it still marks
-  /// as refused, come from an interrupted save and are left out of the rows
-  /// and of the totals (PRD F4, section 11).
+  /// foods. Which rounds and foods count is decided by [SavedPlate.of], the
+  /// same rule as on S06 and in the reminder (PRD F5, section 11).
   factory MealSummary.build({
     required MealSession session,
     required List<Child> children,
@@ -100,6 +141,9 @@ class MealSummary {
     final pending = <PendingChild>[];
     final totals = <String, int>{};
     final extra = <String, int>{};
+    final byReplacement = <String, int>{};
+    void add(Map<String, int> sums, String foodId, int quantity) =>
+        sums[foodId] = (sums[foodId] ?? 0) + quantity;
 
     for (final child in children) {
       final p =
@@ -122,29 +166,58 @@ class MealSummary {
         );
         continue;
       }
-      for (var round = 1; round <= p.lastSavedRound; round++) {
-        final plate = <FoodQuantity>[];
-        DateTime? savedAt;
-        for (final s in selections) {
-          if (s.childId != child.id || s.round != round) continue;
+      for (final plate in SavedPlate.of(p, selections)) {
+        final chosen = <PlateFood>[];
+        for (final item in plate.items) {
+          final s = item.selection;
           final food = foods.foodById(s.foodId);
           if (food == null || s.quantity <= 0) continue;
-          plate.add(FoodQuantity(food, s.quantity));
-          savedAt ??= s.createdAt;
-          totals[food.id] = (totals[food.id] ?? 0) + s.quantity;
-          if (round > 1) extra[food.id] = (extra[food.id] ?? 0) + s.quantity;
+          final shown = PlateFood(
+            food,
+            s.quantity,
+            replaced: s.isReplaced,
+            amountEaten: s.amountEaten,
+          );
+          // Never served, so not to prepare. After one bite it was already
+          // prepared and still counts (PRD F5, FR-5.13).
+          final counts = s.replaceReason != ReplaceReason.beforeServing;
+          final replaces = item.replaces;
+          if (counts) {
+            add(totals, food.id, s.quantity);
+            if (replaces != null) {
+              add(byReplacement, food.id, s.quantity);
+            } else if (plate.round > 1) {
+              add(extra, food.id, s.quantity);
+            }
+          }
+          if (replaces == null) {
+            chosen.add(shown);
+          } else {
+            choices.add(
+              ChildChoice(
+                child: child,
+                foods: [shown],
+                refused: false,
+                round: plate.round,
+                choseAt: s.createdAt,
+                replacement: ReplacementInfo(
+                  foods.foodById(replaces.foodId),
+                  replaces.replaceReason,
+                ),
+              ),
+            );
+          }
         }
         // Round 1 always has a row: the child counts as "chose".
-        final at = round == 1 ? choseAt : savedAt;
-        if (at == null) continue;
+        if (plate.round > 1 && chosen.isEmpty) continue;
         choices.add(
           ChildChoice(
             child: child,
-            foods: plate..sort(byBoard),
+            foods: chosen..sort(byBoard),
             refused: false,
-            round: round,
-            choseAt: at,
-            firstRefusedAt: round == 1 ? p.refusedAt : null,
+            round: plate.round,
+            choseAt: plate.savedAt,
+            firstRefusedAt: plate.round == 1 ? p.refusedAt : null,
           ),
         );
       }
@@ -165,6 +238,7 @@ class MealSummary {
             foods.foodById(e.key)!,
             e.value,
             extraQuantity: extra[e.key] ?? 0,
+            replacementQuantity: byReplacement[e.key] ?? 0,
           ),
       ]..sort(byBoard),
       choices: choices,
@@ -178,7 +252,8 @@ class MealSummary {
   /// Sum per food over the whole meal; foods nobody chose are left out (FR-3.3).
   final List<FoodTotal> totals;
 
-  /// One row per saved round, in the order they were saved (FR-4.9).
+  /// One row per saved round (FR-4.9) and per replacement (PRD F5, FR-5.12),
+  /// in the order they were saved.
   final List<ChildChoice> choices;
 
   /// Children without a choice, in the fixed child order.

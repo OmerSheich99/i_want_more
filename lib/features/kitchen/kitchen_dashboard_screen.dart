@@ -10,7 +10,7 @@ import 'widgets/meal_chips.dart';
 import 'widgets/totals_panel.dart';
 
 /// S07 · Kitchen dashboard, a staff screen (PRD F3, FR-3.1 – FR-3.6,
-/// FR-3.10). Read only: totals to prepare on the right, choices per child on
+/// FR-3.10; PRD F5, FR-5.12, FR-5.13, FR-5.17). Read only: totals to prepare on the right, choices per child on
 /// the left. A meal closed today can be chosen and is marked "נסגרה".
 class KitchenDashboardScreen extends StatefulWidget {
   const KitchenDashboardScreen({super.key});
@@ -111,6 +111,7 @@ class _KitchenDashboardScreenState extends State<KitchenDashboardScreen> {
                 child: ChildSummaryList(
                   choices: summary.choices,
                   pending: summary.pending,
+                  showAmounts: closed,
                 ),
               ),
             ],

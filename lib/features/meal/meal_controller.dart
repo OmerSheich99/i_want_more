@@ -262,6 +262,11 @@ class MealController extends ChangeNotifier {
   bool hasUndocumented(String childId) =>
       _itemsOf(childId).any((i) => i.isUndocumented);
 
+  /// Children with a food that has no mark, in the fixed order (PRD F5,
+  /// FR-5.16).
+  List<Child> get undocumentedChildren =>
+      _children.where((c) => hasUndocumented(c.id)).toList();
+
   /// Everything the child got is documented (PRD F5, FR-5.15). False when
   /// there is nothing to document, or it could not be read.
   bool isFullyDocumented(String childId) =>

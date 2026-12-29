@@ -6,7 +6,8 @@ import 'dashboard_panel.dart';
 
 /// "Total to prepare": one large line per food, readable at a glance from
 /// about a metre away (PRD F3, FR-3.3, NFR-3.2). A food also chosen in an
-/// extra round says how many of the total that is (PRD F4, FR-4.10).
+/// extra round, or as a replacement, says how many of the total that is
+/// (PRD F4, FR-4.10; PRD F5, FR-5.13).
 class TotalsPanel extends StatelessWidget {
   const TotalsPanel({super.key, required this.totals});
 
@@ -29,10 +30,16 @@ class TotalsPanel extends StatelessWidget {
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, i) {
                 final t = totals[i];
+                final parts = [
+                  if (t.extraQuantity > 0) ('מזה בסבב נוסף', t.extraQuantity),
+                  if (t.replacementQuantity > 0)
+                    ('מזה בהחלפה', t.replacementQuantity),
+                ];
                 return Semantics(
-                  label:
-                      'להכנה: ${t.food.nameHe} ×${t.quantity}'
-                      '${t.extraQuantity > 0 ? ', מזה בסבב נוסף ×${t.extraQuantity}' : ''}',
+                  label: [
+                    'להכנה: ${t.food.nameHe} ×${t.quantity}',
+                    for (final (text, q) in parts) '$text ×$q',
+                  ].join(', '),
                   excludeSemantics: true,
                   child: Container(
                     padding: const EdgeInsets.symmetric(
@@ -59,9 +66,9 @@ class TotalsPanel extends StatelessWidget {
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              if (t.extraQuantity > 0)
+                              for (final (text, q) in parts)
                                 Text(
-                                  'מזה בסבב נוסף ${timesLtr(t.extraQuantity)}',
+                                  '$text ${timesLtr(q)}',
                                   style: const TextStyle(
                                     fontSize: 17,
                                     color: Color(0xFF54407A),

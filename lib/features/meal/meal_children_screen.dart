@@ -158,6 +158,7 @@ class MealChildrenScreen extends StatelessWidget {
       mealType: session.mealType,
       pending: meal.pendingChildren,
       inExtraRound: meal.extraRoundChildren,
+      undocumented: meal.undocumentedChildren,
     );
     if (!ok || !context.mounted) return;
     if (await meal.closeMeal() && context.mounted) Navigator.pop(context);
