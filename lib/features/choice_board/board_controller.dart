@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../data/available_foods.dart';
 import '../../data/food_repository.dart';
 import '../../models/board_item.dart';
 import '../../models/food.dart';
@@ -44,10 +45,8 @@ class BoardController extends ChangeNotifier {
     MealType mealType, {
     DateTime Function()? clock,
   }) {
-    final menu = foods.menuFor(mealType);
     final slots = List<Food?>.filled(BoardItem.size * BoardItem.size, null);
-    for (final item in foods.boardFor(childId)) {
-      if (!menu.contains(item.foodId)) continue;
+    for (final item in availableFoods(foods, childId, mealType)) {
       slots[item.slotIndex] = foods.foodById(item.foodId);
     }
     return BoardController(slots: slots, clock: clock);

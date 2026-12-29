@@ -10,12 +10,14 @@ import '../../models/child_meal_progress.dart';
 import '../../models/handwash_step.dart';
 import '../../models/meal_session.dart';
 import '../../models/meal_type.dart';
+import '../../models/saved_plate.dart';
 import '../../models/selection.dart';
 
 /// State of the active meal: which meal is open and where each child is
 /// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16;
 /// PRD F2, FR-2.7, FR-2.8, FR-2.11; PRD F3, FR-3.7 – FR-3.9;
-/// PRD F4, FR-4.2 – FR-4.8, FR-4.16, FR-4.17).
+/// PRD F4, FR-4.2 – FR-4.8, FR-4.16, FR-4.17;
+/// PRD F5, FR-5.3 – FR-5.6, FR-5.9, FR-5.11, FR-5.14).
 class MealController extends ChangeNotifier {
   MealController({
     required MealRepository mealRepository,
@@ -25,6 +27,13 @@ class MealController extends ChangeNotifier {
        _childrenRepo = childRepository,
        _now = clock ?? DateTime.now;
 
+  /// How long a replacement can be undone (PRD F5, FR-5.11).
+  static const Duration undoWindow = Duration(seconds: 60);
+
+  /// A second tap on the same amount within this time is a double tap and does
+  /// not clear the mark (PRD F5, FR-5.3).
+  static const Duration amountRepeatWindow = Duration(milliseconds: 500);
+
   final MealRepository _meals;
   final ChildRepository _childrenRepo;
   final DateTime Function() _now;
@@ -32,6 +41,15 @@ class MealController extends ChangeNotifier {
   List<Child> _children = const [];
   MealSession? _session;
   final Map<String, ChildMealProgress> _progress = {};
+
+  /// All foods saved in the active session, of every child and round.
+  List<Selection> _selections = [];
+
+  /// The last write of an amount or a replacement; the next one waits for it,
+  /// so quick taps reach the storage in the order they were made.
+  Future<void> _lastWrite = Future.value();
+
+  ({String id, AmountEaten amount, DateTime at})? _lastAmountTap;
 
   /// Children whose plate is being saved right now (double-tap guard, AC-2.15).
   final Set<String> _saving = {};
@@ -87,6 +105,7 @@ class MealController extends ChangeNotifier {
         (await _meals.loadProgress(session.id))
             .map((p) => MapEntry(p.childId, p)),
       );
+    _selections = await _meals.loadSelections(session.id);
     notifyListeners();
   }
 
@@ -190,7 +209,7 @@ class MealController extends ChangeNotifier {
     }
     try {
       final now = _now();
-      await _meals.saveSelections(session.id, childId, [
+      final plate = [
         for (final e in quantities.entries)
           if (e.value > 0)
             Selection(
@@ -202,7 +221,18 @@ class MealController extends ChangeNotifier {
               round: current.round,
               createdAt: now,
             ),
-      ], round: current.round);
+      ];
+      await _meals.saveSelections(
+        session.id,
+        childId,
+        plate,
+        round: current.round,
+      );
+      _selections = [
+        for (final s in _selections)
+          if (s.childId != childId || s.round != current.round) s,
+        ...plate,
+      ];
       final updated = current.inExtraRound
           // choseAt and refused keep describing the first round.
           ? current.copyWith(status: MealProgressStatus.chose)
@@ -219,6 +249,128 @@ class MealController extends ChangeNotifier {
     } finally {
       _saving.remove(childId);
     }
+  }
+
+  /// The saved plates of [childId], by round (PRD F5, FR-5.2).
+  List<SavedPlate> platesOf(String childId) =>
+      SavedPlate.of(progressOf(childId), _selections);
+
+  Iterable<PlateItem> _itemsOf(String childId) =>
+      platesOf(childId).expand((p) => p.items);
+
+  /// Some food of the child has no mark yet (PRD F5, FR-5.5, FR-5.16).
+  bool hasUndocumented(String childId) =>
+      _itemsOf(childId).any((i) => i.isUndocumented);
+
+  /// Everything the child got is documented (PRD F5, FR-5.15). False when
+  /// there is nothing to document, or it could not be read.
+  bool isFullyDocumented(String childId) =>
+      _itemsOf(childId).isNotEmpty && !hasUndocumented(childId);
+
+  /// The saved food [selectionId]; null if it is not on a saved plate or the
+  /// meal is closed: a closed meal does not change (PRD F5, FR-5.6).
+  PlateItem? _editable(String selectionId) {
+    if (_session?.isOpen != true) return null;
+    for (final s in _selections) {
+      if (s.id != selectionId) continue;
+      return _itemsOf(s.childId)
+          .where((i) => i.selection.id == selectionId)
+          .firstOrNull;
+    }
+    return null;
+  }
+
+  /// A tap on one of the four amounts (PRD F5, FR-5.3): marks it, or clears it
+  /// if it is the marked one. Shown at once and then saved.
+  Future<void> tapAmount(String selectionId, AmountEaten amount) async {
+    final food = _editable(selectionId)?.selection;
+    if (food == null || food.isReplaced) return;
+    final now = _now();
+    final last = _lastAmountTap;
+    if (last != null && last.id == selectionId && last.amount == amount) {
+      final since = now.difference(last.at);
+      if (!since.isNegative && since < amountRepeatWindow) return;
+    }
+    _lastAmountTap = (id: selectionId, amount: amount, at: now);
+    await _change(
+      save: [food.withAmount(food.amountEaten == amount ? null : amount)],
+    );
+  }
+
+  /// Replaces a whole food by [quantity] of [foodId] in the same round (PRD F5,
+  /// FR-5.9). The original stays saved, with the reason.
+  ///
+  /// The state changes before the first await, so the second tap of a double
+  /// tap finds the food already replaced and gets false (AC-5.22).
+  Future<bool> replaceFood(
+    String selectionId, {
+    required String foodId,
+    required int quantity,
+    required ReplaceReason reason,
+  }) async {
+    final food = _editable(selectionId)?.selection;
+    if (food == null ||
+        food.isReplaced ||
+        food.foodId == foodId ||
+        quantity < 1) {
+      return false;
+    }
+    final replacement = Selection(
+      // A food has at most one replacement at a time, so this is unique also
+      // when the same food is twice on one plate.
+      id: '${food.id}_x',
+      sessionId: food.sessionId,
+      childId: food.childId,
+      foodId: foodId,
+      quantity: quantity,
+      round: food.round,
+      createdAt: _now(),
+    );
+    await _change(save: [food.replacedBy(replacement.id, reason), replacement]);
+    return true;
+  }
+
+  /// How long the replacement that brought [selectionId] can still be undone;
+  /// null when it cannot (PRD F5, FR-5.11): it is not a replacement, was
+  /// itself replaced, a minute has passed, or the clock was moved back.
+  ///
+  /// Counted from the saved time, so it is right after leaving the screen and
+  /// after a restart.
+  Duration? undoTimeLeft(String selectionId) {
+    final item = _editable(selectionId);
+    if (item == null || item.replaces == null || item.selection.isReplaced) {
+      return null;
+    }
+    final since = _now().difference(item.selection.createdAt);
+    return since.isNegative || since >= undoWindow ? null : undoWindow - since;
+  }
+
+  /// Undoes a replacement by mistake (PRD F5, FR-5.11): the original is as it
+  /// was, with its mark, and the new food [selectionId] is removed. Returns
+  /// false and changes nothing when [undoTimeLeft] is null.
+  Future<bool> undoReplacement(String selectionId) async {
+    if (undoTimeLeft(selectionId) == null) return false;
+    final original = _editable(selectionId)!.replaces!;
+    await _change(save: [original.restored()], removeId: selectionId);
+    return true;
+  }
+
+  /// Changes foods on screen at once, then saves the change in one write.
+  Future<void> _change({required List<Selection> save, String? removeId}) {
+    final byId = {for (final s in save) s.id: s};
+    _selections = [
+      for (final s in _selections)
+        if (s.id != removeId) byId.remove(s.id) ?? s,
+      ...byId.values,
+    ];
+    notifyListeners();
+    Future<void> write() =>
+        _meals.updateSelections(save: save, removeIds: {?removeId});
+    // A failed write must not stop the ones after it.
+    return _lastWrite = _lastWrite.then(
+      (_) => write(),
+      onError: (Object _) => write(),
+    );
   }
 
   /// Closes the active meal (FR-3.8). Only its status and closing time
