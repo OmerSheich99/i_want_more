@@ -27,7 +27,7 @@ A basic app that works beats an ambitious app that breaks.
 Sprint 03 features, approved by Omer 28.12.2026, built in this order (status kept up to date here):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
-| F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Implemented, waiting for Omer's check |
+| F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
 | F5 | Amount eaten & dish replacement without deletion (FR-19, FR-20) | `docs/prd/sprint-03/F5-amount-and-replacement.md` | Not started |
 | F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | Not started |
 
@@ -58,6 +58,7 @@ Sprint 01 features (closed):
   `AudioTrack: stop(...) called with N frames delivered` (audio was produced). Each feature's
   verification step reports these. The final sound check is still Omer's, on his physical tablet
   (USB / Wireless debugging).
+  F4 ("עוד צלחת"): speech checked by Omer on his physical tablet, approved 29.12.2026.
 - **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
   Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a child card scales its content
   down, so its buttons ("עוד צלחת", "סיום אכילה") are ~30 dp there, below 48 dp. The target device is
