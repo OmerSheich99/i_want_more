@@ -195,6 +195,24 @@ void main() {
     expect(find.text('סגירת ארוחה'), findsOneWidget);
   });
 
+  testWidgets('NFR-6.6: on a phone in landscape the state text is not cut', (
+    tester,
+  ) async {
+    await setExampleMenus(day);
+    // Pixel 10 Pro: 952×427 dp, less the status, navigation and camera bars.
+    tester.view.padding = const FakeViewPadding(top: 53, bottom: 24, left: 52);
+    await openMenu(tester, size: const Size(952, 427));
+    expect(tester.takeException(), isNull); // no overflow
+    final tileRect = tester.getRect(tile('bread'));
+    final text = find.descendant(
+      of: tile('bread'),
+      matching: find.text('בתפריט'),
+    );
+    expect(tileRect.height, greaterThanOrEqualTo(AppTheme.minStaffButton));
+    expect(tileRect.contains(tester.getRect(text).topLeft), isTrue);
+    expect(tileRect.contains(tester.getRect(text).bottomRight), isTrue);
+  });
+
   for (final size in [const Size(960, 600), const Size(1280, 800)]) {
     testWidgets('NFR-6.3: everything fits at ${size.width}×${size.height}', (
       tester,
