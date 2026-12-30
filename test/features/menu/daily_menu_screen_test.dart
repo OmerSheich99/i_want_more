@@ -52,6 +52,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    // The alert about the other meals (FR-6.7) is tested on its own.
+    final later = find.text('אחר כך');
+    if (later.evaluate().isNotEmpty) await tap(tester, later);
   }
 
   Future<void> openMenu(WidgetTester tester, {Size? size}) async {
