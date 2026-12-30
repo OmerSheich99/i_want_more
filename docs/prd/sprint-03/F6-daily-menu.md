@@ -200,8 +200,34 @@
 ---
 
 ## נספח · מיפוי דרישות למימוש (Implementation mapping)
-הטבלה תמולא אחרי המימוש, עם קבצים, מחלקות ובדיקות אוטומטיות לכל דרישה.
+כל דרישה מופנית לקבצים ולמחלקות בקוד (נתיבים ביחס לתיקייה `lib/`), ולבדיקות האוטומטיות שמכסות אותה (בתיקייה `test/`).
 
 | דרישה | קובץ / מחלקה | קובץ בדיקה | AC |
 |--------|----------------|------------|-----|
-| FR-6.1 – FR-6.15 | ימולא אחרי המימוש | ימולא אחרי המימוש | — |
+| FR-6.1 | `features/home/home_screen.dart` (HomeScreen), `features/meal/meal_children_screen.dart`, `features/menu/daily_menu_screen.dart` (DailyMenuArgs), `core/app_routes.dart` | `daily_menu_screen_test.dart` | AC-6.1, AC-6.9 |
+| FR-6.2 | `features/menu/daily_menu_screen.dart` (DailyMenuScreen), `features/menu/daily_menu_controller.dart` (load, refreshDay), `features/menu/widgets/menu_food_tile.dart` (MenuFoodTile) | `daily_menu_screen_test.dart`, `daily_menu_controller_test.dart`, `missing_menu_alert_test.dart`, `menu_in_meal_test.dart` | AC-6.1 |
+| FR-6.3 | `features/menu/daily_menu_controller.dart` (tapFood), `features/menu/widgets/menu_food_tile.dart`, `models/daily_menu.dart` (DailyMenu) | `daily_menu_controller_test.dart`, `menu_in_meal_test.dart` | AC-6.2, AC-6.3 |
+| FR-6.4 | `features/menu/daily_menu_controller.dart` (tapFood), `features/menu/daily_menu_screen.dart` | `daily_menu_controller_test.dart`, `daily_menu_screen_test.dart` | AC-6.4 |
+| FR-6.5 | `features/meal/meal_controller.dart` (openMeal), `features/meal/meal_type_screen.dart`, `features/meal/widgets/no_menu_dialog.dart` (askToSetMenu) | `menu_in_meal_test.dart`, `local_menu_repository_test.dart` | AC-6.5 |
+| FR-6.6 | `features/menu/daily_menu_controller.dart` (previous, copyReplaces, copyPrevious), `features/menu/daily_menu_screen.dart`, `data/local_menu_repository.dart` (lastMenuBefore) | `daily_menu_controller_test.dart`, `daily_menu_screen_test.dart`, `local_menu_repository_test.dart` | AC-6.6, AC-6.7, AC-6.8, AC-6.15, AC-6.26 |
+| FR-6.7 | `features/home/home_screen.dart` (HomeScreen) | `missing_menu_alert_test.dart` | AC-6.21, AC-6.22, AC-6.23, AC-6.24, AC-6.25 |
+| FR-6.8 | `features/menu/daily_menu_controller.dart` (tapFood), `features/menu/widgets/menu_food_tile.dart`, `features/meal/meal_controller.dart` (updateServed) | `daily_menu_controller_test.dart`, `daily_menu_screen_test.dart`, `menu_in_meal_test.dart` | AC-6.9, AC-6.12, AC-6.13, AC-6.20 |
+| FR-6.9 | `models/meal_session.dart` (soldOutFoodIds), `data/local_meal_repository.dart` (updateSession), `features/menu/daily_menu_controller.dart` | `daily_menu_controller_test.dart`, `menu_in_meal_test.dart` | AC-6.14, AC-6.15 |
+| FR-6.10 | `data/available_foods.dart` (availableFoods), `models/served_foods.dart` (ServedFoods), `features/choice_board/board_controller.dart` (forChild, hasNoFood), `features/choice_board/choice_board_screen.dart` | `menu_in_meal_test.dart` | AC-6.2, AC-6.9, AC-6.10, AC-6.12, AC-6.20 |
+| FR-6.11 | `features/meal/child_meal_screen.dart`, `data/available_foods.dart`, `features/meal/meal_controller.dart` (served) | `menu_in_meal_test.dart` | AC-6.11 |
+| FR-6.12 | `features/menu/daily_menu_controller.dart`: כותב רק תפריט ו"נגמר", ולא בחירות. `features/kitchen/meal_summary.dart` בלי שינוי | `daily_menu_controller_test.dart`, `menu_in_meal_test.dart` | AC-6.9 |
+| FR-6.13 | `data/menu_repository.dart` (MenuRepository), `data/local_menu_repository.dart` (LocalMenuRepository), `data/json_list_store.dart`, `models/meal_session.dart` (fromJson) | `local_menu_repository_test.dart`, `local_meal_repository_test.dart`, `daily_menu_controller_test.dart`, `menu_in_meal_test.dart`, `missing_menu_alert_test.dart` | AC-6.16, AC-6.18, AC-6.19 |
+| FR-6.14 | `features/menu/daily_menu_controller.dart` (childrenWithoutFood), `features/menu/daily_menu_screen.dart` | `daily_menu_controller_test.dart`, `daily_menu_screen_test.dart` | AC-6.17, AC-6.20 |
+| FR-6.15 | `features/menu/daily_menu_screen.dart`, `features/menu/widgets/meal_tab.dart` (MealTab), `features/menu/daily_menu_controller.dart` (foodCountOf, isServing) | `daily_menu_screen_test.dart` | AC-6.1 |
+
+**כלל אחד ל"מאכל זמין" (סעיף 11):** `data/available_foods.dart` (availableFoods) משמש את לוח הבחירה, את חלון ההחלפה ואת ההודעה "אין אף מאכל ל:".
+
+**בדיקה באמולטור (30.12.2026):** מעבר על הקריטריונים בשני אמולטורים במצב לרוחב, טאבלט (Pixel Tablet) וטלפון (Pixel 10 Pro), בלחיצות על המסכים עצמם. מצבי הפתיחה (תפריטים וארוחות) הוכנסו ישירות לאחסון של האפליקציה.
+
+- בשני האמולטורים וגם בבדיקות האוטומטיות: AC-6.1 – AC-6.26.
+- AC-6.7 נבדק באמולטורים עם תפריט אחרון מלפני שישה ימים. המקרה של חמישי וראשון נבדק בבדיקות האוטומטיות.
+- AC-6.18 ו-AC-6.19 נבדקו עם נתונים ששונו באחסון: ארוחה בפורמט שלפני F6, ותפריטים פגומים.
+- AC-6.24 ו-AC-6.25 נבדקו באמולטורים במעבר ליום חדש דרך שינוי אזור הזמן של המכשיר.
+
+**סטיות ידועות:**
+- בטלפון במצב לרוחב המשבצות ב-S12 נמוכות, ולכן הציור מוצג ליד הטקסט ולא מעליו. בטאבלט, שהוא מכשיר היעד, הציור מעל הטקסט.

@@ -16,5 +16,6 @@
 |--------|--------|--------------------|----------------|
 | F4 · עוד צלחת | עומר שייך (מגיש יחיד) | FR-18, FR-35 (הסימון "בסבב נוסף") | [md](prd/sprint-03/F4-another-plate.md) · [PDF](prd/sprint-03/F4-another-plate.pdf) |
 | F5 · כמה נאכל והחלפת מנה | עומר שייך (מגיש יחיד) | FR-19, FR-20 | [md](prd/sprint-03/F5-amount-and-replacement.md) · [PDF](prd/sprint-03/F5-amount-and-replacement.pdf) |
+| F6 · תפריט יומי | עומר שייך (מגיש יחיד) | FR-07, US-5 (מקרה הקצה "נגמר") | [md](prd/sprint-03/F6-daily-menu.md) · [PDF](prd/sprint-03/F6-daily-menu.pdf) |
 
 PRD של המוצר: [PRD_I_Want_More_v1.0.pdf](PRD_I_Want_More_v1.0.pdf).

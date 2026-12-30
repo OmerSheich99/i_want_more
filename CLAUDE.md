@@ -29,7 +29,7 @@ Sprint 03 features, approved by Omer 28.12.2026, built in this order (status kep
 |----|---------|----------|--------|
 | F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
 | F5 | Amount eaten & dish replacement without deletion (FR-19, FR-20) | `docs/prd/sprint-03/F5-amount-and-replacement.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
-| F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | PRD approved |
+| F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | Implemented, waiting for Omer's check |
 
 Only if time is left: drink tracking (FR-23–FR-25). Not in Sprint 03: login and moving data to Firebase.
 Saved data from Sprint 01 must keep loading after every model change.
@@ -69,6 +69,10 @@ Sprint 01 features (closed):
   fold); on the tablet everything fits. Noted as a known deviation in the F3 PRD mapping.
   S06 replacement dialog (F5): on the phone the foods and the quantity are below the fold (scroll);
   on the tablet everything fits. Noted in the F5 PRD mapping.
+  S12 daily menu (F6): on the phone the food picture sits beside the text, not above it (`6d4d163`).
+  Noted in the F6 PRD mapping.
+  **Overflow is not in logcat** when the app runs from an installed APK: check screenshots, or a widget
+  test at phone size (952×427 dp with system bars), not the log.
 - **Repo check (Omer)**: Public repo, link opened in an Incognito window, no secrets.
 
 Approved scope decisions for Sprint 01 (Omer, 14.12.2026):
@@ -154,6 +158,6 @@ Export with `python tool/prd_to_pdf.py docs/prd/sprint-<NN>/<file>.md` and check
 - [ ] 3 features × (PRD + working code + commits)
 - [ ] App builds and runs, navigation between all screens works, no crash in basic use
 - [ ] Every PRD matches what is actually implemented
-- [ ] `README.md` and `docs/feature-ownership.md` include F4–F6
+- [x] `README.md` and `docs/feature-ownership.md` include F4–F6
 - [ ] All Sprint 03 work is on `main` on GitHub before submission (Omer merges and pushes)
 - [ ] No secrets in the repo; repo is Public; link checked in an Incognito window (Omer)
