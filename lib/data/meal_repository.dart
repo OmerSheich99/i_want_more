@@ -12,6 +12,14 @@ abstract class MealRepository {
 
   Future<void> saveSession(MealSession session);
 
+  /// Changes the stored session [id] and returns the new one; null if it is
+  /// not stored. [change] gets the record as it is stored now, so closing the
+  /// meal and marking a food "sold out" never undo each other (PRD F6, FR-6.9).
+  Future<MealSession?> updateSession(
+    String id,
+    MealSession Function(MealSession stored) change,
+  );
+
   /// All sessions of [date] (yyyy-MM-dd), open and closed, oldest first
   /// (PRD F3, FR-3.2, FR-3.10).
   Future<List<MealSession>> loadSessionsOn(String date);

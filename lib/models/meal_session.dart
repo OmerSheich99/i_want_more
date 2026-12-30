@@ -13,6 +13,7 @@ class MealSession {
     required this.status,
     required this.openedAt,
     this.closedAt,
+    this.soldOutFoodIds = const {},
   });
 
   final String id;
@@ -26,17 +27,25 @@ class MealSession {
   /// When staff closed the meal; null while it is open.
   final DateTime? closedAt;
 
+  /// Foods that ran out during this meal (PRD F6, FR-6.8, FR-6.9). Kept as
+  /// history after the meal is closed.
+  final Set<String> soldOutFoodIds;
+
   bool get isOpen => status == MealSessionStatus.open;
 
-  MealSession copyWith({MealSessionStatus? status, DateTime? closedAt}) =>
-      MealSession(
-        id: id,
-        date: date,
-        mealType: mealType,
-        status: status ?? this.status,
-        openedAt: openedAt,
-        closedAt: closedAt ?? this.closedAt,
-      );
+  MealSession copyWith({
+    MealSessionStatus? status,
+    DateTime? closedAt,
+    Set<String>? soldOutFoodIds,
+  }) => MealSession(
+    id: id,
+    date: date,
+    mealType: mealType,
+    status: status ?? this.status,
+    openedAt: openedAt,
+    closedAt: closedAt ?? this.closedAt,
+    soldOutFoodIds: soldOutFoodIds ?? this.soldOutFoodIds,
+  );
 
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -45,6 +54,7 @@ class MealSession {
     'status': status.name,
     'openedAt': openedAt.toIso8601String(),
     'closedAt': closedAt?.toIso8601String(),
+    'soldOutFoodIds': soldOutFoodIds.toList(),
   };
 
   factory MealSession.fromJson(Map<String, dynamic> json) => MealSession(
@@ -57,5 +67,11 @@ class MealSession {
     closedAt: json['closedAt'] == null
         ? null
         : DateTime.parse(json['closedAt'] as String),
+    // Sessions saved before F6 have no soldOutFoodIds; an unreadable list
+    // must not lose the meal.
+    soldOutFoodIds: switch (json['soldOutFoodIds']) {
+      final List<dynamic> ids => ids.whereType<String>().toSet(),
+      _ => const {},
+    },
   );
 }

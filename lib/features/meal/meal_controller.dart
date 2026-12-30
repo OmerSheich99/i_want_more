@@ -389,11 +389,16 @@ class MealController extends ChangeNotifier {
     if (session == null || !session.isOpen || _closing) return false;
     _closing = true;
     try {
-      final closed = session.copyWith(
-        status: MealSessionStatus.closed,
-        closedAt: _now(),
-      );
-      await _meals.saveSession(closed);
+      final now = _now();
+      MealSession close(MealSession s) =>
+          s.copyWith(status: MealSessionStatus.closed, closedAt: now);
+      // The stored record may be newer than ours: a food marked "sold out" on
+      // the menu screen must stay in the history (PRD F6, FR-6.9).
+      var closed = await _meals.updateSession(session.id, close);
+      if (closed == null) {
+        closed = close(session);
+        await _meals.saveSession(closed);
+      }
       _session = closed;
       notifyListeners();
       return true;
