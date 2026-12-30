@@ -36,6 +36,7 @@ class DailyMenuController extends ChangeNotifier {
     required MealRepository mealRepository,
     required FoodRepository foodRepository,
     required ChildRepository childRepository,
+    this.onServedChanged,
     this.fixedDate,
     MealType? initialType,
     DateTime Function()? clock,
@@ -58,6 +59,10 @@ class DailyMenuController extends ChangeNotifier {
   /// The day of the active meal, when opened from it: it stays the same after
   /// midnight. Null: the screen works on today (FR-6.2).
   final String? fixedDate;
+
+  /// Tells the active meal about every change, at once.
+  final void Function(String date, MealType type, ServedFoods served)?
+  onServedChanged;
 
   String _date = '';
   MealType? _type;
@@ -199,9 +204,14 @@ class DailyMenuController extends ChangeNotifier {
     _setMenu({...from.foodIds});
   }
 
+  void _changed() {
+    notifyListeners();
+    onServedChanged?.call(_date, type, _served);
+  }
+
   void _setMenu(Set<String> foodIds) {
     _menus = {..._menus, type: foodIds};
-    notifyListeners();
+    _changed();
     final menu = DailyMenu(date: _date, mealType: type, foodIds: foodIds);
     _write(() => _menusRepo.saveMenu(menu));
   }
@@ -211,7 +221,7 @@ class DailyMenuController extends ChangeNotifier {
     final soldOut = {...session.soldOutFoodIds};
     if (!soldOut.remove(foodId)) soldOut.add(foodId);
     _open = {..._open, type: session.copyWith(soldOutFoodIds: soldOut)};
-    notifyListeners();
+    _changed();
     _write(
       () => _meals.updateSession(
         session.id,

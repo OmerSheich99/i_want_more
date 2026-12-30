@@ -9,6 +9,8 @@ import 'package:i_want_more/features/handwash/widgets/staff_exit_button.dart';
 import 'package:i_want_more/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'menus.dart';
+
 /// Records what would be read aloud.
 class FakeTts implements TtsService {
   final List<String> spoken = [];
@@ -27,7 +29,8 @@ class FakeTts implements TtsService {
   Future<void> stop() async => current = null;
 }
 
-/// Starts the app on stored data and continues today's lunch (S03).
+/// Starts the app on stored data and continues today's lunch (S03). A meal
+/// without a menu for today gets the example one (PRD F6).
 Future<FakeTts> openStoredLunch(
   WidgetTester tester, {
   Size size = const Size(1280, 800),
@@ -36,6 +39,7 @@ Future<FakeTts> openStoredLunch(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
+  await setExampleMenus((clock ?? DateTime.now)());
   final tts = FakeTts();
   await tester.pumpWidget(
     IWantMoreApp(
@@ -59,6 +63,7 @@ Future<FakeTts> openLunchAndTap(WidgetTester tester, String childName) async {
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
+  await setExampleMenus(DateTime.now());
   final tts = FakeTts();
   await tester.pumpWidget(
     IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: tts),

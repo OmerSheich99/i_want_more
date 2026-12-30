@@ -7,7 +7,6 @@ import '../../core/utils/date_key.dart';
 import '../../data/available_foods.dart';
 import '../../data/food_repository.dart';
 import '../../models/saved_plate.dart';
-import '../../models/served_foods.dart';
 import 'meal_controller.dart';
 import 'widgets/plate_item_row.dart';
 import 'widgets/replace_dialog.dart';
@@ -59,18 +58,12 @@ class _ChildMealScreenState extends State<ChildMealScreen> {
     if (ModalRoute.of(context)?.isCurrent != true) return; // double tap
     final meal = context.read<MealController>();
     final foods = context.read<FoodRepository>();
-    final session = meal.session;
-    if (session == null) return;
     final food = item.selection;
     final chosen = await askReplacement(
       context,
       foodName: foods.foodById(food.foodId)?.nameHe ?? 'מאכל לא מוכר',
       options: [
-        for (final b in availableFoods(
-          foods,
-          widget.childId,
-          ServedFoods(menu: foods.menuFor(session.mealType)),
-        ))
+        for (final b in availableFoods(foods, widget.childId, meal.served))
           if (b.foodId != food.foodId) ?foods.foodById(b.foodId),
       ],
     );

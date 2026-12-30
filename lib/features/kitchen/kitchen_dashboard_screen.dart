@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/utils/date_key.dart';
 import '../../data/child_repository.dart';
 import '../../data/food_repository.dart';
 import '../../data/meal_repository.dart';
@@ -30,6 +31,7 @@ class _KitchenDashboardScreenState extends State<KitchenDashboardScreen> {
       mealRepository: context.read<MealRepository>(),
       childRepository: context.read<ChildRepository>(),
       foodRepository: context.read<FoodRepository>(),
+      clock: context.read<Clock>(),
     )..load();
     // FR-3.6: back from the background, show what was saved meanwhile.
     _lifecycle = AppLifecycleListener(onResume: _kitchen.load);

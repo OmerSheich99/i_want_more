@@ -8,6 +8,7 @@ import '../../data/meal_repository.dart';
 import '../../data/menu_repository.dart';
 import '../../models/board_item.dart';
 import '../../models/meal_type.dart';
+import '../meal/meal_controller.dart';
 import 'daily_menu_controller.dart';
 import 'widgets/meal_tab.dart';
 import 'widgets/menu_food_tile.dart';
@@ -52,6 +53,7 @@ class _DailyMenuScreenState extends State<DailyMenuScreen> {
       mealRepository: context.read<MealRepository>(),
       foodRepository: context.read<FoodRepository>(),
       childRepository: context.read<ChildRepository>(),
+      onServedChanged: context.read<MealController>().updateServed,
       initialType: widget.args.type,
       fixedDate: widget.args.date,
       clock: context.read<Clock>(),

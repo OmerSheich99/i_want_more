@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/utils/date_key.dart';
 import '../../data/child_repository.dart';
 import '../../data/meal_repository.dart';
+import '../../data/menu_repository.dart';
 import '../../models/child.dart';
 import '../../models/child_meal_progress.dart';
 import '../../models/handwash_step.dart';
@@ -12,19 +13,23 @@ import '../../models/meal_session.dart';
 import '../../models/meal_type.dart';
 import '../../models/saved_plate.dart';
 import '../../models/selection.dart';
+import '../../models/served_foods.dart';
 
 /// State of the active meal: which meal is open and where each child is
 /// in the flow (PRD F1, FR-1.2, FR-1.4, FR-1.10 – FR-1.14, FR-1.16;
 /// PRD F2, FR-2.7, FR-2.8, FR-2.11; PRD F3, FR-3.7 – FR-3.9;
 /// PRD F4, FR-4.2 – FR-4.8, FR-4.16, FR-4.17;
-/// PRD F5, FR-5.3 – FR-5.6, FR-5.9, FR-5.11, FR-5.14).
+/// PRD F5, FR-5.3 – FR-5.6, FR-5.9, FR-5.11, FR-5.14;
+/// PRD F6, FR-6.5, FR-6.10, FR-6.11, FR-6.13).
 class MealController extends ChangeNotifier {
   MealController({
     required MealRepository mealRepository,
     required ChildRepository childRepository,
+    required MenuRepository menuRepository,
     DateTime Function()? clock,
   }) : _meals = mealRepository,
        _childrenRepo = childRepository,
+       _menus = menuRepository,
        _now = clock ?? DateTime.now;
 
   /// How long a replacement can be undone (PRD F5, FR-5.11).
@@ -36,10 +41,12 @@ class MealController extends ChangeNotifier {
 
   final MealRepository _meals;
   final ChildRepository _childrenRepo;
+  final MenuRepository _menus;
   final DateTime Function() _now;
 
   List<Child> _children = const [];
   MealSession? _session;
+  ServedFoods _served = const ServedFoods();
   final Map<String, ChildMealProgress> _progress = {};
 
   /// All foods saved in the active session, of every child and round.
@@ -59,6 +66,10 @@ class MealController extends ChangeNotifier {
 
   List<Child> get children => _children;
   MealSession? get session => _session;
+
+  /// What can be chosen in the active meal now: the menu of the meal's own
+  /// day, also after midnight, without what ran out (PRD F6, section 11).
+  ServedFoods get served => _served;
 
   /// Number of children whose status is "done" (FR-1.16).
   int get doneCount => _children
@@ -83,9 +94,14 @@ class MealController extends ChangeNotifier {
       _children.firstWhere((c) => c.id == childId);
 
   /// Opens today's meal of [type], or continues it if already open (FR-1.2, AC-1.2).
-  Future<void> openMeal(MealType type) async {
+  ///
+  /// Returns false and changes nothing if the meal has no menu for today
+  /// (PRD F6, FR-6.5), also when it was opened before F6 (FR-6.13).
+  Future<bool> openMeal(MealType type) async {
     final now = _now();
     final today = dateKey(now);
+    final menu = await _menus.menuOf(today, type);
+    if (menu == null) return false;
     _children = await _childrenRepo.loadChildren();
     var session = await _meals.findOpenSession(today, type);
     if (session == null) {
@@ -99,6 +115,7 @@ class MealController extends ChangeNotifier {
       await _meals.saveSession(session);
     }
     _session = session;
+    _served = ServedFoods(menu: menu.foodIds, soldOut: session.soldOutFoodIds);
     _progress
       ..clear()
       ..addEntries(
@@ -106,6 +123,23 @@ class MealController extends ChangeNotifier {
             .map((p) => MapEntry(p.childId, p)),
       );
     _selections = await _meals.loadSelections(session.id);
+    notifyListeners();
+    return true;
+  }
+
+  /// The menu screen changed the menu or "sold out" of a meal and saved it
+  /// (PRD F6, FR-6.8). If it is the active meal, the next board and the next
+  /// replacement use it at once. Saved choices are not touched (FR-6.12).
+  void updateServed(String date, MealType type, ServedFoods served) {
+    final session = _session;
+    if (session == null ||
+        !session.isOpen ||
+        session.date != date ||
+        session.mealType != type) {
+      return;
+    }
+    _served = served;
+    _session = session.copyWith(soldOutFoodIds: served.soldOut);
     notifyListeners();
   }
 

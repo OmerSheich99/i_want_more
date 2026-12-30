@@ -14,7 +14,7 @@ import 'widgets/food_tile.dart';
 import 'widgets/plate_view.dart';
 
 /// S05 · Choice board of one child, in child mode (PRD F2, FR-2.1 – FR-2.9,
-/// FR-2.12; PRD F4, FR-4.3 – FR-4.5, FR-4.7). The 3x3 board is on the right (start of the RTL row), the plate
+/// FR-2.12; PRD F4, FR-4.3 – FR-4.5, FR-4.7; PRD F6, FR-6.10). The 3x3 board is on the right (start of the RTL row), the plate
 /// and "done" on the left.
 class ChoiceBoardScreen extends StatefulWidget {
   const ChoiceBoardScreen({super.key, required this.childId});
@@ -43,7 +43,7 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
     _board = BoardController.forChild(
       context.read<FoodRepository>(),
       widget.childId,
-      _meal.session!.mealType,
+      _meal.served,
     );
   }
 
@@ -72,12 +72,17 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
     if (_saving) return; // double tap (AC-2.15)
     final extraRound = _meal.progressOf(widget.childId).inExtraRound;
     final empty = _board.plateIsEmpty;
-    if (empty && !await _confirmEmptyPlate(extraRound: extraRound)) return;
+    // With nothing to choose from, an empty plate is not a refusal: go back
+    // without asking and without saving (PRD F6, FR-6.10).
+    final noFood = _board.hasNoFood;
+    if (empty && !noFood) {
+      if (!await _confirmEmptyPlate(extraRound: extraRound)) return;
+    }
     if (!mounted) return;
     setState(() => _saving = true);
     if (empty && extraRound) {
       await _meal.cancelExtraRound(widget.childId);
-    } else {
+    } else if (!noFood) {
       await _meal.saveChoice(widget.childId, _board.quantities);
     }
     if (mounted) _leave();

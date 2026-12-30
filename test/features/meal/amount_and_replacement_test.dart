@@ -11,10 +11,10 @@ import 'package:i_want_more/models/handwash_step.dart';
 import 'package:i_want_more/models/meal_type.dart';
 import 'package:i_want_more/models/saved_plate.dart';
 import 'package:i_want_more/models/selection.dart';
-import 'package:i_want_more/models/served_foods.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/kindergarten.dart';
+import '../../helpers/menus.dart';
 
 /// PRD F5 logic: amounts, replacements, undo and which plates count.
 void main() {
@@ -350,11 +350,7 @@ void main() {
   group('AC-5.10: available foods', () {
     const foods = SeedFoodRepository();
     List<String> ids(String childId, MealType type) => [
-      for (final f in availableFoods(
-        foods,
-        childId,
-        ServedFoods(menu: foods.menuFor(type)),
-      ))
+      for (final f in availableFoods(foods, childId, exampleServed(type)))
         f.foodId,
     ];
 
@@ -377,7 +373,7 @@ void main() {
     test('the choice board shows the same foods', () {
       for (final type in MealType.values) {
         for (final c in ['c1', 'c3', 'c4']) {
-          final board = BoardController.forChild(foods, c, type);
+          final board = BoardController.forChild(foods, c, exampleServed(type));
           expect(
             board.slots.nonNulls.map((f) => f.id),
             ids(c, type),

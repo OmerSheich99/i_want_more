@@ -4,6 +4,8 @@ import 'package:i_want_more/data/seed_data.dart';
 import 'package:i_want_more/models/board_item.dart';
 import 'package:i_want_more/models/meal_type.dart';
 
+import '../helpers/menus.dart';
+
 void main() {
   const repo = SeedFoodRepository();
 
@@ -22,7 +24,7 @@ void main() {
 
   test('every menu food exists', () {
     for (final type in MealType.values) {
-      for (final id in repo.menuFor(type)) {
+      for (final id in exampleMenus[type]!) {
         expect(repo.foodById(id), isNotNull, reason: '$type: $id');
       }
     }
@@ -49,7 +51,7 @@ void main() {
 
   // AC-2.1 setup: the lunch menu.
   test('lunch menu matches the PRD', () {
-    expect(repo.menuFor(MealType.lunch), {
+    expect(exampleMenus[MealType.lunch], {
       'bread',
       'meatball',
       'rice',

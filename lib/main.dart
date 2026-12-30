@@ -62,6 +62,7 @@ class IWantMoreApp extends StatelessWidget {
           create: (context) => MealController(
             mealRepository: context.read<MealRepository>(),
             childRepository: context.read<ChildRepository>(),
+            menuRepository: context.read<MenuRepository>(),
             clock: context.read<Clock>(),
           ),
         ),
