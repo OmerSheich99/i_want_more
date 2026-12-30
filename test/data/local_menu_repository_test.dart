@@ -77,10 +77,12 @@ void main() {
         LocalMenuRepository.menusKey: jsonEncode([
           {'date': '2026-12-29', 'mealType': 'supper', 'foodIds': <String>[]},
           {'date': '2026-12-29', 'mealType': 'lunch'},
+          menu('0', lunch, {'rice'}).toJson(),
           menu('2026-12-29', MealType.fruit, {'apple'}).toJson(),
         ]),
       });
       expect(await repo.menuOf('2026-12-29', lunch), isNull);
+      expect(await repo.lastMenuBefore('2026-12-29', lunch), isNull);
       expect((await repo.menuOf('2026-12-29', MealType.fruit))?.foodIds, {
         'apple',
       });

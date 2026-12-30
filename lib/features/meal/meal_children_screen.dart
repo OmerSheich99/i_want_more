@@ -9,6 +9,7 @@ import '../../core/services/tts_service.dart';
 import '../../models/child.dart';
 import '../../models/handwash_step.dart';
 import '../handwash/handwash_screen.dart';
+import '../menu/daily_menu_screen.dart';
 import 'meal_controller.dart';
 import 'widgets/child_card.dart';
 import 'widgets/close_meal_dialog.dart';
@@ -17,7 +18,7 @@ import 'widgets/document_reminder_dialog.dart';
 /// S03 · Children of the active meal (PRD F1, FR-1.3, FR-1.4, FR-1.11, FR-1.16;
 /// PRD F3, FR-3.7, FR-3.8: closing the meal; PRD F4, FR-4.1, FR-4.2, FR-4.6,
 /// FR-4.8, FR-4.15, FR-4.16: another plate; PRD F5, FR-5.1, FR-5.5, FR-5.15:
-/// documenting how much was eaten).
+/// documenting how much was eaten; PRD F6, FR-6.1: the menu of this meal).
 class MealChildrenScreen extends StatelessWidget {
   const MealChildrenScreen({super.key});
 
@@ -39,6 +40,16 @@ class MealChildrenScreen extends StatelessWidget {
           '${session.mealType.labelHe} · ${meal.doneCount} מתוך $total סיימו',
         ),
         actions: [
+          FilledButton.tonalIcon(
+            onPressed: () => _open(
+              context,
+              AppRoutes.dailyMenu,
+              DailyMenuArgs(type: session.mealType, date: session.date),
+            ),
+            icon: const Icon(Icons.menu_book),
+            label: const Text('תפריט'),
+          ),
+          const SizedBox(width: 12),
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: FilledButton.tonalIcon(

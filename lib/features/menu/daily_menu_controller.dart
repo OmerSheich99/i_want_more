@@ -105,8 +105,9 @@ class DailyMenuController extends ChangeNotifier {
   /// The menu that "copy" brings; null when there is none (FR-6.6).
   DailyMenu? get previous => _previous[type];
 
-  /// The menu on screen already has foods, so a copy replaces them.
-  bool get copyReplaces => _menuOf(type).isNotEmpty;
+  /// A copy would change foods that were already chosen today (FR-6.6).
+  bool get copyReplaces =>
+      _menuOf(type).isNotEmpty && !setEquals(_menuOf(type), previous?.foodIds);
 
   /// Children with nothing to choose in the meal on screen (FR-6.14). Empty
   /// while the menu is not set.

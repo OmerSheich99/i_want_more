@@ -20,9 +20,16 @@ class DailyMenu {
     'foodIds': foodIds.toList(),
   };
 
-  factory DailyMenu.fromJson(Map<String, dynamic> json) => DailyMenu(
-    date: json['date'] as String,
-    mealType: MealType.values.byName(json['mealType'] as String),
-    foodIds: (json['foodIds'] as List).whereType<String>().toSet(),
-  );
+  factory DailyMenu.fromJson(Map<String, dynamic> json) {
+    final date = json['date'] as String;
+    // The date is compared and shown, so a damaged one makes a bad record.
+    if (!_dateFormat.hasMatch(date)) throw FormatException('Bad date', date);
+    return DailyMenu(
+      date: date,
+      mealType: MealType.values.byName(json['mealType'] as String),
+      foodIds: (json['foodIds'] as List).whereType<String>().toSet(),
+    );
+  }
+
+  static final _dateFormat = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 }
