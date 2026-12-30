@@ -5,6 +5,7 @@ import '../../data/food_repository.dart';
 import '../../models/board_item.dart';
 import '../../models/food.dart';
 import '../../models/meal_type.dart';
+import '../../models/served_foods.dart';
 
 /// What a tap on a food did (FR-2.4, FR-2.5).
 enum FoodTapResult {
@@ -46,7 +47,11 @@ class BoardController extends ChangeNotifier {
     DateTime Function()? clock,
   }) {
     final slots = List<Food?>.filled(BoardItem.size * BoardItem.size, null);
-    for (final item in availableFoods(foods, childId, mealType)) {
+    for (final item in availableFoods(
+      foods,
+      childId,
+      ServedFoods(menu: foods.menuFor(mealType)),
+    )) {
       slots[item.slotIndex] = foods.foodById(item.foodId);
     }
     return BoardController(slots: slots, clock: clock);

@@ -7,6 +7,7 @@ import '../../core/utils/date_key.dart';
 import '../../data/available_foods.dart';
 import '../../data/food_repository.dart';
 import '../../models/saved_plate.dart';
+import '../../models/served_foods.dart';
 import 'meal_controller.dart';
 import 'widgets/plate_item_row.dart';
 import 'widgets/replace_dialog.dart';
@@ -65,7 +66,11 @@ class _ChildMealScreenState extends State<ChildMealScreen> {
       context,
       foodName: foods.foodById(food.foodId)?.nameHe ?? 'מאכל לא מוכר',
       options: [
-        for (final b in availableFoods(foods, widget.childId, session.mealType))
+        for (final b in availableFoods(
+          foods,
+          widget.childId,
+          ServedFoods(menu: foods.menuFor(session.mealType)),
+        ))
           if (b.foodId != food.foodId) ?foods.foodById(b.foodId),
       ],
     );

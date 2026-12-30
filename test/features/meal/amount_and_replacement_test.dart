@@ -11,6 +11,7 @@ import 'package:i_want_more/models/handwash_step.dart';
 import 'package:i_want_more/models/meal_type.dart';
 import 'package:i_want_more/models/saved_plate.dart';
 import 'package:i_want_more/models/selection.dart';
+import 'package:i_want_more/models/served_foods.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/kindergarten.dart';
@@ -349,7 +350,12 @@ void main() {
   group('AC-5.10: available foods', () {
     const foods = SeedFoodRepository();
     List<String> ids(String childId, MealType type) => [
-      for (final f in availableFoods(foods, childId, type)) f.foodId,
+      for (final f in availableFoods(
+        foods,
+        childId,
+        ServedFoods(menu: foods.menuFor(type)),
+      ))
+        f.foodId,
     ];
 
     test('safe board and menu, in board order', () {
