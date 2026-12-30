@@ -5,12 +5,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/app_driver.dart';
 import '../../helpers/kindergarten.dart';
+import '../../helpers/menus.dart';
 
 /// Starts the app on stored data and continues today's lunch (S03).
 Future<void> openLunchChildren(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1280, 800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
+  await setExampleMenus(DateTime.now());
   await tester.pumpWidget(
     IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: FakeTts()),
   );
@@ -49,6 +51,31 @@ void main() {
     expect(find.text('בחר'), findsNWidgets(3));
   });
 
+  testWidgets('AC-4.16: the dialog also names who is in an extra round; '
+      'only round 1 stays in the history', (tester) async {
+    final k = await today();
+    final meal = await k.baseState();
+    meal.startExtraRound('c1');
+    await openLunchChildren(tester);
+
+    await tester.tap(closeButton);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        '3 ילדים עוד לא בחרו: מאיה, איתי, שירה.\n'
+        'עדיין בסבב נוסף: דני.\n'
+        'הבחירות נשמרות בהיסטוריה.',
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('סגור ארוחה'));
+    await tester.pumpAndSettle();
+    final dani = (await k.repo.loadSelections(meal.session!.id))
+        .where((s) => s.childId == 'c1');
+    expect(dani.map((s) => s.round), [1, 1]);
+  });
+
   testWidgets('AC-3.9: when everyone chose, the dialog only asks', (
     tester,
   ) async {
@@ -63,6 +90,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('לסגור את ארוחת הצהריים?'), findsOneWidget);
     expect(find.textContaining('עוד לא בחר'), findsNothing);
+    expect(find.textContaining('בסבב נוסף'), findsNothing);
   });
 
   testWidgets('AC-3.10 / AC-3.11: closing returns to the meal selection, '

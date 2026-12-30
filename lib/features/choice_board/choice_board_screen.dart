@@ -14,7 +14,7 @@ import 'widgets/food_tile.dart';
 import 'widgets/plate_view.dart';
 
 /// S05 · Choice board of one child, in child mode (PRD F2, FR-2.1 – FR-2.9,
-/// FR-2.12). The 3x3 board is on the right (start of the RTL row), the plate
+/// FR-2.12; PRD F4, FR-4.3 – FR-4.5, FR-4.7; PRD F6, FR-6.10). The 3x3 board is on the right (start of the RTL row), the plate
 /// and "done" on the left.
 class ChoiceBoardScreen extends StatefulWidget {
   const ChoiceBoardScreen({super.key, required this.childId});
@@ -43,13 +43,12 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
     _board = BoardController.forChild(
       context.read<FoodRepository>(),
       widget.childId,
-      _meal.session!.mealType,
+      _meal.served,
     );
   }
 
   @override
   void dispose() {
-    _tts.stop();
     _board.dispose();
     super.dispose();
   }
@@ -61,22 +60,44 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
     if (result != FoodTapResult.ignored) _tts.speak(food.nameHe);
   }
 
-  Future<void> _onDone() async {
-    if (_saving) return; // double tap (AC-2.15)
-    if (_board.plateIsEmpty && !await _confirmRefused()) return;
-    if (!mounted) return;
-    setState(() => _saving = true);
-    await _meal.saveChoice(widget.childId, _board.quantities);
-    if (mounted) Navigator.pop(context);
+  /// Stops the board's speech and goes back. The speech is stopped here and
+  /// not in dispose(), which runs only after the closing animation and could
+  /// cut off a new "another plate" said meanwhile on S03 (PRD F4, FR-4.15).
+  void _leave() {
+    _tts.stop();
+    Navigator.pop(context);
   }
 
-  /// Empty plate: staff confirms "does not want to eat" (FR-2.8).
-  Future<bool> _confirmRefused() async {
+  Future<void> _onDone() async {
+    if (_saving) return; // double tap (AC-2.15)
+    final extraRound = _meal.progressOf(widget.childId).inExtraRound;
+    final empty = _board.plateIsEmpty;
+    // With nothing to choose from, an empty plate is not a refusal: go back
+    // without asking and without saving (PRD F6, FR-6.10).
+    final noFood = _board.hasNoFood;
+    if (empty && !noFood) {
+      if (!await _confirmEmptyPlate(extraRound: extraRound)) return;
+    }
+    if (!mounted) return;
+    setState(() => _saving = true);
+    if (empty && extraRound) {
+      await _meal.cancelExtraRound(widget.childId);
+    } else if (!noFood) {
+      await _meal.saveChoice(widget.childId, _board.quantities);
+    }
+    if (mounted) _leave();
+  }
+
+  /// Empty plate: staff confirms "does not want to eat" (FR-2.8), or, in an
+  /// extra round, ending it without another plate (PRD F4, FR-4.5).
+  Future<bool> _confirmEmptyPlate({required bool extraRound}) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('הצלחת ריקה'),
-        content: const Text("לשמור 'לא רוצה לאכול'?"),
+        content: Text(
+          extraRound ? 'לסיים בלי עוד צלחת?' : "לשמור 'לא רוצה לאכול'?",
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -84,7 +105,7 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('כן, לשמור'),
+            child: Text(extraRound ? 'כן, לסיים' : 'כן, לשמור'),
           ),
         ],
       ),
@@ -93,8 +114,9 @@ class _ChoiceBoardScreenState extends State<ChoiceBoardScreen> {
   }
 
   void _onStaffAction(StaffExitAction action) {
-    // FR-2.9: leave without saving; the child stays "at the meal".
-    if (action == StaffExitAction.backToList) Navigator.pop(context);
+    // FR-2.9, FR-4.7: leave without saving; the child stays "at the meal",
+    // or in the open extra round.
+    if (action == StaffExitAction.backToList) _leave();
   }
 
   @override

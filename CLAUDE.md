@@ -2,6 +2,9 @@
 
 Read this file fully at the start of every session. It is the single source of truth for how we work.
 
+**Language:** always answer Omer in Hebrew: summaries, plans, questions and answer options. Code, identifiers,
+comments, commit messages and this file stay in English.
+
 ## 1. What this project is
 An AAC (Augmentative & Alternative Communication) + nutrition-tracking app for non-verbal / minimally verbal
 children on the autism spectrum in special-education kindergartens, plus the kindergarten staff and parents.
@@ -10,15 +13,28 @@ Course project: "פיתוח אפליקציות מובייל חכמות", Kinnere
 Background docs (read before planning anything):
 - `docs/project-context.md` — users, problem, full feature brainstorm, decisions taken.
 - `docs/PRD_I_Want_More_v1.0.pdf` — product-level PRD (37 functional requirements, MoSCoW in section 7).
-- `docs/sprint-01-assignment.md` — what the current sprint must deliver and how it is graded.
+- `docs/sprint-01-assignment.md` — Sprint 01 requirements and grading; also our baseline for Sprint 03.
 - `docs/PRD_guidelines.pdf` — course guidelines for writing a PRD (local only, gitignored).
 - `docs/prd/sprint-<NN>/` — one PRD per feature, grouped by sprint (written BEFORE the feature is coded).
 
-## 2. Current sprint: Sprint 01 (deadline Tue 15.12.2026 23:59)
-Deliver **3 new features**, each with: its own PRD in `docs/prd/sprint-01/` + full working implementation integrated
-in the app + a clean commit history. A basic app that works beats an ambitious app that breaks.
+## 2. Current sprint: Sprint 03 (deadline Thu 31.12.2026 23:59)
+Sprint 01 is closed and counts as sprints 01+02; there is no separate Sprint 02.
+The Sprint 03 assignment page gives no details beyond its title ("אפיון ומימוש פיצ'רים"), so we work by the
+same requirements as `docs/sprint-01-assignment.md`: at least **3 new features**, each with its own PRD in
+`docs/prd/sprint-03/` + full working implementation integrated in the app + a clean commit history.
+A basic app that works beats an ambitious app that breaks.
 
-Sprint 01 features (status kept up to date here):
+Sprint 03 features, approved by Omer 28.12.2026, built in this order (status kept up to date here):
+| ID | Feature | PRD file | Status |
+|----|---------|----------|--------|
+| F4 | Another plate: extra selection round (FR-18, extra-round status from FR-35) | `docs/prd/sprint-03/F4-another-plate.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
+| F5 | Amount eaten & dish replacement without deletion (FR-19, FR-20) | `docs/prd/sprint-03/F5-amount-and-replacement.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
+| F6 | Daily menu per meal, set by the teacher (FR-07) | `docs/prd/sprint-03/F6-daily-menu.md` | Done (implemented, verified on both emulators, checked by Omer, PRD mapping synced) |
+
+Only if time is left: drink tracking (FR-23–FR-25). Not in Sprint 03: login and moving data to Firebase.
+Saved data from Sprint 01 must keep loading after every model change.
+
+Sprint 01 features (closed):
 | ID | Feature | PRD file | Status |
 |----|---------|----------|--------|
 | F1 | Meal start & handwashing (FR-08, FR-09, FR-13) | `docs/prd/sprint-01/F1-meal-start-handwashing.md` | Done (implemented, verified on emulator, PRD mapping synced) |
@@ -36,22 +52,30 @@ Sprint 01 features (status kept up to date here):
   Text-to-speech output → Speech Services by Google → ⚙ (settings) → Install voice data → Hebrew
   (עברית) → download, while online. (Now in README §4.) Then check in the app log, or by listening, that it speaks
   with the device offline. Re-check offline on the real kindergarten tablet.
-  **How TTS is verified:** the emulators give Omer no sound, so on emulators TTS is checked from the
-  log only: the app line `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch`
-  (which voice) and `AudioTrack: stop(...) called with N frames delivered` (audio was produced).
-  Each feature's verification step reports these for both emulators. Omer will check the actual
-  sound himself on his physical tablet (USB / Wireless debugging).
+  **How TTS is verified:** since 28.12.2026 Omer hears sound on the Pixel_Tablet emulator and can check
+  speech there by listening. Claude checks TTS from the log on both emulators: the app line
+  `TTS: using …`, then the engine lines `Synthesis request` / `TTS dispatch` (which voice) and
+  `AudioTrack: stop(...) called with N frames delivered` (audio was produced). Each feature's
+  verification step reports these. The final sound check is still Omer's, on his physical tablet
+  (USB / Wireless debugging).
+  F4 ("עוד צלחת"): speech checked by Omer on his physical tablet, approved 29.12.2026.
 - **Layout on small screens.** S03 tablet layout fixed in `5520040` (checked on Pixel_Tablet and
-  Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a "בארוחה" card scales its content
-  down, so the "סיום אכילה" button is below 48 dp there. The target device is a tablet, where it is
-  full size. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
+  Pixel_10_Pro_XL). Remaining, phone only: on a phone in landscape a child card scales its content
+  down, so its buttons ("עוד צלחת", "סיום אכילה") are ~30 dp there, below 48 dp. The target device is
+  a tablet: 62 dp on Pixel_Tablet, 48 dp at 960×600 dp (F4 compact card). Noted in the F4 PRD mapping. S04: the picture box sits ~40 dp right of centre because "play again" shares its row.
   S05 (choice board): food tiles are ~105 dp on the phone in landscape (tablet: ~230 dp), below
   the 120 dp rule; noted as a known deviation in the F2 PRD mapping.
   S07 (kitchen dashboard): on the phone the lists scroll (third total and "עוד לא בחרו" below the
   fold); on the tablet everything fits. Noted as a known deviation in the F3 PRD mapping.
+  S06 replacement dialog (F5): on the phone the foods and the quantity are below the fold (scroll);
+  on the tablet everything fits. Noted in the F5 PRD mapping.
+  S12 daily menu (F6): on the phone the food picture sits beside the text, not above it (`6d4d163`).
+  Noted in the F6 PRD mapping.
+  **Overflow is not in logcat** when the app runs from an installed APK: check screenshots, or a widget
+  test at phone size (952×427 dp with system bars), not the log.
 - **Repo check (Omer)**: Public repo, link opened in an Incognito window, no secrets.
 
-Approved scope decisions (Omer, 14.12.2026):
+Approved scope decisions for Sprint 01 (Omer, 14.12.2026):
 - Flow: staff picks meal → child → handwashing "before" → choice board → "done" saves the plate.
 - F1: the "after" handwashing is NOT shown right after "done" (the child still eats). Staff triggers it
   separately from the meal screen with a button ("finished eating → handwashing").
@@ -74,7 +98,7 @@ Never start the next feature while the current one is broken.
 - Flutter (stable) + Dart, **Android only**, target: cheap tablet, **landscape** for child/staff screens.
 - UI language: **Hebrew, RTL** (`Directionality`/`locale: he`). Code, identifiers, comments, commits: English.
 - State management: `provider` (ChangeNotifier). Keep it simple.
-- **Data in Sprint 01: local only** (`shared_preferences` with JSON) behind a repository interface
+- **Data in Sprints 01 and 03: local only** (`shared_preferences` with JSON) behind a repository interface
   (`abstract class XRepository` + `LocalXRepository`), so Firebase (Auth/Firestore/Storage, as decided in the
   PRD) can replace it in a later sprint without touching UI code.
 - TTS: `flutter_tts` (Hebrew; the emulator may lack a Hebrew voice — fail silently, never crash).
@@ -113,7 +137,7 @@ docs/                  # PRDs and course docs
 section names exactly; use the template below only to fill gaps the guidelines don't cover.
 ```
 # PRD — F<n>: <Feature name>
-Owner (אפיון ופיתוח): Omer Sheich | Sprint: 01 | Version / date:
+Owner (אפיון ופיתוח): Omer Sheich | Sprint: <NN> | Version / date:
 1. Background & problem (link to PRD v1.0 sections)
 2. Goal & success metrics
 3. Users & user stories ("As a <user>, I want…, so that…")
@@ -130,10 +154,10 @@ PRDs are written in **Hebrew** (they are submitted to the lecturer). Exported to
 In Hebrew (RTL) text, use ← for 'next/leads to', never →.
 Export with `python tool/prd_to_pdf.py docs/prd/sprint-<NN>/<file>.md` and check the PDF pages before committing.
 
-## 7. Definition of done for the sprint
+## 7. Definition of done for Sprint 03
 - [x] 3 features × (PRD + working code + commits)
 - [x] App builds and runs, navigation between all screens works, no crash in basic use
 - [x] Every PRD matches what is actually implemented
-- [x] `README.md`: system description, features, screenshots (optional), setup & run instructions
-- [x] `docs/feature-ownership.md`: table of features and owner
+- [x] `README.md` and `docs/feature-ownership.md` include F4–F6
+- [ ] All Sprint 03 work is on `main` on GitHub before submission (Omer merges and pushes)
 - [ ] No secrets in the repo; repo is Public; link checked in an Incognito window (Omer)

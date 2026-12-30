@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 
+import '../../data/available_foods.dart';
 import '../../data/food_repository.dart';
 import '../../models/board_item.dart';
 import '../../models/food.dart';
-import '../../models/meal_type.dart';
+import '../../models/served_foods.dart';
 
 /// What a tap on a food did (FR-2.4, FR-2.5).
 enum FoodTapResult {
@@ -35,19 +36,18 @@ class BoardController extends ChangeNotifier {
       slots = List.unmodifiable(slots),
       _now = clock ?? DateTime.now;
 
-  /// The board of [childId] for a meal of [mealType]: a food is shown only if
-  /// it is on the child's safe board and on the menu; otherwise its slot stays
-  /// empty and every other food keeps its place (FR-2.1, FR-2.2).
+  /// The board of [childId] in a meal that has [served]: a food is shown only
+  /// if it is on the child's safe board, on the menu and not sold out;
+  /// otherwise its slot stays empty and every other food keeps its place
+  /// (FR-2.1, FR-2.2; PRD F6, FR-6.10).
   factory BoardController.forChild(
     FoodRepository foods,
     String childId,
-    MealType mealType, {
+    ServedFoods served, {
     DateTime Function()? clock,
   }) {
-    final menu = foods.menuFor(mealType);
     final slots = List<Food?>.filled(BoardItem.size * BoardItem.size, null);
-    for (final item in foods.boardFor(childId)) {
-      if (!menu.contains(item.foodId)) continue;
+    for (final item in availableFoods(foods, childId, served)) {
       slots[item.slotIndex] = foods.foodById(item.foodId);
     }
     return BoardController(slots: slots, clock: clock);
@@ -68,6 +68,9 @@ class BoardController extends ChangeNotifier {
   List<PlateEntry> get plate => _plate.values.toList(growable: false);
   bool get plateIsEmpty => _plate.isEmpty;
   bool isOnPlate(String foodId) => _plate.containsKey(foodId);
+
+  /// No food at all is left for the child in this meal (PRD F6, FR-6.10).
+  bool get hasNoFood => slots.every((food) => food == null);
   int quantityOf(String foodId) => _plate[foodId]?.quantity ?? 0;
 
   /// Food id → quantity, for saving (FR-2.7).

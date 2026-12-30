@@ -4,12 +4,19 @@ import 'package:i_want_more/features/choice_board/board_controller.dart';
 import 'package:i_want_more/models/food.dart';
 import 'package:i_want_more/models/meal_type.dart';
 
+import '../../helpers/menus.dart';
+
 const foods = SeedFoodRepository();
 
 /// A board with a controllable clock.
 class Board {
   Board(String childId, MealType type) {
-    c = BoardController.forChild(foods, childId, type, clock: () => now);
+    c = BoardController.forChild(
+      foods,
+      childId,
+      exampleServed(type),
+      clock: () => now,
+    );
   }
 
   late final BoardController c;

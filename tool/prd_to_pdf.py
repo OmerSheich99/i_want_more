@@ -38,6 +38,7 @@ pre { background: #fafafc; border: 1px solid #d9dcf3; padding: 8px; font-size: 8
 pre code { background: none; padding: 0; }
 hr { border: none; border-top: 1px solid #d9dcf3; margin: 14px 0; }
 ul { margin: 4px 0 10px; padding-right: 20px; }
+td code { font-size: 8.5pt; }
 td.id { white-space: nowrap; }
 span.id { white-space: nowrap; }
 img.diagram { display: block; max-width: 100%; margin: 8px auto; break-inside: avoid; }
@@ -48,6 +49,9 @@ def inline(text: str) -> str:
     text = html.escape(text, quote=False)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    # Isolate "×2" (and "960×600dp") left-to-right; inside Hebrew text "×2"
+    # would show as "2×".
+    text = re.sub(r"\d*×(?:\d+(?:dp)?|n\b)", r'<bdi dir="ltr">\g<0></bdi>', text)
     return text
 
 

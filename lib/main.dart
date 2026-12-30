@@ -10,10 +10,13 @@ import 'core/app_routes.dart';
 import 'core/app_theme.dart';
 import 'core/services/firebase_connection.dart';
 import 'core/services/tts_service.dart';
+import 'core/utils/date_key.dart';
 import 'data/child_repository.dart';
 import 'data/food_repository.dart';
 import 'data/local_meal_repository.dart';
+import 'data/local_menu_repository.dart';
 import 'data/meal_repository.dart';
+import 'data/menu_repository.dart';
 import 'features/meal/meal_controller.dart';
 
 Future<void> main() async {
@@ -30,19 +33,27 @@ Future<void> main() async {
 }
 
 class IWantMoreApp extends StatelessWidget {
-  const IWantMoreApp({super.key, required this.prefs, this.tts});
+  const IWantMoreApp({super.key, required this.prefs, this.tts, this.clock});
 
   final SharedPreferences prefs;
 
   /// Injected in tests; the real Android TTS engine otherwise.
   final TtsService? tts;
 
+  /// Injected in tests; the real time otherwise.
+  final Clock? clock;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider<TtsService>(create: (_) => tts ?? FlutterTtsService()),
+        Provider<Clock>(create: (_) => clock ?? DateTime.now),
         Provider<FoodRepository>(create: (_) => const SeedFoodRepository()),
+        Provider<MenuRepository>(
+          create: (context) =>
+              LocalMenuRepository(prefs, context.read<FoodRepository>()),
+        ),
         // One instance of each repository, shared by the meal flow and the
         // kitchen dashboard.
         Provider<MealRepository>(create: (_) => LocalMealRepository(prefs)),
@@ -51,6 +62,8 @@ class IWantMoreApp extends StatelessWidget {
           create: (context) => MealController(
             mealRepository: context.read<MealRepository>(),
             childRepository: context.read<ChildRepository>(),
+            menuRepository: context.read<MenuRepository>(),
+            clock: context.read<Clock>(),
           ),
         ),
       ],

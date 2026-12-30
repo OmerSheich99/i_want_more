@@ -3,12 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:i_want_more/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers/menus.dart';
+
 Future<void> pumpApp(WidgetTester tester) async {
   // Landscape tablet size.
   tester.view.physicalSize = const Size(1280, 800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
+  await setExampleMenus(DateTime.now());
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(IWantMoreApp(prefs: prefs));
   await tester.pumpAndSettle();

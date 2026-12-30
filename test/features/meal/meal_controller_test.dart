@@ -8,9 +8,12 @@ import 'package:i_want_more/models/meal_type.dart';
 import 'package:i_want_more/models/selection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helpers/menus.dart';
+
 Future<MealController> newController() async => MealController(
   mealRepository: LocalMealRepository(await SharedPreferences.getInstance()),
   childRepository: const SeedChildRepository(),
+  menuRepository: await setExampleMenus(DateTime(2026, 12, 14)),
   clock: () => DateTime(2026, 12, 14, 12, 30),
 );
 

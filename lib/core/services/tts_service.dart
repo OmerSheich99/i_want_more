@@ -15,6 +15,10 @@ class FlutterTtsService implements TtsService {
   final FlutterTts _tts;
   Future<bool>? _ready;
 
+  /// Counts requests: a speak() still being prepared is dropped when a newer
+  /// speak() or a stop() came in, so it never starts after its screen closed.
+  int _request = 0;
+
   /// Picks a Hebrew voice once. Some engines use the old code "iw".
   Future<bool> _init() async {
     try {
@@ -40,9 +44,12 @@ class FlutterTtsService implements TtsService {
 
   @override
   Future<void> speak(String text) async {
+    final request = ++_request;
     if (!await (_ready ??= _init())) return;
     try {
+      if (request != _request) return;
       await _tts.stop();
+      if (request != _request) return;
       await _tts.speak(text);
     } catch (e) {
       debugPrint('TTS: speak failed: $e');
@@ -51,6 +58,7 @@ class FlutterTtsService implements TtsService {
 
   @override
   Future<void> stop() async {
+    _request++;
     try {
       await _tts.stop();
     } catch (_) {}

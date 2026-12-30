@@ -7,12 +7,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/app_driver.dart';
 import '../../helpers/kindergarten.dart';
+import '../../helpers/menus.dart';
 
 /// Starts the app on stored data and opens "מטבח" from the staff home.
 Future<void> openKitchen(WidgetTester tester) async {
   tester.view.physicalSize = const Size(1280, 800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
+  await setExampleMenus(DateTime.now());
   await tester.pumpWidget(
     IWantMoreApp(prefs: await SharedPreferences.getInstance(), tts: FakeTts()),
   );

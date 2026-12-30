@@ -4,7 +4,6 @@ import '../models/board_item.dart';
 import '../models/child.dart';
 import '../models/food.dart';
 import '../models/handwash_step.dart';
-import '../models/meal_type.dart';
 
 /// Fixed seed data for Sprint 01. Names are fictional (PRD F1, NFR-1.9).
 /// Management screens for children (FR-04) come in a later sprint.
@@ -70,12 +69,4 @@ class SeedData {
             col: col,
           ),
   ];
-
-  /// Fixed menu per meal type, the same every day, until the menu screen
-  /// (FR-07) exists (PRD F2, section 11).
-  static const Map<MealType, Set<String>> menus = {
-    MealType.breakfast: {'bread', 'egg', 'cheese', 'cucumber'},
-    MealType.lunch: {'bread', 'meatball', 'rice', 'pasta', 'cucumber'},
-    MealType.fruit: {'cucumber', 'apple', 'banana'},
-  };
 }

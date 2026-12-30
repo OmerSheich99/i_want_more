@@ -4,9 +4,12 @@ import 'package:provider/provider.dart';
 import '../../core/app_routes.dart';
 import '../../core/widgets/big_nav_button.dart';
 import '../../models/meal_type.dart';
+import '../menu/daily_menu_screen.dart';
 import 'meal_controller.dart';
+import 'widgets/no_menu_dialog.dart';
 
-/// S02a · Meal selection (PRD F1, FR-1.1, FR-1.2).
+/// S02a · Meal selection (PRD F1, FR-1.1, FR-1.2; PRD F6, FR-6.5: a meal
+/// without a menu for today does not open).
 class MealTypeScreen extends StatefulWidget {
   const MealTypeScreen({super.key});
 
@@ -26,10 +29,18 @@ class _MealTypeScreenState extends State<MealTypeScreen> {
   Future<void> _open(MealType type) async {
     if (_opening) return; // ignore double taps
     setState(() => _opening = true);
-    await context.read<MealController>().openMeal(type);
+    final opened = await context.read<MealController>().openMeal(type);
     if (!mounted) return;
     setState(() => _opening = false);
-    Navigator.pushNamed(context, AppRoutes.mealChildren);
+    if (opened) {
+      Navigator.pushNamed(context, AppRoutes.mealChildren);
+    } else if (await askToSetMenu(context, type) && mounted) {
+      Navigator.pushNamed(
+        context,
+        AppRoutes.dailyMenu,
+        arguments: DailyMenuArgs(type: type),
+      );
+    }
   }
 
   @override
